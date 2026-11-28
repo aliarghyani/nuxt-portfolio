@@ -6,12 +6,15 @@ export const portfolio: PortfolioData = {
     name: "Ali Arghyani",
     title: "Frontend Engineer",
     headline: "Practical solutions for complex workflows",
+    professionalHeadline:
+      "Frontend Engineer | AI-Assisted Solutions & Workflow Automation | Process Improvement & Operational Performance",
     location: "Based in Tehran, Iran · Working remotely with a team in Türkiye",
     summary:
-      "I’ve worked in frontend development since 2023, building Vue and Nuxt interfaces for business teams and, more recently, for patients and clinic staff. At NexaPortal I help turn conversations about daily work into forms, permissions, and scheduling tools. Seven years in telecom taught me to investigate failures and automate recurring reports. I bring that experience to process improvement and use AI-assisted development with code review and testing.",
+      "I’m a frontend engineer working with Vue, Nuxt, and TypeScript. Since 2023, I’ve built interfaces for business teams and, more recently, for patients and clinic staff. At NexaPortal I help turn conversations about daily work into forms, permissions, and scheduling tools. Seven years in telecom taught me to investigate failures and automate recurring reports. I bring that experience to process improvement and use AI-assisted development with code review and testing.",
     seoDescription:
       "Ali Arghyani, Frontend Engineer working with Vue, Nuxt, and TypeScript. Explore healthcare interfaces, AI-assisted workflows, and reporting automation.",
-    availability: "Available for selected freelance and contract projects.",
+    availability:
+      "Open to part-time frontend opportunities and selected contract work.",
     focusAreas: [
       "Vue & Nuxt development",
       "Workflow automation",
@@ -23,7 +26,6 @@ export const portfolio: PortfolioData = {
       github: "https://github.com/aliarghyani",
       linkedin: "https://www.linkedin.com/in/aliarghyani/",
       spotify: "https://open.spotify.com/user/aliarghyani",
-      bento: "https://bento.me/arghyani",
       instagram: "https://www.instagram.com/ali.arghyani/",
     },
   },
@@ -343,7 +345,7 @@ export const portfolio: PortfolioData = {
             "Developing patient interfaces and operational workflows for Elara Medical and Artemis Clinics through NexaPortal.",
             "Contributing to Artemis product and technical discussions with the CEO, turning voice and text discussions into structured requirements and implementation context, and supporting planning, frontend delivery, and verification.",
             "Implementing Vue 3 + TypeScript architecture with Vuetify, Vite, Pinia, RBAC and i18n; focus on DX, performance and a11y.",
-            "Built end-user app and admin dashboard: https://app.elaramedical.com/ · https://dashboard.elaramedical.com/",
+            "Implemented Elara Medical frontend interfaces for patients and staff, including forms, scheduling, and role-aware controls.",
             "PWA features, form-heavy flows, calendar and scheduling UX, Google API integrations, and real‑time via WebSocket.",
             "Quality gates: ESLint strict, E2E tests with Cypress, CI‑friendly builds and code reviews.",
           ],

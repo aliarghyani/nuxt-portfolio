@@ -1,0 +1,1729 @@
+{
+  "story": "ST-09B",
+  "browser": "Chrome/158.0.8127.38",
+  "before": "Production at 989c4b9c3ea74b9bbdff278e2033ba5629201e97",
+  "after": "Local Nitro candidate",
+  "units": "CSS pixels from the top-left of the initial viewport",
+  "cases": [
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 360,
+      "height": 800,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 255,
+          "w": 328,
+          "h": 286,
+          "lines": 11,
+          "font": 16
+        },
+        "projects": {
+          "x": 197,
+          "y": 653,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 18,
+          "y": 701,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 21,
+          "y": 653,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 328,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 328,
+          "h": 312,
+          "lines": 12,
+          "font": 16
+        },
+        "projects": {
+          "x": 197,
+          "y": 705,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 18,
+          "y": 753,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 21,
+          "y": 705,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 360,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 255,
+          "w": 358,
+          "h": 260,
+          "lines": 10,
+          "font": 16
+        },
+        "projects": {
+          "x": 212,
+          "y": 627,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 33,
+          "y": 675,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 36,
+          "y": 627,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 358,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 358,
+          "h": 286,
+          "lines": 11,
+          "font": 16
+        },
+        "projects": {
+          "x": 212,
+          "y": 679,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 33,
+          "y": 727,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 36,
+          "y": 679,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 390,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 176,
+          "lines": 6,
+          "font": 18
+        },
+        "projects": {
+          "x": 200,
+          "y": 539,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 354,
+          "y": 535,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 24,
+          "y": 539,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 24,
+          "y": 350,
+          "w": 720,
+          "h": 176,
+          "lines": 6,
+          "font": 18
+        },
+        "projects": {
+          "x": 200,
+          "y": 610,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 354,
+          "y": 606,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 24,
+          "y": 610,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 768,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 32,
+          "y": 310,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 208,
+          "y": 540,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 362,
+          "y": 536,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 32,
+          "y": 540,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 32,
+          "y": 310,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 32,
+          "y": 380,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 208,
+          "y": 611,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 362,
+          "y": 607,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 32,
+          "y": 611,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1024,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 176,
+          "y": 310,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 352,
+          "y": 540,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 506,
+          "y": 536,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 176,
+          "y": 540,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 176,
+          "y": 310,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 176,
+          "y": 380,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 352,
+          "y": 611,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 506,
+          "y": 607,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 176,
+          "y": 611,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1440,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 360,
+      "height": 800,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 255,
+          "w": 328,
+          "h": 286,
+          "lines": 11,
+          "font": 16
+        },
+        "projects": {
+          "x": 197,
+          "y": 653,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 18,
+          "y": 701,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 21,
+          "y": 653,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 328,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 328,
+          "h": 312,
+          "lines": 12,
+          "font": 16
+        },
+        "projects": {
+          "x": 197,
+          "y": 705,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 18,
+          "y": 753,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 21,
+          "y": 705,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 360,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 255,
+          "w": 358,
+          "h": 260,
+          "lines": 10,
+          "font": 16
+        },
+        "projects": {
+          "x": 212,
+          "y": 627,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 33,
+          "y": 675,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 36,
+          "y": 627,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 358,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 358,
+          "h": 286,
+          "lines": 11,
+          "font": 16
+        },
+        "projects": {
+          "x": 212,
+          "y": 679,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 33,
+          "y": 727,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 36,
+          "y": 679,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 390,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 176,
+          "lines": 6,
+          "font": 18
+        },
+        "projects": {
+          "x": 200,
+          "y": 539,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 354,
+          "y": 535,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 24,
+          "y": 539,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 24,
+          "y": 350,
+          "w": 720,
+          "h": 176,
+          "lines": 6,
+          "font": 18
+        },
+        "projects": {
+          "x": 200,
+          "y": 610,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 354,
+          "y": 606,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 24,
+          "y": 610,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 768,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 32,
+          "y": 310,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 208,
+          "y": 540,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 362,
+          "y": 536,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 32,
+          "y": 540,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 32,
+          "y": 310,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 32,
+          "y": 380,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 208,
+          "y": 611,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 362,
+          "y": 607,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 32,
+          "y": 611,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1024,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "direction": "ltr",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 176,
+          "y": 310,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 352,
+          "y": 540,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 506,
+          "y": 536,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 176,
+          "y": 540,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 176,
+          "y": 310,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 176,
+          "y": 380,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 352,
+          "y": 611,
+          "w": 142,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        },
+        "resume": {
+          "x": 506,
+          "y": 607,
+          "w": 143,
+          "h": 44,
+          "lines": 1,
+          "font": 14
+        },
+        "contact": {
+          "x": 176,
+          "y": 611,
+          "w": 164,
+          "h": 36,
+          "lines": 1,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1440,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "light",
+      "width": 360,
+      "height": 800,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 255,
+          "w": 328,
+          "h": 260,
+          "lines": 10,
+          "font": 16
+        },
+        "projects": {
+          "x": 182,
+          "y": 679,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 35,
+          "y": 675,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 88,
+          "y": 627,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 328,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 328,
+          "h": 286,
+          "lines": 11,
+          "font": 16
+        },
+        "projects": {
+          "x": 182,
+          "y": 731,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 35,
+          "y": 727,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 88,
+          "y": 679,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 360,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 223,
+          "w": 358,
+          "h": 234,
+          "lines": 9,
+          "font": 16
+        },
+        "projects": {
+          "x": 25,
+          "y": 537,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 221,
+          "y": 585,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 181,
+          "y": 537,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 358,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 358,
+          "h": 260,
+          "lines": 10,
+          "font": 16
+        },
+        "projects": {
+          "x": 25,
+          "y": 653,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 221,
+          "y": 701,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 181,
+          "y": 653,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 390,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 404,
+          "y": 510,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 257,
+          "y": 506,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 560,
+          "y": 510,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 24,
+          "y": 350,
+          "w": 720,
+          "h": 176,
+          "lines": 6,
+          "font": 18
+        },
+        "projects": {
+          "x": 404,
+          "y": 610,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 257,
+          "y": 606,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 560,
+          "y": 610,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 768,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 96,
+          "y": 310,
+          "w": 896,
+          "h": 117,
+          "lines": 4,
+          "font": 18
+        },
+        "projects": {
+          "x": 652,
+          "y": 511,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 505,
+          "y": 507,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 808,
+          "y": 511,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 96,
+          "y": 310,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 96,
+          "y": 380,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 652,
+          "y": 611,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 505,
+          "y": 607,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 808,
+          "y": 611,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1024,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 368,
+          "y": 235,
+          "w": 896,
+          "h": 117,
+          "lines": 4,
+          "font": 18
+        },
+        "projects": {
+          "x": 924,
+          "y": 436,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 777,
+          "y": 432,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 1080,
+          "y": 436,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 368,
+          "y": 235,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 368,
+          "y": 305,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 924,
+          "y": 536,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 777,
+          "y": 532,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 1080,
+          "y": 536,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1440,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "dark",
+      "width": 360,
+      "height": 800,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 255,
+          "w": 328,
+          "h": 260,
+          "lines": 10,
+          "font": 16
+        },
+        "projects": {
+          "x": 182,
+          "y": 679,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 35,
+          "y": 675,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 88,
+          "y": 627,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 328,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 328,
+          "h": 286,
+          "lines": 11,
+          "font": 16
+        },
+        "projects": {
+          "x": 182,
+          "y": 731,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 35,
+          "y": 727,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 88,
+          "y": 679,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 360,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 16,
+          "y": 223,
+          "w": 358,
+          "h": 234,
+          "lines": 9,
+          "font": 16
+        },
+        "projects": {
+          "x": 25,
+          "y": 537,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 221,
+          "y": 585,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 181,
+          "y": 537,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 16,
+          "y": 271,
+          "w": 358,
+          "h": 78,
+          "lines": 3,
+          "font": 16
+        },
+        "summary": {
+          "x": 16,
+          "y": 361,
+          "w": 358,
+          "h": 260,
+          "lines": 10,
+          "font": 16
+        },
+        "projects": {
+          "x": 25,
+          "y": 653,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 221,
+          "y": 701,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 181,
+          "y": 653,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 390,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 404,
+          "y": 510,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 257,
+          "y": 506,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 560,
+          "y": 510,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 24,
+          "y": 280,
+          "w": 720,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 24,
+          "y": 350,
+          "w": 720,
+          "h": 176,
+          "lines": 6,
+          "font": 18
+        },
+        "projects": {
+          "x": 404,
+          "y": 610,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 257,
+          "y": 606,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 560,
+          "y": 610,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 768,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 96,
+          "y": 310,
+          "w": 896,
+          "h": 117,
+          "lines": 4,
+          "font": 18
+        },
+        "projects": {
+          "x": 652,
+          "y": 511,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 505,
+          "y": 507,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 808,
+          "y": 511,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 96,
+          "y": 310,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 96,
+          "y": 380,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 652,
+          "y": 611,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 505,
+          "y": 607,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 808,
+          "y": 611,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1024,
+      "historicalGitHubRateLimitAfter": true
+    },
+    {
+      "locale": "fa",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "direction": "rtl",
+      "before": {
+        "professional": null,
+        "summary": {
+          "x": 368,
+          "y": 235,
+          "w": 896,
+          "h": 117,
+          "lines": 4,
+          "font": 18
+        },
+        "projects": {
+          "x": 924,
+          "y": 436,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 777,
+          "y": 432,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 1080,
+          "y": 436,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "after": {
+        "professional": {
+          "x": 368,
+          "y": 235,
+          "w": 896,
+          "h": 59,
+          "lines": 2,
+          "font": 18
+        },
+        "summary": {
+          "x": 368,
+          "y": 305,
+          "w": 896,
+          "h": 146,
+          "lines": 5,
+          "font": 18
+        },
+        "projects": {
+          "x": 924,
+          "y": 536,
+          "w": 143,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        },
+        "resume": {
+          "x": 777,
+          "y": 532,
+          "w": 136,
+          "h": 44,
+          "lines": 2,
+          "font": 14
+        },
+        "contact": {
+          "x": 1080,
+          "y": 536,
+          "w": 184,
+          "h": 36,
+          "lines": 2,
+          "font": 14
+        }
+      },
+      "documentWidthAfter": 1440,
+      "historicalGitHubRateLimitAfter": true
+    }
+  ]
+}
