@@ -1,0 +1,911 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-08",
+  "observationDate": "2026-11-28",
+  "fetchedRelease": {
+    "baseSha": "ea72bf020c8e2863dd5d2f8d43f71055de643392",
+    "originMainSha": "ea72bf020c8e2863dd5d2f8d43f71055de643392",
+    "productionSha": "ea72bf020c8e2863dd5d2f8d43f71055de643392",
+    "origin": "https://aliarghyani.ir",
+    "deploymentId": "dpl_E3MC3PxPZqrLsk7wwRZ2nqQE9DvR",
+    "state": "READY",
+    "target": "production",
+    "identityMethod": "Vercel deployment lookup by active domain before and after HTTP sample."
+  },
+  "http": {
+    "observedAtUtc": "2026-11-28T16:22:49.842Z",
+    "concurrency": 4,
+    "cases": 33,
+    "statusChecksPassed": 33,
+    "htmlPages": 23,
+    "publishedByLocale": {
+      "en": 8,
+      "fa": 9
+    },
+    "translatedPairs": 6,
+    "untranslatedArticles": 5,
+    "sitemapUrlCount": 21,
+    "rssItemCounts": {
+      "en": 8,
+      "fa": 9
+    },
+    "controls": {
+      "sitemapExact": true,
+      "rssExact": true,
+      "robotsAdvertisesSitemap": true,
+      "drafts404": true
+    },
+    "robotsTxt": [
+      "User-agent: *",
+      "Allow: /",
+      "Sitemap: https://aliarghyani.ir/sitemap.xml"
+    ],
+    "pdfs": [
+      {
+        "locale": "en",
+        "pages": 2,
+        "normalizedTextMatchesPrior": true,
+        "actualAnnotationLinksMatchPrior": true,
+        "renderedPagesMatchPrior": true,
+        "metadataKeysDiffer": [
+          "creationDate",
+          "modDate"
+        ],
+        "path": "/api/resume/pdf?locale=en&download=true",
+        "status": 200,
+        "mime": "application/pdf",
+        "language": "en",
+        "robots": "noindex",
+        "attachment": true,
+        "bytes": 78879,
+        "signature": true,
+        "binaryHashMatchesPriorSample": false
+      },
+      {
+        "locale": "fa",
+        "pages": 2,
+        "normalizedTextMatchesPrior": true,
+        "actualAnnotationLinksMatchPrior": true,
+        "renderedPagesMatchPrior": true,
+        "metadataKeysDiffer": [
+          "creationDate",
+          "modDate"
+        ],
+        "path": "/api/resume/pdf?locale=fa&download=true",
+        "status": 200,
+        "mime": "application/pdf",
+        "language": "fa",
+        "robots": "noindex",
+        "attachment": true,
+        "bytes": 178347,
+        "signature": true,
+        "binaryHashMatchesPriorSample": false
+      }
+    ],
+    "pages": [
+      {
+        "path": "/",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/",
+          "fa-IR": "https://aliarghyani.ir/fa"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "ProfilePage"
+        ],
+        "openGraph": {
+          "type": "website",
+          "url": "https://aliarghyani.ir/",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "identity": {
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani",
+          "jobTitle": "Frontend Engineer",
+          "url": "https://aliarghyani.ir/",
+          "sameAs": [
+            "https://github.com/aliarghyani",
+            "https://www.linkedin.com/in/aliarghyani/"
+          ]
+        }
+      },
+      {
+        "path": "/fa",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/",
+          "fa-IR": "https://aliarghyani.ir/fa"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "ProfilePage"
+        ],
+        "openGraph": {
+          "type": "website",
+          "url": "https://aliarghyani.ir/fa",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "identity": {
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی",
+          "jobTitle": "مهندس فرانت‌اند",
+          "url": "https://aliarghyani.ir/",
+          "sameAs": [
+            "https://github.com/aliarghyani",
+            "https://www.linkedin.com/in/aliarghyani/"
+          ]
+        }
+      },
+      {
+        "path": "/blog",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog",
+          "fa-IR": "https://aliarghyani.ir/fa/blog"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [],
+        "openGraph": {
+          "type": "website",
+          "url": "https://aliarghyani.ir/blog",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE"
+      },
+      {
+        "path": "/fa/blog",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog",
+          "fa-IR": "https://aliarghyani.ir/fa/blog"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [],
+        "openGraph": {
+          "type": "website",
+          "url": "https://aliarghyani.ir/fa/blog",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE"
+      },
+      {
+        "path": "/blog/beyond-the-second-brain",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/beyond-the-second-brain",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/beyond-the-second-brain",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/beyond-the-second-brain"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/beyond-the-second-brain",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/blog/career-change-huawei-to-frontend",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+          "image": "https://aliarghyani.ir/img/blog/big-career-change.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/blog/getting-started-with-nuxt-content",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/blog/graphify-vs-codebase-memory-mcp",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+          "image": "https://aliarghyani.ir/img/blog/graphify-cbm.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/blog/nuxt-ui-components",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/nuxt-ui-components",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/nuxt-ui-components"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/nuxt-ui-components",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/blog/typescript-best-practices",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/typescript-best-practices",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/typescript-best-practices"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/typescript-best-practices",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/blog/using-graphify-as-a-project-map",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+          "image": "https://aliarghyani.ir/img/blog/graphify-project-map.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/blog/why-i-started-personalized-mentorship",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+          "image": "https://aliarghyani.ir/img/blog/mentorship.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "Ali Arghyani"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/ai-may-shrink-your-job-market",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market",
+        "hreflang": {
+          "fa-IR": "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market",
+          "image": "https://aliarghyani.ir/img/blog/ai-job-market-shrink.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/beyond-the-second-brain",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/beyond-the-second-brain",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/beyond-the-second-brain",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/beyond-the-second-brain"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/beyond-the-second-brain",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/career-change-huawei-to-frontend",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend",
+          "image": "https://aliarghyani.ir/img/blog/big-career-change.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/graphify-to-codebase-memory-mcp",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp",
+          "image": "https://aliarghyani.ir/img/blog/graphify-cbm.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/nuxt-content-introduction",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/tailwind-rtl-tips",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips",
+        "hreflang": {
+          "fa-IR": "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/using-graphify-as-a-project-map",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+          "image": "https://aliarghyani.ir/img/blog/graphify-project-map.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/vue-composition-api",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/vue-composition-api",
+        "hreflang": {
+          "fa-IR": "https://aliarghyani.ir/fa/blog/vue-composition-api"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/vue-composition-api",
+          "image": "https://aliarghyani.ir/img/portfolio-og.png",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/fa/blog/why-i-started-personalized-mentorship",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship",
+        "hreflang": {
+          "en-US": "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+          "fa-IR": "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship"
+        },
+        "metaRobots": null,
+        "xRobotsTag": null,
+        "inSitemap": true,
+        "schemaTypes": [
+          "BlogPosting"
+        ],
+        "openGraph": {
+          "type": "article",
+          "url": "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship",
+          "image": "https://aliarghyani.ir/img/blog/mentorship.webp",
+          "titleAndDescriptionPresent": true
+        },
+        "eligibility": "ELIGIBLE_BY_CHECKED_DIRECTIVES",
+        "googleIndexStatus": "UNAVAILABLE",
+        "author": {
+          "@type": "Person",
+          "@id": "https://aliarghyani.ir/#person",
+          "name": "علی ارغیانی"
+        },
+        "inRss": true
+      },
+      {
+        "path": "/resume",
+        "http": 200,
+        "lang": "en-US",
+        "canonical": "https://aliarghyani.ir/resume",
+        "hreflang": {},
+        "metaRobots": "noindex",
+        "xRobotsTag": null,
+        "inSitemap": false,
+        "schemaTypes": [],
+        "openGraph": {
+          "type": null,
+          "url": null,
+          "image": null,
+          "titleAndDescriptionPresent": false
+        },
+        "eligibility": "EXPECTED_NOINDEX",
+        "googleIndexStatus": "UNAVAILABLE"
+      },
+      {
+        "path": "/fa/resume",
+        "http": 200,
+        "lang": "fa-IR",
+        "canonical": "https://aliarghyani.ir/fa/resume",
+        "hreflang": {},
+        "metaRobots": "noindex",
+        "xRobotsTag": null,
+        "inSitemap": false,
+        "schemaTypes": [],
+        "openGraph": {
+          "type": null,
+          "url": null,
+          "image": null,
+          "titleAndDescriptionPresent": false
+        },
+        "eligibility": "EXPECTED_NOINDEX",
+        "googleIndexStatus": "UNAVAILABLE"
+      }
+    ],
+    "draftProbes": [
+      {
+        "path": "/blog/draft-post",
+        "kind": "draft",
+        "expected": 404,
+        "status": 404,
+        "passStatus": true
+      },
+      {
+        "path": "/fa/blog/draft-post",
+        "kind": "draft",
+        "expected": 404,
+        "status": 404,
+        "passStatus": true
+      }
+    ],
+    "redirectProbes": [
+      {
+        "path": "/fa/blog/nuxt-content-introduction?source=st08&term=a%2Bb&term=c",
+        "host": "www.aliarghyani.ir",
+        "kind": "redirect",
+        "expected": 308,
+        "status": 308,
+        "passStatus": true,
+        "location": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction?source=st08&term=a%2Bb&term=c",
+        "preservesPathAndQuery": true
+      },
+      {
+        "path": "/fa/blog/nuxt-content-introduction?source=st08&term=a%2Bb&term=c",
+        "host": "aliarghyani.vercel.app",
+        "kind": "redirect",
+        "expected": 308,
+        "status": 308,
+        "passStatus": true,
+        "location": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction?source=st08&term=a%2Bb&term=c",
+        "preservesPathAndQuery": true
+      }
+    ],
+    "sourceAwareResultMatchesSt07": true,
+    "knownValidationException": "The initial PDF byte-hash comparison returned exit 1. Both PDF samples matched normalization of extracted text, link annotations, and rendered page pixels on follow-up. Parsed creationDate and modDate differ."
+  },
+  "searchConsole": {
+    "status": "UNAVAILABLE",
+    "requestedProperty": "aliarghyani.ir",
+    "candidateDomainPropertyId": "sc-domain:aliarghyani.ir",
+    "evidence": "No connected or authorized property session was available. Unauthenticated property request redirected to the public Search Console about page.",
+    "fieldsUnavailable": [
+      "property type",
+      "verification",
+      "sitemap processing, last read and discovered count",
+      "indexed/non-indexed totals and reasons",
+      "Google canonical and last crawl",
+      "HTTPS",
+      "Core Web Vitals field data",
+      "performance dates, clicks, impressions, CTR, average position, queries, pages and devices"
+    ],
+    "representativeUrls": [
+      "/",
+      "/fa",
+      "/blog",
+      "/fa/blog",
+      "/blog/beyond-the-second-brain",
+      "/fa/blog/beyond-the-second-brain",
+      "/blog/getting-started-with-nuxt-content",
+      "/fa/blog/nuxt-content-introduction",
+      "/blog/typescript-best-practices",
+      "/resume",
+      "/fa/resume"
+    ]
+  },
+  "brandedSearch": {
+    "date": "2026-11-28",
+    "provider": "OpenAI Web Search",
+    "localeOrRegion": "UNKNOWN",
+    "method": "Four ordinary queries, selected identity-matched destination URLs from one response per query. Other namesakes and personal social posts omitted. Not a direct Google SERP, rank or index measurement.",
+    "observations": [
+      {
+        "query": "Ali Arghyani",
+        "canonicalDomainDirectResult": false,
+        "oldDomainDirectResult": true,
+        "professionalProfileResult": true,
+        "observedPortfolioDestinations": [
+          "https://aliarghyani.vercel.app/",
+          "https://aliarghyani.vercel.app/fa"
+        ],
+        "observedProfessionalProfileDestinations": [
+          "https://github.com/aliarghyani",
+          "https://ir.linkedin.com/in/aliarghyani"
+        ],
+        "otherRelevantResultDestinations": [
+          "https://vibedprojects.com/projects/commons/aliarghyani",
+          "https://gist.github.com/aliarghyani"
+        ]
+      },
+      {
+        "query": "علی ارغیانی",
+        "canonicalDomainDirectResult": false,
+        "oldDomainDirectResult": true,
+        "professionalProfileResult": false,
+        "observedPortfolioDestinations": [
+          "https://aliarghyani.vercel.app/fa"
+        ],
+        "observedProfessionalProfileDestinations": [],
+        "otherRelevantResultDestinations": []
+      },
+      {
+        "query": "Ali Arghyani Frontend Engineer",
+        "canonicalDomainDirectResult": false,
+        "oldDomainDirectResult": true,
+        "professionalProfileResult": true,
+        "observedPortfolioDestinations": [
+          "https://aliarghyani.vercel.app/",
+          "https://aliarghyani.vercel.app/fa"
+        ],
+        "observedProfessionalProfileDestinations": [
+          "https://github.com/aliarghyani",
+          "https://ir.linkedin.com/in/aliarghyani"
+        ],
+        "otherRelevantResultDestinations": [
+          "https://medium.com/@aliarghyani/a-big-career-change-from-7-years-at-huawei-to-frontend-development-ff66dcf1e85c",
+          "https://gist.github.com/aliarghyani"
+        ]
+      },
+      {
+        "query": "علی ارغیانی برنامه‌نویس",
+        "canonicalDomainDirectResult": false,
+        "oldDomainDirectResult": true,
+        "professionalProfileResult": false,
+        "observedPortfolioDestinations": [
+          "https://aliarghyani.vercel.app/fa"
+        ],
+        "observedProfessionalProfileDestinations": [],
+        "otherRelevantResultDestinations": []
+      }
+    ]
+  },
+  "hosting": {
+    "provider": "Vercel",
+    "plan": "UNAVAILABLE",
+    "utilization": "UNAVAILABLE",
+    "projectEvidence": "Read-only project and team lookups confirmed project ownership and deployments, without billing tier or project usage.",
+    "publicUseEvidence": [
+      "Personal portfolio with articles, projects and résumés",
+      "Bilingual availability for selected freelance, part-time and contract engagements",
+      "One-to-one mentorship and introductory-call links",
+      "No visible pricing, payment, checkout or commercial fulfillment on inspected pages"
+    ],
+    "conditionalHobbyAllowances": {
+      "fastDataTransferGB": 100,
+      "fastOriginTransferGB": 10,
+      "cdnRequests": 1000000,
+      "activeCpuHours": 4,
+      "provisionedMemoryGBHours": 360,
+      "functionInvocations": 1000000
+    },
+    "sources": [
+      "https://vercel.com/docs/plans/hobby",
+      "https://vercel.com/docs/limits",
+      "https://vercel.com/docs/limits/fair-use-guidelines"
+    ]
+  },
+  "phase01": {
+    "closure": "CLOSED WITH DEFERRED ISSUES",
+    "warning": "Pre-existing article hydration mismatch",
+    "liveReproductions": 7,
+    "preSt07NitroReproductions": 3,
+    "functionalMobileJourneys": 6,
+    "performanceEvidence": "Historical ST-06 Production, no new Lighthouse campaign in ST-08."
+  }
+}
