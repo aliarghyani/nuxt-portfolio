@@ -1,0 +1,1664 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-09",
+  "baseSha": "9f6f7fbb9b48613cb3830bf48e50c36f977314c2",
+  "scope": "Material positioning, chronological, responsibility and project claims. Current wording is an excerpt inventory. Empty locale lists indicate an unpublished aspiration.",
+  "categoryDefinitions": {
+    "VERIFIED PUBLIC EVIDENCE": "A visible source or artifact supports the explicitly scoped observation.",
+    "OWNER-CONFIRMED FACT": "Recorded approved strategy, facts or chronology.",
+    "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED": "Current public wording or historical note supports what is stated.",
+    "TEAM CONTRIBUTION": "Team outcome or shared product work, with personal scope separately identified.",
+    "IMPACT NOT QUANTIFIED": "Impact not quantified.",
+    "REQUIRES OWNER CONFIRMATION": "Specific approval, scope, evidence or external field remains unresolved."
+  },
+  "claims": [
+    {
+      "id": "ST09-C01",
+      "topic": "Current professional identity",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Frontend Engineer",
+            "source": "app/data/portfolio.ts",
+            "line": 7
+          },
+          {
+            "text": "Frontend Engineer | AI-Assisted Solutions & Workflow Automation | Process Improvement & Operational Performance",
+            "source": "app/data/resume.en.ts",
+            "line": 21
+          }
+        ],
+        "fa": [
+          {
+            "text": "مهندس فرانت‌اند",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 25
+          },
+          {
+            "text": "مهندس فرانت‌اند | توسعه با کمک هوش مصنوعی و خودکارسازی گردش‌کارها | بهبود فرایندها و عملکرد عملیاتی",
+            "source": "app/data/resume.fa.ts",
+            "line": 117
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés",
+        "Person JSON-LD"
+      ],
+      "context": "Headline and short identity",
+      "contribution": "Professional identity and work focus.",
+      "evidenceCategories": [
+        "OWNER-CONFIRMED FACT",
+        "VERIFIED PUBLIC EVIDENCE"
+      ],
+      "evidenceAvailable": [
+        "docs/execution-pack/portfolio_phase2_execution_pack.md",
+        "docs/career-alignment-2026-11-18.md",
+        "Chrome and PDF verified the localized labels."
+      ],
+      "evidenceMissing": [],
+      "confidence": "HIGH",
+      "recommendedAction": "KEEP both labels and short public identity.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C02",
+      "topic": "Value proposition",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Practical solutions for complex workflows",
+            "source": "app/data/portfolio.ts",
+            "line": 8
+          }
+        ],
+        "fa": [
+          {
+            "text": "راهکارهای عملی برای گردش‌کارهای پیچیده",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 26
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage"
+      ],
+      "context": "Hero H1",
+      "contribution": "Message for visitors about approach to work.",
+      "evidenceCategories": [
+        "OWNER-CONFIRMED FACT",
+        "VERIFIED PUBLIC EVIDENCE"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Observed in all four browser samples."
+      ],
+      "evidenceMissing": [],
+      "confidence": "HIGH",
+      "recommendedAction": "KEEP both existing H1s.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C03",
+      "topic": "Core stack, healthcare interfaces and telecom transition",
+      "currentWording": {
+        "en": [
+          {
+            "text": "I’ve worked in frontend development since 2023, building Vue and Nuxt interfaces for business teams and, more recently, for patients and clinic staff. At NexaPortal I help turn conversations about daily work into forms, permissions, and scheduling tools. Seven years in telecom taught me to investigate failures and automate recurring reports. I bring that experience to process improvement and use AI-assisted development with code review and testing.",
+            "source": "app/data/portfolio.ts",
+            "line": 11
+          },
+          {
+            "text": "Frontend engineer building Vue, Nuxt, and TypeScript applications since 2023. Working remotely for NexaPortal, I build forms, role-aware interfaces, and messaging tools for patients and clinic staff. I review and test code developed with Codex. My earlier seven years in telecom included leading network performance analysis and automating reports with Python, Pandas, and Excel.",
+            "source": "app/data/resume.en.ts",
+            "line": 47
+          }
+        ],
+        "fa": [
+          {
+            "text": "از سال ۲۰۲۳ در توسعهٔ فرانت‌اند کار می‌کنم. برای تیم‌های کسب‌وکار رابط کاربری ساخته‌ام و این روزها تمرکزم روی ابزارهای بیماران و کارکنان کلینیک است. در نکساپورتال، از گفت‌وگو با تیم تا طراحی فرم‌ها، تعیین دسترسی‌ها و پیاده‌سازی ابزارهای نوبت‌دهی مشارکت دارم. هفت سال کار در عملیات مخابرات به من یاد داد چطور علت اختلال را پیدا کنم و تهیهٔ گزارش‌های تکراری را خودکار کنم. در توسعهٔ فرانت‌اند هم از همین تجربه و از ابزارهای هوش مصنوعی همراه با بازبینی و آزمون کد کمک می‌گیرم.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 36
+          },
+          {
+            "text": "از سال ۲۰۲۳ با Vue، Nuxt و TypeScript رابط کاربری نرم‌افزارهای تحت وب را توسعه می‌دهم. در نکساپورتال، به‌صورت دورکار روی فرم‌ها، پیام‌رسانی و رابط‌های متناسب با سطح دسترسی بیماران و کارکنان کلینیک‌ها کار می‌کنم. در توسعه از Codex کمک می‌گیرم و خروجی را بازبینی و تست می‌کنم. پیش از آن، هفت سال در مخابرات فعالیت داشتم؛ تیم تحلیل عملکرد شبکه را سرپرستی کردم و گزارش‌گیری را با Python، Pandas و Excel خودکار کردم.",
+            "source": "app/data/resume.fa.ts",
+            "line": 120
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés",
+        "Person description"
+      ],
+      "context": "Professional summaries",
+      "contribution": "Frontend work since 2023, distinct prior telecom period. AI used within a review workflow.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "VERIFIED PUBLIC EVIDENCE"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Source and current rendering. Public portfolio code supports the stack and verification practice."
+      ],
+      "evidenceMissing": [
+        "Project-specific employment proof is outside the public record."
+      ],
+      "confidence": "HIGH for published text; MEDIUM for externally unverified work details",
+      "recommendedAction": "KEEP résumé summaries; propose only the homepage opening. Keep the existing telecom and AI sentences.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P02"
+      ]
+    },
+    {
+      "id": "ST09-C04",
+      "topic": "Availability signal",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Available for selected freelance and contract projects.",
+            "source": "app/data/portfolio.ts",
+            "line": 14
+          },
+          {
+            "text": "Share the problem, current workflow, and constraints. I’m available for selected software implementation, frontend, and workflow automation projects on a freelance, part-time, or contract basis.",
+            "source": "app/data/portfolio.ts",
+            "line": 327
+          }
+        ],
+        "fa": [
+          {
+            "text": "آماده همکاری در پروژه‌های منتخب فریلنسری و قراردادی.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 27
+          },
+          {
+            "text": "درباره مسئله، گردش‌کار فعلی و محدودیت‌ها بنویسید. برای پروژه‌های منتخب توسعه نرم‌افزار، فرانت‌اند و خودکارسازی گردش‌کار، به‌صورت فریلنسری، پاره‌وقت یا قراردادی آماده همکاری هستم.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 147
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage"
+      ],
+      "context": "Hero badge and contact section",
+      "contribution": "Owner availability statement.",
+      "evidenceCategories": [
+        "VERIFIED PUBLIC EVIDENCE",
+        "REQUIRES OWNER CONFIRMATION"
+      ],
+      "evidenceAvailable": [
+        "docs/execution-pack/portfolio_phase2_execution_pack.md",
+        "Both homepages display the freelance/contract badge before the headline."
+      ],
+      "evidenceMissing": [
+        "Owner preference for naming employment in the badge and preserving the contract option."
+      ],
+      "confidence": "HIGH for current signal",
+      "recommendedAction": "Offer one employment-first badge option; preserve the contact mechanism.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P03"
+      ]
+    },
+    {
+      "id": "ST09-C05",
+      "topic": "Discovery, development and verification",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Understand the workflow, people, and constraints before choosing software. I draw on operational analysis and stakeholder discussions to structure requirements, identify bottlenecks, and clarify what needs further discovery.",
+            "source": "app/data/portfolio.ts",
+            "line": 93
+          },
+          {
+            "text": "Translate requirements into bounded implementation tasks. I build maintainable Vue/Nuxt applications and use Codex with repository context, explicit instructions, and review. Automation and broader system design are areas I’m developing through focused projects.",
+            "source": "app/data/portfolio.ts",
+            "line": 105
+          },
+          {
+            "text": "Check behavior against acceptance criteria, inspect failures, and keep limitations visible. My operational background informs how I use metrics, tests, browser checks, and decision records to review delivery and guide the next iteration.",
+            "source": "app/data/portfolio.ts",
+            "line": 117
+          }
+        ],
+        "fa": [
+          {
+            "text": "پیش از انتخاب نرم‌افزار، گردش‌کار، افراد و محدودیت‌ها را می‌شناسم. تجربه تحلیل عملیاتی و گفت‌وگو با ذی‌نفعان را برای ساختاردهی نیازمندی‌ها، شناسایی گلوگاه‌ها و روشن‌کردن پرسش‌های باز به کار می‌گیرم.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 112
+          },
+          {
+            "text": "نیازمندی‌ها را به وظایف اجرایی با محدوده مشخص تبدیل می‌کنم. با Vue و Nuxt نرم‌افزار قابل‌نگهداشت می‌سازم و از Codex با شناخت مخزن، دستورهای روشن و بازبینی کمک می‌گیرم. خودکارسازی و طراحی سیستم را در پروژه‌های هدفمند توسعه می‌دهم.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 124
+          },
+          {
+            "text": "رفتار نرم‌افزار را با معیارهای پذیرش می‌سنجم، خطاها را بررسی می‌کنم و محدودیت‌ها را روشن نگه می‌دارم. تجربه عملیاتی‌ام در استفاده از شاخص‌ها، تست، بررسی مرورگر و ثبت تصمیم‌ها برای بازبینی تحویل و تعیین گام بعدی نقش دارد.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 136
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage services"
+      ],
+      "context": "How I work",
+      "contribution": "Individual method and growing system-design practice; job title makes no leadership claim.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "VERIFIED PUBLIC EVIDENCE",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "Public portfolio change and verification history",
+        "docs/phase01-content-audit.md"
+      ],
+      "evidenceMissing": [
+        "Evidence for outcomes of applying the method in specific employers."
+      ],
+      "confidence": "HIGH for described practice; MEDIUM across individual projects",
+      "recommendedAction": "KEEP the three steps. Preserve the developing framing.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C06",
+      "topic": "NexaPortal official title and date",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Full-time",
+            "source": "app/data/portfolio.ts",
+            "line": 336
+          },
+          {
+            "text": "Frontend Developer",
+            "source": "app/data/portfolio.ts",
+            "line": 339
+          },
+          {
+            "text": "Dec 2024",
+            "source": "app/data/portfolio.ts",
+            "line": 340
+          },
+          {
+            "text": "Frontend Developer",
+            "source": "app/data/resume.en.ts",
+            "line": 53
+          },
+          {
+            "text": "2024-12",
+            "source": "app/data/resume.en.ts",
+            "line": 55
+          }
+        ],
+        "fa": [
+          {
+            "text": "تمام‌وقت",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 170
+          },
+          {
+            "text": "توسعه‌دهندهٔ فرانت‌اند",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 173
+          },
+          {
+            "text": "دسامبر ۲۰۲۴",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 174
+          },
+          {
+            "text": "توسعه‌دهنده فرانت‌اند",
+            "source": "app/data/resume.fa.ts",
+            "line": 9
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage experience",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "NexaPortal, remote, full time on homepage",
+      "contribution": "Individual employment title and chronology.",
+      "evidenceCategories": [
+        "OWNER-CONFIRMED FACT",
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Both résumés inherit the same month and have no end date."
+      ],
+      "evidenceMissing": [
+        "HR records were outside the review."
+      ],
+      "confidence": "HIGH for owner-confirmed title and consistency",
+      "recommendedAction": "KEEP Frontend Developer and December 2024–present. Full-time on homepage; résumé title already supplies role, with remote location.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C07",
+      "topic": "NexaPortal application contribution and architecture",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Built end-user app and admin dashboard",
+            "source": "app/data/portfolio.ts",
+            "line": 346
+          },
+          {
+            "text": "Developing patient interfaces and operational workflows for Elara Medical and Artemis Clinics through NexaPortal.",
+            "source": "app/data/portfolio.ts",
+            "line": 343
+          },
+          {
+            "text": "Implementing Vue 3 + TypeScript architecture with Vuetify, Vite, Pinia, RBAC and i18n; focus on DX, performance and a11y.",
+            "source": "app/data/portfolio.ts",
+            "line": 345
+          },
+          {
+            "text": "PWA features, form-heavy flows, calendar and scheduling UX, Google API integrations, and real‑time via WebSocket.",
+            "source": "app/data/portfolio.ts",
+            "line": 347
+          },
+          {
+            "text": "Quality gates: ESLint strict, E2E tests with Cypress, CI‑friendly builds and code reviews.",
+            "source": "app/data/portfolio.ts",
+            "line": 348
+          }
+        ],
+        "fa": [
+          {
+            "text": "ساخت اپ کاربر و داشبورد ادمین",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 180
+          },
+          {
+            "text": "توسعه رابط‌های بیماران و گردش‌کارهای عملیاتی Elara Medical و Artemis Clinics از طریق NexaPortal.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 177
+          },
+          {
+            "text": "پیاده‌سازی معماری Vue 3 + TypeScript با Vuetify، Vite، Pinia، RBAC و i18n؛ تمرکز بر DX، عملکرد و دسترس‌پذیری.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 179
+          },
+          {
+            "text": "قابلیت‌های PWA، فرم‌های چندمرحله‌ای، تقویم و زمان‌بندی، یکپارچه‌سازی با Google API و بلادرنگ با WebSocket.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 181
+          },
+          {
+            "text": "بازبینی کد، بررسی ایستا با ESLint و آزمون سرتاسری با Cypress در فرایند تحویل نرم‌افزار.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 182
+          }
+        ]
+      },
+      "wordingScope": "Exact published excerpt; account/admin destination omitted.",
+      "outputs": [
+        "EN/FA homepage experience"
+      ],
+      "context": "NexaPortal / Elara and Artemis",
+      "contribution": "Frontend work on team products; broad app/dashboard wording leaves personal scope unclear.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "TEAM CONTRIBUTION",
+        "REQUIRES OWNER CONFIRMATION"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Published Elara role describes concrete UI work."
+      ],
+      "evidenceMissing": [
+        "Division of architecture and implementation ownership, per-product feature attribution, approval for sharing corporate evidence."
+      ],
+      "confidence": "HIGH for wording ambiguity; MEDIUM for feature attribution",
+      "recommendedAction": "Narrow the broad experience sentence to frontend interfaces.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P05",
+        "ST09-P08"
+      ]
+    },
+    {
+      "id": "ST09-C08",
+      "topic": "PDF template editor",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Built a drag-and-drop **PDF template editor** with dynamic variables and multi-page support so staff could update patient document templates without requesting a code change each time",
+            "source": "app/data/resume.en.ts",
+            "line": 58
+          }
+        ],
+        "fa": [
+          {
+            "text": "ساخت **ویرایشگر قالب PDF** با فیلدهای پویا و امکان جابه‌جایی اجزا؛ کارکنان می‌توانند قالب مدارک چندصفحه‌ای بیمار را بدون نیاز به تغییر کد ویرایش کنند",
+            "source": "app/data/resume.fa.ts",
+            "line": 13
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "NexaPortal résumé highlights",
+      "contribution": "Claimed personal frontend implementation. Staff template editability is a functional description.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "HTML and PDF both include the bullet."
+      ],
+      "evidenceMissing": [
+        "Artifact identifying project, personal scope and real outcomes; no measured time savings."
+      ],
+      "confidence": "MEDIUM",
+      "recommendedAction": "KEEP current wording pending evidence for stronger claims or attribution.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P08"
+      ]
+    },
+    {
+      "id": "ST09-C09",
+      "topic": "Permission-aware UI and form builder",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Built **permission-aware interfaces** that show or enable form fields according to the user’s role and field-level permissions",
+            "source": "app/data/resume.en.ts",
+            "line": 59
+          },
+          {
+            "text": "Developed a **schema-based form builder** with validation and drag-and-drop arrangement to support reusable form workflows",
+            "source": "app/data/resume.en.ts",
+            "line": 60
+          }
+        ],
+        "fa": [
+          {
+            "text": "پیاده‌سازی **رابط کاربری متناسب با سطح دسترسی (RBAC)** تا فیلدهای فرم بر اساس نقش و مجوز هر کاربر نمایش داده یا فعال شوند",
+            "source": "app/data/resume.fa.ts",
+            "line": 14
+          },
+          {
+            "text": "ساخت **فرم‌ساز مبتنی بر طرح‌واره** با اعتبارسنجی ورودی‌ها و امکان تغییر ترتیب فیلدها با کشیدن و رهاکردن",
+            "source": "app/data/resume.fa.ts",
+            "line": 15
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "NexaPortal résumé highlights",
+      "contribution": "Claimed frontend form behavior; backend authorization ownership is unspecified.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "REQUIRES OWNER CONFIRMATION"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Field-level display/enable behavior and schema form work are in both CVs."
+      ],
+      "evidenceMissing": [
+        "Artifact showing exact scope and authorization boundary."
+      ],
+      "confidence": "MEDIUM",
+      "recommendedAction": "KEEP scoped UI statements; use a functional label if authorizing any wording refinement.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P08"
+      ]
+    },
+    {
+      "id": "ST09-C10",
+      "topic": "Real-time messaging, code splitting and state",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Implemented real-time messaging via **Pusher WebSockets** supporting WhatsApp and in-app channels",
+            "source": "app/data/resume.en.ts",
+            "line": 61
+          },
+          {
+            "text": "Applied code splitting and lazy loading to frontend features and managed application state with Pinia",
+            "source": "app/data/resume.en.ts",
+            "line": 62
+          }
+        ],
+        "fa": [
+          {
+            "text": "پیاده‌سازی پیام‌رسانی بلادرنگ در واتس‌اپ و داخل برنامه با **Pusher WebSockets**",
+            "source": "app/data/resume.fa.ts",
+            "line": 16
+          },
+          {
+            "text": "تقسیم کد و بارگذاری تدریجی بخش‌ها، با مدیریت وضعیت در Pinia",
+            "source": "app/data/resume.fa.ts",
+            "line": 17
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "NexaPortal résumé highlights",
+      "contribution": "Claimed personal frontend integration. Other channel/backend ownership is unspecified.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "REQUIRES OWNER CONFIRMATION",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "Matching claims in active HTML and PDF."
+      ],
+      "evidenceMissing": [
+        "Publishable feature ownership and performance comparison."
+      ],
+      "confidence": "MEDIUM",
+      "recommendedAction": "KEEP implementation facts at NexaPortal scope. Do not attach speed claims or backend ownership.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P08"
+      ]
+    },
+    {
+      "id": "ST09-C11",
+      "topic": "Elara individual frontend work",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Implemented Vue 3/TypeScript interfaces with Vuetify and Pinia, connecting forms, scheduling, and real-time updates to APIs while handling validation and user permissions in the UI.",
+            "source": "app/data/portfolio.ts",
+            "line": 744
+          }
+        ],
+        "fa": [
+          {
+            "text": "پیاده‌سازی رابط با Vue 3، TypeScript، Vuetify و Pinia؛ اتصال فرم‌ها، زمان‌بندی و به‌روزرسانی‌های بلادرنگ به API همراه با اعتبارسنجی و مدیریت مجوزها در رابط کاربری.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 560
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage project cards"
+      ],
+      "context": "Elara Panel",
+      "contribution": "Personal Vue/TypeScript UI work inside a team product.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "TEAM CONTRIBUTION"
+      ],
+      "evidenceAvailable": [
+        "Public project card and prior alignment notes",
+        "https://app.elaramedical.com/"
+      ],
+      "evidenceMissing": [
+        "Release receipt or clean evidence per screen/integration. Public entry point does not establish authorship."
+      ],
+      "confidence": "MEDIUM",
+      "recommendedAction": "KEEP the bounded project-role line; reuse its scope in experience. Tie specific claims to ST-10B evidence.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P05",
+        "ST09-P10"
+      ]
+    },
+    {
+      "id": "ST09-C12",
+      "topic": "Elara delivered versus measured outcome",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Delivered patient and admin screens that bring forms, scheduling, and real-time communication into daily medical tourism workflows.",
+            "source": "app/data/portfolio.ts",
+            "line": 764
+          },
+          {
+            "text": "Active",
+            "source": "app/data/portfolio.ts",
+            "line": 766
+          }
+        ],
+        "fa": [
+          {
+            "text": "تحویل صفحات بیمار و مدیریت برای استفاده از فرم‌ها، زمان‌بندی و ارتباط بلادرنگ در گردش‌کارهای روزانه گردشگری سلامت.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 580
+          },
+          {
+            "text": "فعال",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 582
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage project cards"
+      ],
+      "context": "Elara Panel",
+      "contribution": "Current project card states delivered frontend screens and team-level workflow context.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "TEAM CONTRIBUTION",
+        "IMPACT NOT QUANTIFIED",
+        "REQUIRES OWNER CONFIRMATION"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "ST-08 observed the public entry point."
+      ],
+      "evidenceMissing": [
+        "Release scope, actual workflow deployment, access authorization and independently measured outcomes."
+      ],
+      "confidence": "MEDIUM for stated delivery; UNVERIFIED for impact",
+      "recommendedAction": "KEEP as documented context; do not broaden delivery/impact claims. Require release evidence for ST-10B.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P08",
+        "ST09-P10"
+      ]
+    },
+    {
+      "id": "ST09-C13",
+      "topic": "Artemis team contribution",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Contributing to Artemis product and technical discussions with the CEO, turning voice and text discussions into structured requirements and implementation context, and supporting planning, frontend delivery, and verification.",
+            "source": "app/data/portfolio.ts",
+            "line": 344
+          },
+          {
+            "text": "Through NexaPortal, I contribute to product and technical discussions with the CEO, structure requirements from voice and text discussions, and support implementation planning, frontend delivery, UI/UX, and verification. I use scoped AI-assisted tasks with acceptance criteria and corrective review.",
+            "source": "app/data/portfolio.ts",
+            "line": 795
+          },
+          {
+            "text": "Develop patient and staff interfaces for **Elara Medical** and **Artemis Clinics**. On Artemis, work with the CEO and the team to define requirements, plan features, implement them, and verify the result",
+            "source": "app/data/resume.en.ts",
+            "line": 57
+          }
+        ],
+        "fa": [
+          {
+            "text": "مشارکت در گفت‌وگوهای محصولی و فنی آرتمیس با مدیرعامل، تبدیل گفت‌وگوهای صوتی و متنی به نیازمندی ساخت‌یافته و زمینه پیاده‌سازی، و همراهی در برنامه‌ریزی، توسعه فرانت‌اند و بررسی نتیجه.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 178
+          },
+          {
+            "text": "از طریق NexaPortal در گفت‌وگوهای محصولی و فنی با مدیرعامل، ساختاردهی نیازمندی‌ها از گفت‌وگوهای صوتی و متنی، برنامه‌ریزی اجرا، توسعه فرانت‌اند، طراحی تجربه و رابط کاربری و بررسی نتیجه مشارکت دارم. وظایف مبتنی بر هوش مصنوعی را با محدوده روشن، معیار پذیرش و بازبینی اصلاحی پیش می‌برم.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 611
+          },
+          {
+            "text": "توسعه پنل بیماران و کارکنان **Elara Medical** و **Artemis Clinics**؛ در آرتمیس برای مشخص‌کردن نیازمندی‌ها، برنامه‌ریزی، پیاده‌سازی و آزمون قابلیت‌ها با مدیرعامل و تیم همکاری می‌کنم",
+            "source": "app/data/resume.fa.ts",
+            "line": 12
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage experience",
+        "EN/FA homepage project cards",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "Artemis Clinics via NexaPortal",
+      "contribution": "Collaborative product discussions, requirements, planning, frontend and verification.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "TEAM CONTRIBUTION",
+        "REQUIRES OWNER CONFIRMATION"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Both résumés explicitly describe work with CEO and team."
+      ],
+      "evidenceMissing": [
+        "Feature-by-feature personal responsibility and status; documented UI/UX scope."
+      ],
+      "confidence": "MEDIUM",
+      "recommendedAction": "Offer an exact shared responsibility sentence for the web card; keep the already bounded résumé line.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P06",
+        "ST09-P08",
+        "ST09-P11"
+      ]
+    },
+    {
+      "id": "ST09-C14",
+      "topic": "Artemis stage and user workflow",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Artemis Clinics is a healthcare product I contribute to through NexaPortal, helping patients explore services and begin medical travel workflows.",
+            "source": "app/data/portfolio.ts",
+            "line": 794
+          },
+          {
+            "text": "Implemented healthcare service interfaces; website development is ongoing and available as a development preview.",
+            "source": "app/data/portfolio.ts",
+            "line": 804
+          },
+          {
+            "text": "Website in development",
+            "source": "app/data/portfolio.ts",
+            "line": 806
+          },
+          {
+            "text": "Website development preview",
+            "source": "app/data/portfolio.ts",
+            "line": 810
+          },
+          {
+            "text": "Website",
+            "source": "app/data/portfolio.ts",
+            "line": 815
+          }
+        ],
+        "fa": [
+          {
+            "text": "Artemis Clinics محصول حوزه سلامت است که از طریق NexaPortal در توسعه آن مشارکت دارم.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 610
+          },
+          {
+            "text": "پیاده‌سازی رابط‌های معرفی خدمات سلامت؛ وب‌سایت همچنان در حال توسعه است و پیش‌نمایش توسعه آن قابل مشاهده است.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 619
+          },
+          {
+            "text": "وب‌سایت در حال توسعه",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 621
+          },
+          {
+            "text": "پیش‌نمایش توسعه وب‌سایت",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 625
+          },
+          {
+            "text": "وب‌سایت",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 630
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage project cards"
+      ],
+      "context": "Artemis site and application routes",
+      "contribution": "Portfolio text claims implemented interfaces and ongoing website development; team delivery state.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "TEAM CONTRIBUTION",
+        "REQUIRES OWNER CONFIRMATION",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "Public project card uses separate preview and app URLs; only reachability was observed in ST-08."
+      ],
+      "evidenceMissing": [
+        "Actual current stage of the two endpoints, public status by feature and approved labels."
+      ],
+      "confidence": "HIGH for current labels; UNVERIFIED for delivery state",
+      "recommendedAction": "KEEP current status until owner supplies public scope. Show precise destination label if verified.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P08",
+        "ST09-P11"
+      ]
+    },
+    {
+      "id": "ST09-C15",
+      "topic": "DigiHinet accepted chronology and calendar shift",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Part-time · Temporary",
+            "source": "app/data/portfolio.ts",
+            "line": 367
+          },
+          {
+            "text": "Advisor to the CEO & Technical Team",
+            "source": "app/data/portfolio.ts",
+            "line": 370
+          },
+          {
+            "text": "Apr 2026",
+            "source": "app/data/portfolio.ts",
+            "line": 371
+          },
+          {
+            "text": "Oct 2026",
+            "source": "app/data/portfolio.ts",
+            "line": 372
+          },
+          {
+            "text": "Advisor to the CEO & Technical Team (Part-time, Temporary)",
+            "source": "app/data/resume.en.ts",
+            "line": 67
+          },
+          {
+            "text": "2026-04",
+            "source": "app/data/resume.en.ts",
+            "line": 68
+          },
+          {
+            "text": "2026-10",
+            "source": "app/data/resume.en.ts",
+            "line": 69
+          }
+        ],
+        "fa": [
+          {
+            "text": "پاره‌وقت · موقت",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 201
+          },
+          {
+            "text": "مشاور مدیرعامل و تیم فنی",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 204
+          },
+          {
+            "text": "اردیبهشت ۱۴۰۵",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 205
+          },
+          {
+            "text": "مهر ۱۴۰۵",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 206
+          },
+          {
+            "text": "مشاور مدیرعامل و تیم فنی (پاره‌وقت، موقت)",
+            "source": "app/data/resume.fa.ts",
+            "line": 22
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage experience",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "DigiHinet, temporary part-time",
+      "contribution": "Individual advisor role; overlapping periods with NexaPortal are compatible with part-time status.",
+      "evidenceCategories": [
+        "OWNER-CONFIRMED FACT",
+        "VERIFIED PUBLIC EVIDENCE"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "ST-09 owner brief confirms April–October 2026; Persian résumé inherits the EN dates."
+      ],
+      "evidenceMissing": [
+        "Day precision and current Jobvision fields are unavailable."
+      ],
+      "confidence": "HIGH",
+      "recommendedAction": "Align the Persian homepage to Gregorian month labels; KEEP both résumés.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P04"
+      ]
+    },
+    {
+      "id": "ST09-C16",
+      "topic": "DigiHinet scope and implementation distinction",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Advised the CEO and technical team on business problems, technical options, and requirements during a temporary, part-time engagement",
+            "source": "app/data/resume.en.ts",
+            "line": 71
+          },
+          {
+            "text": "Participated in soft-skills interviews and helped newcomers clarify career directions, learning priorities, and professional growth",
+            "source": "app/data/resume.en.ts",
+            "line": 72
+          },
+          {
+            "text": "During a temporary, part-time engagement at DigiHinet, I advised the CEO and technical team, participated in interviews focused on soft skills, and helped newcomers clarify career directions and development priorities.",
+            "source": "app/data/mentorship.ts",
+            "line": 41
+          }
+        ],
+        "fa": [
+          {
+            "text": "همکاری پاره‌وقت با مدیرعامل و تیم فنی برای بررسی مسائل کسب‌وکار، ارزیابی گزینه‌های فنی و روشن‌کردن نیازمندی‌ها",
+            "source": "app/data/resume.fa.ts",
+            "line": 24
+          },
+          {
+            "text": "مشارکت در مصاحبه‌های مهارت‌های نرم و راهنمایی نیروهای تازه‌وارد برای انتخاب مسیر شغلی و تعیین اولویت‌های یادگیری",
+            "source": "app/data/resume.fa.ts",
+            "line": 25
+          },
+          {
+            "text": "در همکاری موقت و پاره‌وقت با دیجی‌هاینت، مشاور مدیرعامل و تیم فنی بودم؛ در مصاحبه‌هایی با تمرکز بر مهارت‌های نرم مشارکت داشتم و به تازه‌واردها برای روشن‌کردن مسیر شغلی و اولویت‌های رشدشان کمک کردم.",
+            "source": "app/data/mentorship.ts",
+            "line": 117
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage experience",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés",
+        "EN/FA mentorship"
+      ],
+      "context": "DigiHinet",
+      "contribution": "Consulting, technical option and requirements assessment, interviews and guidance.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Localized statements describe an advisory engagement."
+      ],
+      "evidenceMissing": [
+        "Evidence that recommendations were adopted or implemented, or that an outcome was measured."
+      ],
+      "confidence": "HIGH for scope in copy; MEDIUM for responsibilities beyond the aligned records",
+      "recommendedAction": "KEEP advice, recommendations and guidance. Reserve implementation or impact for separate proof.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01",
+        "ST09-P08"
+      ]
+    },
+    {
+      "id": "ST09-C17",
+      "topic": "Mentorship invitation",
+      "currentWording": {
+        "en": [
+          {
+            "text": "One-to-one mentorship for students and early-career professionals focused on self-awareness, clearer decisions, stronger communication, better learning, and practical AI use.",
+            "source": "app/data/mentorship.ts",
+            "line": 39
+          }
+        ],
+        "fa": [
+          {
+            "text": "برای دانشجوها و افراد ابتدای مسیر حرفه‌ای؛ با تمرکز بر خودشناسی، تصمیم‌گیری بهتر، ارتباط مؤثر، یادگیری هدفمند و استفاده کاربردی از هوش مصنوعی.",
+            "source": "app/data/mentorship.ts",
+            "line": 115
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA mentorship"
+      ],
+      "context": "Introductory one-to-one invite",
+      "contribution": "Public owner description of offer and focus.",
+      "evidenceCategories": [
+        "VERIFIED PUBLIC EVIDENCE",
+        "REQUIRES OWNER CONFIRMATION",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "Both pages render the section and a contact invitation."
+      ],
+      "evidenceMissing": [
+        "Commercial intent and any measured mentorship outcomes."
+      ],
+      "confidence": "HIGH for current description",
+      "recommendedAction": "KEEP invitation during review; confirm hosting question independently.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P12"
+      ]
+    },
+    {
+      "id": "ST09-C18",
+      "topic": "Huawei final title and employment chronology",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Senior Performance Team Analyst and Team Lead",
+            "source": "app/data/resume.en.ts",
+            "line": 89
+          },
+          {
+            "text": "2022-04",
+            "source": "app/data/resume.en.ts",
+            "line": 91
+          },
+          {
+            "text": "2023-08",
+            "source": "app/data/resume.en.ts",
+            "line": 92
+          },
+          {
+            "text": "Technical & Leadership Roles",
+            "source": "app/data/resume.en.ts",
+            "line": 103
+          },
+          {
+            "text": "2016-06",
+            "source": "app/data/resume.en.ts",
+            "line": 105
+          },
+          {
+            "text": "2022-04",
+            "source": "app/data/resume.en.ts",
+            "line": 106
+          }
+        ],
+        "fa": [
+          {
+            "text": "تحلیلگر ارشد عملکرد و سرپرست تیم",
+            "source": "app/data/resume.fa.ts",
+            "line": 39
+          },
+          {
+            "text": "نقش‌های فنی و سرپرستی",
+            "source": "app/data/resume.fa.ts",
+            "line": 50
+          },
+          {
+            "text": "آوریل ۲۰۲۲",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 247
+          },
+          {
+            "text": "آگوست ۲۰۲۳",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 248
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage experience",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "Huawei, final role plus grouped prior positions",
+      "contribution": "Individual telecom analysis and team leadership title and timeline.",
+      "evidenceCategories": [
+        "OWNER-CONFIRMED FACT",
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Shared English dates feed both HTML/PDF résumés."
+      ],
+      "evidenceMissing": [
+        "HR records and external dates were outside the review."
+      ],
+      "confidence": "HIGH for title/consistency",
+      "recommendedAction": "KEEP title, April 2022–August 2023 final role, and June 2016–April 2022 grouping.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C19",
+      "topic": "Huawei operations leadership and automation",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Led network KPI analysis, trend monitoring, and incident coordination across nationwide infrastructure",
+            "source": "app/data/resume.en.ts",
+            "line": 94
+          },
+          {
+            "text": "Automated reporting workflows using **Python**, **Pandas**, and **Excel** to support network performance analysis",
+            "source": "app/data/resume.en.ts",
+            "line": 95
+          },
+          {
+            "text": "Established operational standards and mentored team members through process reviews and knowledge sharing",
+            "source": "app/data/resume.en.ts",
+            "line": 96
+          }
+        ],
+        "fa": [
+          {
+            "text": "هدایت تحلیل شاخص‌ها و روندهای عملکرد شبکه و هماهنگی رسیدگی به رخدادها در زیرساخت سراسری",
+            "source": "app/data/resume.fa.ts",
+            "line": 42
+          },
+          {
+            "text": "خودکارسازی گزارش‌دهی با **Python**، **Pandas** و **Excel** برای پشتیبانی از تحلیل عملکرد شبکه",
+            "source": "app/data/resume.fa.ts",
+            "line": 43
+          },
+          {
+            "text": "تدوین استانداردهای عملیاتی و راهنمایی اعضای تیم از طریق بازبینی فرایندها و اشتراک دانش",
+            "source": "app/data/resume.fa.ts",
+            "line": 44
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "Huawei final role",
+      "contribution": "Analysis, guidance and report automation by the role holder within network operations.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Both public CVs and the homepage describe the same activity."
+      ],
+      "evidenceMissing": [
+        "Private work records, performance baseline or controlled outcomes."
+      ],
+      "confidence": "MEDIUM",
+      "recommendedAction": "KEEP concrete activities. Retain telecom as a separate career period.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C20",
+      "topic": "Huawei outcome and award wording",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Optimized OPEX by eliminating needless costs; forecasting and budgeting with timely financial statements.",
+            "source": "app/data/portfolio.ts",
+            "line": 422
+          },
+          {
+            "text": "Recognized as outstanding fresh graduate in Huawei annual meeting.",
+            "source": "app/data/portfolio.ts",
+            "line": 453
+          },
+          {
+            "text": "**TCHA Team Lead** (2017-2018): Built network availability dashboards and coordinated incident follow-up; recognized as **outstanding fresh graduate** at Huawei annual meeting",
+            "source": "app/data/resume.en.ts",
+            "line": 110
+          }
+        ],
+        "fa": [
+          {
+            "text": "بهینه‌سازی OPEX با حذف هزینه‌های غیرضروری؛ پیش‌بینی و بودجه‌بندی با صورت‌های مالی به‌موقع.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 256
+          },
+          {
+            "text": "کسب عنوان فارغ‌التحصیل برتر در گردهمایی سالانه Huawei.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 287
+          },
+          {
+            "text": "**سرپرست تیم TCHA** (۲۰۱۷–۲۰۱۸): ساخت داشبوردهای پایش دسترس‌پذیری شبکه و هماهنگی پیگیری رخدادها؛ تقدیر به‌عنوان **نیروی تازه‌وارد برتر** در گردهمایی سالانه Huawei",
+            "source": "app/data/resume.fa.ts",
+            "line": 55
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage experience",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "Huawei cost outcome and earlier award",
+      "contribution": "Public self-reported operations contribution and individual recognition.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "REQUIRES OWNER CONFIRMATION",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "Prior audit noted limited independent substantiation."
+      ],
+      "evidenceMissing": [
+        "Exact award name, baseline, scope and personal share for operating-cost outcome."
+      ],
+      "confidence": "HIGH for current wording differences; LOW for quantified impact",
+      "recommendedAction": "Keep award and cost claim out of expanded positioning. Prefer scope-neutral wording until an artifact supports them.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P07",
+        "ST09-P08"
+      ]
+    },
+    {
+      "id": "ST09-C21",
+      "topic": "Freelance role, delivery and work mode",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Self-employed",
+            "source": "app/data/portfolio.ts",
+            "line": 382
+          },
+          {
+            "text": "Tehran, Iran · Hybrid",
+            "source": "app/data/portfolio.ts",
+            "line": 383
+          },
+          {
+            "text": "Sep 2023",
+            "source": "app/data/portfolio.ts",
+            "line": 387
+          },
+          {
+            "text": "Dec 2024",
+            "source": "app/data/portfolio.ts",
+            "line": 388
+          },
+          {
+            "text": "Frontend Developer (Remote)",
+            "source": "app/data/resume.en.ts",
+            "line": 77
+          },
+          {
+            "text": "Delivered responsive Vue/Nuxt interfaces and reusable components for **Ideh**, **Insho**, and **BaMashin**",
+            "source": "app/data/resume.en.ts",
+            "line": 82
+          },
+          {
+            "text": "Built idea-evaluation pages, schema-based marketplace forms connected to backend data, and rental catalog and booking interfaces",
+            "source": "app/data/resume.en.ts",
+            "line": 83
+          }
+        ],
+        "fa": [
+          {
+            "text": "خویش‌فرما",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 216
+          },
+          {
+            "text": "تهران، ایران · هیبرید",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 217
+          },
+          {
+            "text": "سپتامبر ۲۰۲۳",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 221
+          },
+          {
+            "text": "دسامبر ۲۰۲۴",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 222
+          },
+          {
+            "text": "توسعه‌دهنده فرانت‌اند (دورکاری)",
+            "source": "app/data/resume.fa.ts",
+            "line": 30
+          },
+          {
+            "text": "توسعه و تحویل رابط‌های واکنش‌گرا با Vue و Nuxt و اجزای قابل‌استفاده مجدد برای **Ideh**، **Insho** و **BaMashin**",
+            "source": "app/data/resume.fa.ts",
+            "line": 33
+          },
+          {
+            "text": "ساخت صفحات ارزیابی ایده، فرم‌های پویای متصل به سرور برای یک بازارگاه و رابط‌های نمایش و رزرو خدمات اجاره",
+            "source": "app/data/resume.fa.ts",
+            "line": 34
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage experience",
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "Freelance, September 2023–December 2024",
+      "contribution": "Personal frontend work on client projects; portfolio says hybrid and résumé says remote.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "TEAM CONTRIBUTION",
+        "REQUIRES OWNER CONFIRMATION",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "Public project entries and both résumé versions."
+      ],
+      "evidenceMissing": [
+        "Whether mixed on-site and remote work, or distinct engagement modes, describe this one period."
+      ],
+      "confidence": "HIGH for copy difference; UNVERIFIED for appropriate unified label",
+      "recommendedAction": "KEEP dates and deliverables. Verify descriptor only if unifying surfaces.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P08"
+      ]
+    },
+    {
+      "id": "ST09-C22",
+      "topic": "Developing React and Next.js capability",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Currently expanding into React and Next.js",
+            "source": "app/data/portfolio.ts",
+            "line": 311
+          },
+          {
+            "text": "To increase cross-team flexibility, I am building production-style dashboard projects with React, Next.js, TypeScript, TanStack Query, React Hook Form, Zod, and Shadcn/UI. Vue, Nuxt, and TypeScript remain my strongest production stack.",
+            "source": "app/data/portfolio.ts",
+            "line": 313
+          }
+        ],
+        "fa": [
+          {
+            "text": "در حال گسترش تجربه با React و Next.js",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 159
+          },
+          {
+            "text": "برای همکاری با تیم‌های بیشتر، داشبوردهای تمرینی نزدیک به نیازهای محصول با React و Next.js می‌سازم. Vue، Nuxt و TypeScript همچنان فناوری‌های اصلی من در پروژه‌های واقعی هستند.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 161
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage"
+      ],
+      "context": "React expansion and skills",
+      "contribution": "Developing practice with production-style exercises.",
+      "evidenceCategories": [
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "Bilingual copy marks this as developing and names the core stack."
+      ],
+      "evidenceMissing": [
+        "Evidence for React/Next production employment or adoption."
+      ],
+      "confidence": "HIGH for distinction",
+      "recommendedAction": "KEEP the developing classification.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C23",
+      "topic": "Résumé skill grouping",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Frontend Engineering",
+            "source": "app/data/resume.en.ts",
+            "line": 134
+          },
+          {
+            "text": "Application Delivery",
+            "source": "app/data/resume.en.ts",
+            "line": 147
+          },
+          {
+            "text": "AI-Assisted Development",
+            "source": "app/data/resume.en.ts",
+            "line": 158
+          },
+          {
+            "text": "Operations & Requirements",
+            "source": "app/data/resume.en.ts",
+            "line": 167
+          }
+        ],
+        "fa": [
+          {
+            "text": "مهندسی فرانت‌اند",
+            "source": "app/data/resume.fa.ts",
+            "line": 62
+          },
+          {
+            "text": "پیاده‌سازی و تحویل نرم‌افزار",
+            "source": "app/data/resume.fa.ts",
+            "line": 63
+          },
+          {
+            "text": "توسعه با کمک هوش مصنوعی",
+            "source": "app/data/resume.fa.ts",
+            "line": 64
+          },
+          {
+            "text": "تحلیل عملیات و نیازمندی‌ها",
+            "source": "app/data/resume.fa.ts",
+            "line": 65
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA HTML résumés",
+        "EN/FA PDF résumés"
+      ],
+      "context": "Résumé skills",
+      "contribution": "Four group headings organizing demonstrated and supporting skills.",
+      "evidenceCategories": [
+        "VERIFIED PUBLIC EVIDENCE"
+      ],
+      "evidenceAvailable": [
+        "HTML/PDF check and inherited EN keywords with FA group labels."
+      ],
+      "evidenceMissing": [
+        "External ATS evaluation."
+      ],
+      "confidence": "HIGH",
+      "recommendedAction": "KEEP four groups and existing layout. Treat ATS compatibility as untested.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    },
+    {
+      "id": "ST09-C24",
+      "topic": "Public projects and limits on outcomes",
+      "currentWording": {
+        "en": [
+          {
+            "text": "The preview and server-generated PDF read the same typed résumé for each language. Nuxt Content serves the engineering notes.",
+            "source": "app/data/portfolio.ts",
+            "line": 527
+          },
+          {
+            "text": "The public repository documents implementation and tests. User adoption has not been independently verified.",
+            "source": "app/data/portfolio.ts",
+            "line": 570
+          },
+          {
+            "text": "The interface totals planned and paid amounts, autosaves to the browser, and switches between a desktop table and mobile cards.",
+            "source": "app/data/portfolio.ts",
+            "line": 592
+          },
+          {
+            "text": "The public repository documents a staged pipeline and synthetic acceptance tests for recovery behavior.",
+            "source": "app/data/portfolio.ts",
+            "line": 621
+          }
+        ],
+        "fa": [
+          {
+            "text": "پیش‌نمایش و PDF هر زبان از یک منبع دادهٔ TypeScript ساخته می‌شوند. یادداشت‌های فنی نیز با Nuxt Content منتشر می‌شوند.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 361
+          },
+          {
+            "text": "مخزن عمومی، پیاده‌سازی و آزمون‌ها را مستند می‌کند. میزان استفادهٔ کاربران به‌طور مستقل تأیید نشده است.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 404
+          },
+          {
+            "text": "برنامه مبلغ‌های پیش‌بینی‌شده و پرداخت‌شده را جمع می‌زند و تغییرات را خودکار ذخیره می‌کند. ردیف‌های جدول روی موبایل به شکل کارت نمایش داده می‌شوند.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 430
+          },
+          {
+            "text": "در مخزن، مراحل پردازش و آزمون‌های بازیابی با داده‌های ساختگی مستند شده‌اند.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 459
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "EN/FA homepage project cards"
+      ],
+      "context": "Nuxt portfolio and public project evidence",
+      "contribution": "Owner contribution and team history vary by project; usage and outcome require separate proof.",
+      "evidenceCategories": [
+        "VERIFIED PUBLIC EVIDENCE",
+        "DOCUMENTED BUT NOT INDEPENDENTLY VERIFIED",
+        "IMPACT NOT QUANTIFIED"
+      ],
+      "evidenceAvailable": [
+        "docs/career-alignment-2026-11-18.md",
+        "https://github.com/aliarghyani/nuxt-portfolio",
+        "https://github.com/aliarghyani/15ecosystem",
+        "https://github.com/aliarghyani/mybudget",
+        "https://github.com/aliarghyani/offline-audio-transcription"
+      ],
+      "evidenceMissing": [
+        "Repository-level attribution and metrics per case; no usage or acoustic quality inference."
+      ],
+      "confidence": "HIGH for available artifacts; MEDIUM for additional responsibility claims",
+      "recommendedAction": "KEEP current evidence links. Use versioned artifacts for ST-10A and keep impact qualitative where unmeasured.",
+      "ownerApprovalRequired": true,
+      "proposalIds": [
+        "ST09-P09"
+      ]
+    },
+    {
+      "id": "ST09-C25",
+      "topic": "SEO titles and descriptions",
+      "currentWording": {
+        "en": [
+          {
+            "text": "Frontend Engineer · Vue, Nuxt & Workflow Automation",
+            "source": "i18n/locales/en.json",
+            "line": 181
+          },
+          {
+            "text": "Ali Arghyani, Frontend Engineer working with Vue, Nuxt, and TypeScript. Explore healthcare interfaces, AI-assisted workflows, and reporting automation.",
+            "source": "app/data/portfolio.ts",
+            "line": 13
+          }
+        ],
+        "fa": [
+          {
+            "text": "مهندس فرانت‌اند | توسعه با Vue و Nuxt و خودکارسازی گردش‌کارها",
+            "source": "i18n/locales/fa.json",
+            "line": 135
+          },
+          {
+            "text": "علی ارغیانی، مهندس فرانت‌اند با تمرکز بر Vue، Nuxt و TypeScript. نمونه‌کارهای نرم‌افزارهای سلامت، توسعه با کمک هوش مصنوعی و خودکارسازی گزارش‌ها.",
+            "source": "app/data/portfolio.fa.ts",
+            "line": 38
+          }
+        ]
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [
+        "Title",
+        "Open Graph/Twitter metadata",
+        "Description"
+      ],
+      "context": "Public identity in search and shares",
+      "contribution": "Localized copy and shared source definitions.",
+      "evidenceCategories": [
+        "VERIFIED PUBLIC EVIDENCE"
+      ],
+      "evidenceAvailable": [
+        "Locale files and observed titles on the two homepages."
+      ],
+      "evidenceMissing": [
+        "Cause of source/live Persian title shortening and actual Google presentation."
+      ],
+      "confidence": "HIGH for observed title disparity",
+      "recommendedAction": "Record the source/runtime difference; defer diagnosis separately and preserve SEO policy.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P12"
+      ]
+    },
+    {
+      "id": "ST09-C26",
+      "topic": "Career direction",
+      "currentWording": {
+        "en": [],
+        "fa": []
+      },
+      "wordingScope": "Exact source field values.",
+      "outputs": [],
+      "context": "Owner-approved Phase 02 strategy",
+      "contribution": "Future direction connecting business, product, technology, AI, people and execution.",
+      "evidenceCategories": [
+        "OWNER-CONFIRMED FACT"
+      ],
+      "evidenceAvailable": [
+        "docs/execution-pack/portfolio_phase2_execution_pack.md"
+      ],
+      "evidenceMissing": [
+        "Evidence required for any future established leadership title."
+      ],
+      "confidence": "HIGH for approved aspiration",
+      "recommendedAction": "KEEP as a direction in the strategy record.",
+      "ownerApprovalRequired": false,
+      "proposalIds": [
+        "ST09-P01"
+      ]
+    }
+  ]
+}
