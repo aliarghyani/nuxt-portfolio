@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-06",
+  "auditDate": "2026-11-28",
+  "baseSha": "2581f1dfe9a56167bcd621665126d8041d8daab9",
+  "severityCounts": {
+    "BLOCKER": 0,
+    "HIGH": 0,
+    "MEDIUM": 5,
+    "LOW": 4,
+    "EDITORIAL": 5,
+    "UNVERIFIED": 4
+  },
+  "findings": [
+    {
+      "id": "ST06-001",
+      "severity": "MEDIUM",
+      "group": "Required corrections before Phase 01 closure",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Syntax token contrast below WCAG AA",
+      "affectedSourceFiles": [
+        "app/assets/css/prose.css:245",
+        "nuxt.config.ts:151",
+        "app/pages/blog/[...slug].vue:236"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+        "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+        "https://aliarghyani.ir/blog/typescript-best-practices",
+        "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips"
+      ],
+      "observation": "Dark comments use #676e95 against OKLCH(0.279 0.041 260.031), rendered sRGB #1d293d, 2.952:1. Light strings use #91b859 on OKLCH(0.984 0.003 247.858), rendered sRGB #f8fafc, 2.181:1. Additional light token colors fail.",
+      "expected": "Ordinary 14px code text has at least 4.5:1 contrast under WCAG 2.2 SC 1.4.3.",
+      "evidence": [
+        "Chrome computed CSS and sRGB canvas sampling in st06-content-inventory.json under browser.syntaxContrast",
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+      ],
+      "reproduction": "Open the TypeScript article, inspect the comment in Utility Types in dark and a quoted string in light. Read computed token and closest opaque pre background, convert CSS color to sRGB, compute relative luminance contrast.",
+      "impact": "Code is difficult to read in both themes. Color checks are independent of syntax correctness.",
+      "smallestSafeCorrection": "Change only the failing code token palette for the actual pre backgrounds. Use a scoped readable foreground as fallback if a token palette cannot be validated. Retest every rendered token combination in both themes.",
+      "ownerApprovalRequired": "Yes, authorize the ST-07 scoped accessibility fix.",
+      "targetStory": "ST-07"
+    },
+    {
+      "id": "ST06-002",
+      "severity": "LOW",
+      "group": "Required corrections before Phase 01 closure",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Callout labels create skipped heading levels",
+      "affectedSourceFiles": [
+        "app/components/content/BlogCallout.vue:9",
+        "app/pages/blog/[...slug].vue:163"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/nuxt-ui-components",
+        "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips",
+        "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+        "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+        "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+        "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship"
+      ],
+      "observation": "One H1 on every audited page. Six article versions produce ten upward jumps involving callout H4 labels.",
+      "expected": "Heading levels reflect document structure. A callout label that is not a section heading is styled text.",
+      "evidence": [
+        "Per-route headingJumps in st06-content-inventory.json",
+        "https://www.w3.org/WAI/tutorials/page-structure/headings/"
+      ],
+      "reproduction": "Inspect the heading outline of the Nuxt UI article. Pro Tip follows H2 and is H4. Inspect remaining affected pages with the same DOM outline.",
+      "impact": "Heading shortcuts expose an unclear hierarchy for screen-reader users.",
+      "smallestSafeCorrection": "Render callout labels as styled text while retaining the current visual presentation. Recheck all six outlines.",
+      "ownerApprovalRequired": "Yes, authorize the ST-07 scoped accessibility fix.",
+      "targetStory": "ST-07"
+    },
+    {
+      "id": "ST06-003",
+      "severity": "MEDIUM",
+      "group": "Phase 02 editorial backlog",
+      "classification": "HISTORICALLY_VALID_BUT_POTENTIALLY_OUTDATED",
+      "title": "Persian Nuxt Content tutorial uses an unpinned v2 API",
+      "affectedSourceFiles": [
+        "content/fa/blog/nuxt-content-introduction.md:12-88",
+        "content/en/blog/getting-started-with-nuxt-content.md:5-95",
+        "content.config.ts"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+        "https://aliarghyani.ir/blog/getting-started-with-nuxt-content"
+      ],
+      "observation": "The Persian install is unversioned and the subsequent example uses queryContent().sort().find() and describes a MongoDB-like API. English explicitly targets Nuxt Content v3 and changed to queryCollection. The portfolio pins 3.8.2.",
+      "expected": "Installation, query and rendering examples in each locale target the same explicitly named major.",
+      "evidence": [
+        "https://v2.content.nuxt.com/composables/query-content/",
+        "https://content.nuxt.com/docs/getting-started/migration",
+        "https://content.nuxt.com/docs/utils/query-collection"
+      ],
+      "reproduction": "Compare the Persian installation and query steps against the English revision and the migration table.",
+      "impact": "Following the current install leaves Persian readers with an unavailable v2 query API.",
+      "smallestSafeCorrection": "Port the Persian instructions to one tested v3 example, or explicitly pin and label the historical v2 guide. Use a single setup and renderer data flow.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-004",
+      "severity": "MEDIUM",
+      "group": "Phase 02 editorial backlog",
+      "classification": "CONFIRMED_TECHNICAL_ERROR",
+      "title": "Nuxt UI form snippet is incomplete even in its historic context",
+      "affectedSourceFiles": [
+        "content/en/blog/nuxt-ui-components.md:12-42",
+        "content/en/blog/nuxt-ui-components.md:85-131"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/nuxt-ui-components"
+      ],
+      "observation": "The form uses z and onSubmit without declaring or importing them. UFormGroup, Headless UI and keys primary/gray represent the v2 era. Installing an unpinned release against the current project instead gives Nuxt UI 4.11.1.",
+      "expected": "A reader can copy a complete form example with a matching major and theme API.",
+      "evidence": [
+        "https://ui2.nuxt.com/components/form",
+        "https://ui.nuxt.com/docs/components/form",
+        "https://ui.nuxt.com/docs/components/form-field",
+        "https://ui.nuxt.com/docs/getting-started/theme"
+      ],
+      "reproduction": "Read the whole SFC, then compare v2 FormGroup with current FormField and the app-config theme docs.",
+      "impact": "The example does not give a functioning validation and submit flow.",
+      "smallestSafeCorrection": "Declare Zod and the submit handler and use pinned v2 instructions or update the whole small example to v4, including CSS, wrapper and theming.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-005",
+      "severity": "MEDIUM",
+      "group": "Phase 02 editorial backlog",
+      "classification": "CONFIRMED_TECHNICAL_ERROR",
+      "title": "Type guard accepts values with incorrect field types",
+      "affectedSourceFiles": [
+        "content/en/blog/typescript-best-practices.md:102-125"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/typescript-best-practices"
+      ],
+      "observation": "isUser checks only object shape and property presence. Node evaluates isUser({ id: 123, name: null }) as true. User is assumed to be defined elsewhere.",
+      "expected": "Runtime checks must establish the fields and primitive types asserted by the predicate.",
+      "evidence": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+        "Node boolean reproduction returned true with name: null"
+      ],
+      "reproduction": "Copy lines 107–114 as JavaScript without type annotations. Pass { id: 123, name: null }. Contrast that result with a User requiring a string name.",
+      "impact": "Invalid input can pass a validation example and fail when used as a typed User.",
+      "smallestSafeCorrection": "Define User in the example and validate its field types or use a schema. Mark Nuxt-only useAsyncData and auto-import context.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-006",
+      "severity": "LOW",
+      "group": "Phase 02 editorial backlog",
+      "classification": "CONFIRMED_TECHNICAL_ERROR",
+      "title": "RTL setup example and plugin attribution are misleading",
+      "affectedSourceFiles": [
+        "content/fa/blog/tailwind-rtl-tips.md:29-43",
+        "content/fa/blog/tailwind-rtl-tips.md:137-173",
+        "app/app.vue"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips"
+      ],
+      "observation": "The example mounts raw html/body inside a Nuxt app template. The named RTL plugin is described as official without a package link. The plausible tailwindcss-rtl project is maintained under 20lives. The English-number example applies ltr:inline-block only under an existing LTR ancestor.",
+      "expected": "Set document attributes through the Nuxt head API or Nuxt Html component, give a verifiable plugin attribution, and show a mixed-direction inline example in RTL.",
+      "evidence": [
+        "https://nuxt.com/docs/4.x/api/composables/use-head",
+        "https://nuxt.com/docs/4.x/api/components/html",
+        "https://tailwindcss.com/docs/padding",
+        "https://tailwindcss.com/docs/hover-focus-and-other-states",
+        "https://github.com/20lives/tailwindcss-rtl"
+      ],
+      "reproduction": "Compare the root template and ltr utility behavior against the API docs. Test the numeral example inside a Persian RTL paragraph.",
+      "impact": "Readers may produce invalid nesting and still fail to isolate LTR text.",
+      "smallestSafeCorrection": "Use useHead htmlAttrs with lang/dir, limit layout claims to logical axes, scope code styles, and use a direction-aware bidi example with correct plugin attribution.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-007",
+      "severity": "LOW",
+      "group": "Phase 02 editorial backlog",
+      "classification": "EDITORIAL_IMPROVEMENT",
+      "title": "Clarify Vue and Nuxt composable assumptions",
+      "affectedSourceFiles": [
+        "content/fa/blog/vue-composition-api.md:77-121",
+        "content/en/blog/typescript-best-practices.md:30-52"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/fa/blog/vue-composition-api",
+        "https://aliarghyani.ir/blog/typescript-best-practices"
+      ],
+      "observation": "Both counter snippets rely on ref and readonly without imports. Persian framing is Vue 3, where standalone examples require imports. Nuxt can auto-import those symbols and its composables directory.",
+      "expected": "Name the intended environment or include the small imports; separate recommended style from API guarantees.",
+      "evidence": [
+        "https://vuejs.org/guide/reusability/composables.html",
+        "https://vuejs.org/guide/typescript/composition-api.html",
+        "https://nuxt.com/docs/4.x/guide/concepts/auto-imports"
+      ],
+      "reproduction": "Compare a plain Vue project with the inherited Nuxt context. The other ref/reactive, computed, watch and lifecycle samples import Vue explicitly.",
+      "impact": "Standalone readers cannot reuse the composables as printed.",
+      "smallestSafeCorrection": "Add Vue imports and illustrate a standalone composable import. Keep generic SFC examples versioned at Vue 3.3+.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-008",
+      "severity": "EDITORIAL",
+      "group": "Phase 02 editorial backlog",
+      "classification": "EDITORIAL_IMPROVEMENT",
+      "title": "Link the Graphify articles and qualify the guide",
+      "affectedSourceFiles": [
+        "content/en/blog/using-graphify-as-a-project-map.md:48-79",
+        "content/fa/blog/using-graphify-as-a-project-map.md:48-79",
+        "content/en/blog/graphify-vs-codebase-memory-mcp.md",
+        "content/fa/blog/graphify-to-codebase-memory-mcp.md"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+        "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+        "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+        "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp"
+      ],
+      "observation": "The first-use account recommends only reading graph-selected files. The migration pair recognizes incomplete coverage and fallback. Graphify provides MCP and CBM supports document/ADR workflows.",
+      "expected": "Specify version and workflow, use the graph to select files, and follow coverage gaps with direct source checks.",
+      "evidence": [
+        "https://github.com/Graphify-Labs/graphify/blob/v0.9.61/README.md",
+        "https://github.com/Graphify-Labs/docs/blob/main/open-source/mcp-server.mdx",
+        "https://github.com/DeusData/codebase-memory-mcp#documentation-connected-to-code"
+      ],
+      "reproduction": "Read both transitions from the token experiment to workflow prescription and compare the v0.9.57 Graphify and v0.10.8 CBM era APIs against current docs.",
+      "impact": "A general tool split or exhaustive recommendation can mislead without qualifications.",
+      "smallestSafeCorrection": "Cross-link and turn the tool split into a dated project choice. Link authoritative capabilities.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-009",
+      "severity": "UNVERIFIED",
+      "group": "Phase 02 case-study evidence",
+      "classification": "UNABLE_TO_VERIFY",
+      "title": "Historical graph measurements and diagnosis lack directly inspectable receipts",
+      "affectedSourceFiles": [
+        "content/en/blog/using-graphify-as-a-project-map.md:48-66",
+        "content/fa/blog/using-graphify-as-a-project-map.md:48-66",
+        "content/en/blog/graphify-vs-codebase-memory-mcp.md:140-287",
+        "content/fa/blog/graphify-to-codebase-memory-mcp.md:135-268"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+        "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+        "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+        "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp"
+      ],
+      "observation": "Graphify counts 791/938/76 and the under-300-token observation are author-reported. CBM migration counts, logs and viewport checks were not independently reconstructed. Persian cause wording near line 171 is firmer than English.",
+      "expected": "Preserve first-person attribution and use qualified language for the underlying transport cause.",
+      "evidence": [
+        "https://pypi.org/project/graphifyy/0.9.57/",
+        "https://github.com/DeusData/codebase-memory-mcp/blob/v0.10.8/README.md"
+      ],
+      "reproduction": "Compare the quoted measurements and the English/Persian transport passages with the archived query, logs and test run if the owner supplies them.",
+      "impact": "Historical local numbers cannot establish transferable productivity.",
+      "smallestSafeCorrection": "Provide sanitized historical receipts or keep the observations as scoped anecdotes with the causal uncertainty.",
+      "ownerApprovalRequired": "Yes, approve any additional evidence or wording.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-010",
+      "severity": "EDITORIAL",
+      "group": "Phase 02 editorial backlog",
+      "classification": "EDITORIAL_IMPROVEMENT",
+      "title": "Preserve scope of critical-thinking research in Persian",
+      "affectedSourceFiles": [
+        "content/en/blog/beyond-the-second-brain.md:48-105",
+        "content/fa/blog/beyond-the-second-brain.md:48-105"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/beyond-the-second-brain",
+        "https://aliarghyani.ir/fa/blog/beyond-the-second-brain"
+      ],
+      "observation": "Both versions report the CHI self-report study and qualify causality. Persian omits generative at line 85 and the informed decision qualifier at line 105. ACM returned 403 from this client; the original paper is available from Microsoft Research.",
+      "expected": "Carry the study population, generative AI scope and outcome qualifier across locales.",
+      "evidence": [
+        "https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/27542527/",
+        "https://martinfowler.com/bliki/ArchitectureDecisionRecord.html"
+      ],
+      "reproduction": "Compare the abstract and section 6.3 with the two versions at lines 81–105.",
+      "impact": "Small translation drift and a client-dependent paper link can obscure the study limits.",
+      "smallestSafeCorrection": "Restore both qualifiers in Persian. Consider a second accessible primary-paper link if needed.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-011",
+      "severity": "EDITORIAL",
+      "group": "Phase 02 editorial backlog",
+      "classification": "FIRSTHAND_EXPERIENCE_OR_PERSONAL_OPINION",
+      "title": "AI employment scenarios are illustrative",
+      "affectedSourceFiles": [
+        "content/fa/blog/ai-may-shrink-your-job-market.md:23-75",
+        "content/fa/blog/ai-may-shrink-your-job-market.md:258-308"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market"
+      ],
+      "observation": "The author proposes scenarios with 100 people shrinking to 50 and frames the essay as speculation. The video is credited as inspiration. No market baseline or causal estimate is claimed in the body.",
+      "expected": "Treat illustrative proportions as examples and keep the title and excerpt aligned with the speculative voice.",
+      "evidence": [
+        "Public article text at sections 1, 2 and conclusion",
+        "https://www.youtube.com/watch?v=QjfNGrHtPDQ&t=2658s"
+      ],
+      "reproduction": "Review the numbers in context and compare the title with the closing statement that the author is not predicting the future.",
+      "impact": "The title alone can be read as a measured forecast.",
+      "smallestSafeCorrection": "Label the figures as hypothetical if editing. Link to the firsthand code-review piece once published. Verify the video destination independently.",
+      "ownerApprovalRequired": "Yes, approve a published content change.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-012",
+      "severity": "UNVERIFIED",
+      "group": "Phase 02 professional positioning",
+      "classification": "UNABLE_TO_VERIFY",
+      "title": "Professional chronology and individual contribution need owner evidence",
+      "affectedSourceFiles": [
+        "content/en/blog/career-change-huawei-to-frontend.md:17-150",
+        "content/fa/blog/career-change-huawei-to-frontend.md:17-150",
+        "docs/career-alignment-2026-11-18.md",
+        "app/data/resume.en.ts",
+        "app/data/resume.fa.ts"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+        "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend",
+        "https://aliarghyani.ir/",
+        "https://aliarghyani.ir/fa",
+        "https://aliarghyani.ir/resume",
+        "https://aliarghyani.ir/fa/resume"
+      ],
+      "observation": "Both personal accounts describe Huawei tenure and customer/leadership work. The public career-alignment document corroborates the intended position and role distinctions, as author-maintained material.",
+      "expected": "Verify titles, dates and personal responsibility before promoting narrative detail to a formal professional claim.",
+      "evidence": [
+        "docs/career-alignment-2026-11-18.md:7",
+        "Public bilingual article and resumes"
+      ],
+      "reproduction": "Compare the public chronology with owner-confirmed employment records and a sanitized representative contribution.",
+      "impact": "An overly broad role or impact claim weakens recruiter trust.",
+      "smallestSafeCorrection": "Confirm dates and exact title with owner, then link a public case and keep outcome unquantified unless measured.",
+      "ownerApprovalRequired": "Yes, owner confirmation and individual approval of every corporate artifact.",
+      "targetStory": "ST-09"
+    },
+    {
+      "id": "ST06-013",
+      "severity": "UNVERIFIED",
+      "group": "Phase 02 case-study evidence",
+      "classification": "UNSUPPORTED_FACTUAL_CLAIM",
+      "title": "Corporate dashboard architecture and outcomes require case evidence",
+      "affectedSourceFiles": [
+        "app/data/portfolio.ts:738",
+        "app/data/portfolio.ts:789",
+        "app/data/portfolio.fa.ts:555",
+        "app/data/portfolio.fa.ts:605"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/",
+        "https://aliarghyani.ir/fa"
+      ],
+      "observation": "The portfolio describes the project purpose and participation. Detailed form/state/API architecture, deployment scope and verified outcome evidence for individual workflows are unavailable in the audit.",
+      "expected": "Describe one verified workflow and its actual release status and identify individual decisions within team delivery.",
+      "evidence": [
+        "Public project cards",
+        "docs/career-alignment-2026-11-18.md:8"
+      ],
+      "reproduction": "Match a sanitized workflow, contract and diagram to a role/time record, PR/build proof and an observed outcome.",
+      "impact": "Readers cannot substantiate a specific architecture or leadership outcome from the project cards alone.",
+      "smallestSafeCorrection": "Gather the items listed in recommendation B before drafting either corporate case.",
+      "ownerApprovalRequired": "Yes, individual evidence approval and sanitization.",
+      "targetStory": "ST-10B / ST-10C"
+    },
+    {
+      "id": "ST06-014",
+      "severity": "EDITORIAL",
+      "group": "Phase 02 professional positioning",
+      "classification": "FIRSTHAND_EXPERIENCE_OR_PERSONAL_OPINION",
+      "title": "Mentorship evidence and employment positioning",
+      "affectedSourceFiles": [
+        "content/en/blog/why-i-started-personalized-mentorship.md",
+        "content/fa/blog/why-i-started-personalized-mentorship.md",
+        "app/pages/index.vue"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+        "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship",
+        "https://aliarghyani.ir/",
+        "https://aliarghyani.ir/fa"
+      ],
+      "observation": "The early sessions and planned platform are presented as experience and future work. Broad education claims are observations and hoped-for outcomes rather than results backed by a cohort.",
+      "expected": "Use observation wording, honor participant consent and remain explicit about platform and outcome status.",
+      "evidence": [
+        "EN paragraphs under What I Saw in the First Sessions and Why I Take This Work Seriously",
+        "Matched FA sections and information link"
+      ],
+      "reproduction": "Compare both case anecdotes, the outcomes caveat, the future dashboard wording and the two locale-specific CTA destinations.",
+      "impact": "Readers may infer general program effectiveness or current platform availability if the sections are excerpted.",
+      "smallestSafeCorrection": "For any later revision, qualify broad claims, retain the outcome caveat, and use only owner-approved anonymized participant examples.",
+      "ownerApprovalRequired": "Yes, owner review and applicable participant consent.",
+      "targetStory": "ST-09 / ST-11"
+    },
+    {
+      "id": "ST06-015",
+      "severity": "LOW",
+      "group": "Deferred technical debt",
+      "classification": "EDITORIAL_IMPROVEMENT",
+      "title": "RSS feed autodiscovery and fallback alternate housekeeping",
+      "affectedSourceFiles": [
+        "app/pages/blog/index.vue:40",
+        "app/composables/usePortfolioSeo.ts:3",
+        "nuxt.config.ts:108"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/",
+        "https://aliarghyani.ir/fa",
+        "https://aliarghyani.ir/blog",
+        "https://aliarghyani.ir/fa/blog",
+        "https://aliarghyani.ir/sitemap.xml",
+        "https://aliarghyani.ir/blog/rss.xml",
+        "https://aliarghyani.ir/fa/blog/rss.xml"
+      ],
+      "observation": "RSS XML membership matches locale listings. SSR head for listings has no RSS autodiscovery link. Sitemap supplies x-default on home and listings; SSR uses the two language alternates and the hrefs agree.",
+      "expected": "Maintain locale membership and reciprocal alternates; feed autodiscovery is optional.",
+      "evidence": [
+        "st06-content-inventory.json pages and feeds",
+        "https://developers.google.com/search/docs/specialty/international/localized-versions"
+      ],
+      "reproduction": "Inspect listing head and feed XML, then compare sitemap link records; ignore the optional x-default difference when checking locale reciprocity.",
+      "impact": "Feed readers relying on autodiscovery need the endpoint URL. No observed locale-target failure.",
+      "smallestSafeCorrection": "Optionally add one respective feed link per listing; treat x-default as optional.",
+      "ownerApprovalRequired": "Yes if optional changes are planned.",
+      "targetStory": "Deferred"
+    },
+    {
+      "id": "ST06-016",
+      "severity": "UNVERIFIED",
+      "group": "Deferred technical debt",
+      "classification": "UNABLE_TO_VERIFY",
+      "title": "Some external destinations require a browser or owner recheck",
+      "affectedSourceFiles": [
+        "app/data/portfolio.ts",
+        "app/components/blog/BlogShare.vue",
+        "content/fa/blog/ai-may-shrink-your-job-market.md:308",
+        "content/en/blog/beyond-the-second-brain.md:89",
+        "content/fa/blog/beyond-the-second-brain.md:89"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/",
+        "https://aliarghyani.ir/fa",
+        "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market",
+        "https://aliarghyani.ir/blog/beyond-the-second-brain",
+        "https://aliarghyani.ir/fa/blog/beyond-the-second-brain"
+      ],
+      "observation": "Origin pages and editorial hrefs are present. Direct probes had transport errors or 403/999 for selected external destinations; share action destinations can require login. ACM article was checked via the primary author-hosted paper.",
+      "expected": "Confirm destination identity and availability in a normal authorized browsing context.",
+      "evidence": [
+        "Per-destination HTTP results in st06-content-inventory.json externalLinkChecks"
+      ],
+      "reproduction": "Open affected references directly, compare target content and retry blocked hosts from a normal browser. Do not submit sharing or contact.",
+      "impact": "Unconfirmed destination usability. One fetch rejection gives insufficient evidence to call a link broken.",
+      "smallestSafeCorrection": "Recheck listed affected URLs and repair only demonstrably stale links.",
+      "ownerApprovalRequired": "Yes for changes to published links.",
+      "targetStory": "ST-08 / ST-11"
+    },
+    {
+      "id": "ST06-017",
+      "severity": "EDITORIAL",
+      "group": "Phase 02 editorial backlog",
+      "classification": "EDITORIAL_IMPROVEMENT",
+      "title": "Modification provenance and bilingual dates need editorial review",
+      "affectedSourceFiles": [
+        "app/pages/blog/[...slug].vue:131",
+        "content/en/blog/beyond-the-second-brain.md",
+        "content/fa/blog/beyond-the-second-brain.md",
+        "content/en/blog/graphify-vs-codebase-memory-mcp.md",
+        "content/fa/blog/graphify-to-codebase-memory-mcp.md"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/blog/beyond-the-second-brain",
+        "https://aliarghyani.ir/fa/blog/beyond-the-second-brain",
+        "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+        "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp"
+      ],
+      "observation": "Structured dates fall back to publication date when updatedAt is absent. The second-brain versions were revised in Git commit 8953c821. The comparison versions declare different September publication days.",
+      "expected": "Use approved editorial dates for meaningful changes. Separately retain Git committer metadata.",
+      "evidence": [
+        "Per-article declaredModificationDate, lastSourceCommit and live dates in st06-content-inventory.json"
+      ],
+      "reproduction": "Compare front matter with git log -1 for each affected file and the emitted BlogPosting date fields.",
+      "impact": "Intervals inferred from dateModified can miss an actual revision. Locale publication dates may legitimately differ.",
+      "smallestSafeCorrection": "Review author intent. Record explicit updatedAt only when an approved editorial update warrants it. Retain separate publication dates if accurate.",
+      "ownerApprovalRequired": "Yes, approve any public date changes.",
+      "targetStory": "ST-11"
+    },
+    {
+      "id": "ST06-019",
+      "severity": "MEDIUM",
+      "group": "Required corrections before Phase 01 closure",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Mobile table of contents points to a different region ID",
+      "affectedSourceFiles": [
+        "app/components/blog/BlogTableOfContents.vue:141",
+        "app/pages/blog/[...slug].vue:213"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+        "https://aliarghyani.ir/blog/typescript-best-practices"
+      ],
+      "observation": "On a fresh 390px Chrome view, the mobile TOC opens and links navigate. On both routes the expanded trigger advertises reka-collapsible-content-v-0-0-1 while its rendered sibling region is reka-collapsible-content-v-0-8-1.",
+      "expected": "The hydrated trigger aria-controls references the visible controlled region's DOM id.",
+      "evidence": [
+        "st06-content-inventory.json browser.mobileTocCases has before/open attribute pairs and actual anchor destination.",
+        "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"
+      ],
+      "reproduction": "Set viewport to 390px, open either affected article, focus the mobile TOC trigger and press Enter. Compare aria-controls with the sibling [role=region] id. Enter the first link to confirm navigation separately.",
+      "impact": "The programmatic trigger to region relationship is wrong in tested routes. A screen-reader announcement failure was not measured.",
+      "smallestSafeCorrection": "Stabilize the rendered ID and both ARIA references across SSR and hydration for the TOC instance. If the upstream accordion IDs cannot be controlled without a dependency change, use a small scoped accessible disclosure. Retest keyboard, anchor targets and actual ARIA relationships in both locales.",
+      "ownerApprovalRequired": "Yes, authorize the ST-07 scoped accessibility fix.",
+      "targetStory": "ST-07"
+    }
+  ],
+  "verifiedControls": [
+    {
+      "id": "ST06-018",
+      "severity": "LOW",
+      "group": "No action required",
+      "classification": "VERIFIED_NO_DEFECT",
+      "title": "Published inventories, locale clusters and draft exclusions agree",
+      "affectedSourceFiles": [
+        "shared/utils/blog.ts:1",
+        "app/pages/blog/[...slug].vue:18",
+        "server/routes/blog/rss.xml.ts",
+        "server/routes/fa/blog/rss.xml.ts",
+        "app/pages/resume.vue:10",
+        "nuxt.config.ts:217"
+      ],
+      "affectedUrls": [
+        "https://aliarghyani.ir/sitemap.xml",
+        "https://aliarghyani.ir/blog/rss.xml",
+        "https://aliarghyani.ir/fa/blog/rss.xml",
+        "https://aliarghyani.ir/blog/draft-post",
+        "https://aliarghyani.ir/resume",
+        "https://aliarghyani.ir/fa/resume"
+      ],
+      "observation": "All 17 published articles return 200 with self canonicals. Six reciprocal pairs and five self-only untranslated articles. One draft returns 404 and is excluded from both feeds and sitemap. Both résumé HTML and both PDFs have observed noindex.",
+      "expected": "Keep the corresponding source, page, sitemap and locale feed sets in agreement.",
+      "evidence": [
+        "st06-content-inventory.json",
+        "st06-public-route-inventory.json"
+      ],
+      "reproduction": "Compare exact URL sets and noindex policy; open draft and sitemap and inspect both PDF headers.",
+      "impact": "The public crawl and navigation contracts matched the audited scope.",
+      "smallestSafeCorrection": "No correction. Repeat the checks in release acceptance.",
+      "ownerApprovalRequired": "No correction requested.",
+      "targetStory": "ST-07 verification"
+    }
+  ]
+}
