@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-07",
+  "baseSha": "b66f63c435bc1419131c596ac36e050d914a649e",
+  "historicalEvidence": "docs/content/st06-findings.json",
+  "candidateVerification": "docs/quality/st07-release-verification.json",
+  "findings": [
+    {
+      "id": "ST06-001",
+      "originalSeverity": "MEDIUM",
+      "status": "RESOLVED IN ST-07",
+      "target": "ST-07",
+      "evidenceOrAction": "Computed token and fallback contrast meets 4.5:1 in both themes."
+    },
+    {
+      "id": "ST06-002",
+      "originalSeverity": "LOW",
+      "status": "RESOLVED IN ST-07",
+      "target": "ST-07",
+      "evidenceOrAction": "All ten labels remain styled text. All 17 article outlines and heading IDs verified."
+    },
+    {
+      "id": "ST06-003",
+      "originalSeverity": "MEDIUM",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Version-pin or modernize the Persian Nuxt Content guide."
+    },
+    {
+      "id": "ST06-004",
+      "originalSeverity": "MEDIUM",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Finish and verify the Nuxt UI form."
+    },
+    {
+      "id": "ST06-005",
+      "originalSeverity": "MEDIUM",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Validate field types in the TypeScript guard example."
+    },
+    {
+      "id": "ST06-006",
+      "originalSeverity": "LOW",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Review RTL examples and plugin attribution."
+    },
+    {
+      "id": "ST06-007",
+      "originalSeverity": "LOW",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Clarify imports and Vue environment."
+    },
+    {
+      "id": "ST06-008",
+      "originalSeverity": "EDITORIAL",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Scope tool selection claims and cross-link articles."
+    },
+    {
+      "id": "ST06-009",
+      "originalSeverity": "UNVERIFIED",
+      "status": "UNVERIFIED",
+      "target": "ST-11",
+      "evidenceOrAction": "Obtain sanitized historical measurements or retain as scoped experience."
+    },
+    {
+      "id": "ST06-010",
+      "originalSeverity": "EDITORIAL",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Restore the study scope qualifiers in Persian."
+    },
+    {
+      "id": "ST06-011",
+      "originalSeverity": "EDITORIAL",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Keep scenarios attributable as illustrative."
+    },
+    {
+      "id": "ST06-012",
+      "originalSeverity": "UNVERIFIED",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-09",
+      "evidenceOrAction": "Owner validation of titles, dates and contribution."
+    },
+    {
+      "id": "ST06-013",
+      "originalSeverity": "UNVERIFIED",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-10B / ST-10C",
+      "evidenceOrAction": "Individually approved and sanitized workflow evidence."
+    },
+    {
+      "id": "ST06-014",
+      "originalSeverity": "EDITORIAL",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-09 / ST-11",
+      "evidenceOrAction": "Review mentorship evidence and participant consent."
+    },
+    {
+      "id": "ST06-015",
+      "originalSeverity": "LOW",
+      "status": "DEFERRED TECHNICAL DEBT",
+      "target": "Backlog",
+      "evidenceOrAction": "Optional RSS autodiscovery and x-default. Feed membership verified."
+    },
+    {
+      "id": "ST06-016",
+      "originalSeverity": "UNVERIFIED",
+      "status": "UNVERIFIED",
+      "target": "ST-08 / ST-11",
+      "evidenceOrAction": "Recheck unresolved external destinations separately."
+    },
+    {
+      "id": "ST06-017",
+      "originalSeverity": "EDITORIAL",
+      "status": "DEFERRED TO PHASE 02",
+      "target": "ST-11",
+      "evidenceOrAction": "Review publication and modification provenance."
+    },
+    {
+      "id": "ST06-018",
+      "originalSeverity": "LOW",
+      "status": "VERIFIED / NO ACTION",
+      "target": "ST-07",
+      "evidenceOrAction": "Apex and candidate sets, draft exclusion and indexing policy verified."
+    },
+    {
+      "id": "ST06-019",
+      "originalSeverity": "MEDIUM",
+      "status": "RESOLVED IN ST-07",
+      "target": "ST-07",
+      "evidenceOrAction": "Stable disclosure ID relationship verified across SSR, hydration and route transitions."
+    }
+  ]
+}

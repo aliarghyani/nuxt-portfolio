@@ -155,6 +155,17 @@ export default defineNuxtConfig({
 
   // Nuxt Content configuration
   content: {
+    build: {
+      markdown: {
+        highlight: {
+          // Shiki token colors need to work on the code panel's own background.
+          theme: {
+            light: "github-light-high-contrast",
+            dark: "github-dark-high-contrast",
+          },
+        },
+      },
+    },
     markdown: {
       mdc: true,
       toc: {
