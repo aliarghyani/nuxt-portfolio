@@ -1,0 +1,1529 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-06",
+  "auditDate": "2026-11-28",
+  "baseSha": "2581f1dfe9a56167bcd621665126d8041d8daab9",
+  "productionOrigin": "https://aliarghyani.ir",
+  "deploymentId": "dpl_4qizC4FJSTSYpKeh2XPgUt3o6aEr",
+  "routeCount": 31,
+  "scope": "Public user-facing pages and stable documented or served machine endpoints. Home sections are fragment targets. Generated asset namespaces, browser contact/share destinations, and disabled analytics transport are outside the landing-route matrix.",
+  "hostPolicy": {
+    "apex": "HTTPS serves applicable content. The root smoke uses Accept-Language: en-US.",
+    "aliases": "HTTPS permanent 308 to apex preserving exact path and serialized query. Apex determines 200, 400 or 404.",
+    "fragments": "Browser fragments are absent from HTTP requests. Use browser interaction for fragment behavior.",
+    "observation": "Null observedStatus means that individual alias route was not requested in ST-06. Run the full per-path matrix in ST-07."
+  },
+  "routes": [
+    {
+      "path": "/",
+      "request": "/",
+      "kind": "homepage",
+      "source": "app/pages/index.vue",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/"
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa",
+      "request": "/fa",
+      "kind": "homepage",
+      "source": "app/pages/index.vue",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog",
+      "request": "/blog",
+      "kind": "blogListing",
+      "source": "app/pages/blog/index.vue",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog",
+      "request": "/fa/blog",
+      "kind": "blogListing",
+      "source": "app/pages/blog/index.vue",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/beyond-the-second-brain",
+      "request": "/blog/beyond-the-second-brain",
+      "kind": "article",
+      "source": "content/en/blog/beyond-the-second-brain.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/beyond-the-second-brain",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/beyond-the-second-brain",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/beyond-the-second-brain",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/career-change-huawei-to-frontend",
+      "request": "/blog/career-change-huawei-to-frontend",
+      "kind": "article",
+      "source": "content/en/blog/career-change-huawei-to-frontend.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/getting-started-with-nuxt-content",
+      "request": "/blog/getting-started-with-nuxt-content",
+      "kind": "article",
+      "source": "content/en/blog/getting-started-with-nuxt-content.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/graphify-vs-codebase-memory-mcp",
+      "request": "/blog/graphify-vs-codebase-memory-mcp",
+      "kind": "article",
+      "source": "content/en/blog/graphify-vs-codebase-memory-mcp.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/nuxt-ui-components",
+      "request": "/blog/nuxt-ui-components",
+      "kind": "article",
+      "source": "content/en/blog/nuxt-ui-components.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/nuxt-ui-components",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/nuxt-ui-components",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/nuxt-ui-components",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/typescript-best-practices",
+      "request": "/blog/typescript-best-practices",
+      "kind": "article",
+      "source": "content/en/blog/typescript-best-practices.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/typescript-best-practices",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/typescript-best-practices",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/typescript-best-practices",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/using-graphify-as-a-project-map",
+      "request": "/blog/using-graphify-as-a-project-map",
+      "kind": "article",
+      "source": "content/en/blog/using-graphify-as-a-project-map.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/why-i-started-personalized-mentorship",
+      "request": "/blog/why-i-started-personalized-mentorship",
+      "kind": "article",
+      "source": "content/en/blog/why-i-started-personalized-mentorship.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/ai-may-shrink-your-job-market",
+      "request": "/fa/blog/ai-may-shrink-your-job-market",
+      "kind": "article",
+      "source": "content/fa/blog/ai-may-shrink-your-job-market.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/beyond-the-second-brain",
+      "request": "/fa/blog/beyond-the-second-brain",
+      "kind": "article",
+      "source": "content/fa/blog/beyond-the-second-brain.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/beyond-the-second-brain",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/beyond-the-second-brain",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/beyond-the-second-brain",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/career-change-huawei-to-frontend",
+      "request": "/fa/blog/career-change-huawei-to-frontend",
+      "kind": "article",
+      "source": "content/fa/blog/career-change-huawei-to-frontend.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/graphify-to-codebase-memory-mcp",
+      "request": "/fa/blog/graphify-to-codebase-memory-mcp",
+      "kind": "article",
+      "source": "content/fa/blog/graphify-to-codebase-memory-mcp.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/nuxt-content-introduction",
+      "request": "/fa/blog/nuxt-content-introduction",
+      "kind": "article",
+      "source": "content/fa/blog/nuxt-content-introduction.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/tailwind-rtl-tips",
+      "request": "/fa/blog/tailwind-rtl-tips",
+      "kind": "article",
+      "source": "content/fa/blog/tailwind-rtl-tips.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/using-graphify-as-a-project-map",
+      "request": "/fa/blog/using-graphify-as-a-project-map",
+      "kind": "article",
+      "source": "content/fa/blog/using-graphify-as-a-project-map.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/vue-composition-api",
+      "request": "/fa/blog/vue-composition-api",
+      "kind": "article",
+      "source": "content/fa/blog/vue-composition-api.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/vue-composition-api",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/vue-composition-api",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/vue-composition-api",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/blog/why-i-started-personalized-mentorship",
+      "request": "/fa/blog/why-i-started-personalized-mentorship",
+      "kind": "article",
+      "source": "content/fa/blog/why-i-started-personalized-mentorship.md",
+      "sitemapMember": true,
+      "canonical": "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship",
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/resume",
+      "request": "/resume",
+      "kind": "resumeHtml",
+      "source": "app/pages/resume.vue",
+      "sitemapMember": false,
+      "canonical": "https://aliarghyani.ir/resume",
+      "robotsMeta": "noindex",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/resume",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/resume",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/fa/resume",
+      "request": "/fa/resume",
+      "kind": "resumeHtml",
+      "source": "app/pages/resume.vue",
+      "sitemapMember": false,
+      "canonical": "https://aliarghyani.ir/fa/resume",
+      "robotsMeta": "noindex",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/resume",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/resume",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/blog/rss.xml",
+      "request": "/blog/rss.xml",
+      "kind": "rss",
+      "source": "server/routes/blog/rss.xml.ts",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/rss.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/rss.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "application/xml"
+    },
+    {
+      "path": "/fa/blog/rss.xml",
+      "request": "/fa/blog/rss.xml",
+      "kind": "rss",
+      "source": "server/routes/fa/blog/rss.xml.ts",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/rss.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/rss.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "application/xml"
+    },
+    {
+      "path": "/sitemap.xml",
+      "request": "/sitemap.xml",
+      "kind": "sitemap",
+      "source": "nuxt.config.ts",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/sitemap.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/sitemap.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "application/xml"
+    },
+    {
+      "path": "/robots.txt",
+      "request": "/robots.txt",
+      "kind": "robots",
+      "source": "server/routes/robots.txt.ts",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/robots.txt",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/robots.txt",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/api/resume/pdf",
+      "request": "/api/resume/pdf",
+      "kind": "resumePdf",
+      "source": "server/api/resume/pdf.get.ts",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/api/resume/pdf",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/api/resume/pdf",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "application/pdf",
+      "expectedRobotsHeader": "noindex",
+      "testedVariants": [
+        {
+          "request": "/api/resume/pdf?locale=en&download=true",
+          "status": 200,
+          "contentType": "application/pdf",
+          "robots": "noindex",
+          "pdfSignature": true
+        },
+        {
+          "request": "/api/resume/pdf?locale=fa&download=true",
+          "status": 200,
+          "contentType": "application/pdf",
+          "robots": "noindex",
+          "pdfSignature": true
+        },
+        {
+          "request": "/api/resume/pdf",
+          "status": 200,
+          "contentType": "application/pdf",
+          "robots": "noindex"
+        },
+        {
+          "request": "/api/resume/pdf?locale=en&download=false",
+          "status": 200,
+          "contentType": "application/pdf",
+          "robots": "noindex"
+        },
+        {
+          "request": "/api/resume/pdf?locale=fa&download=false",
+          "status": 200,
+          "contentType": "application/pdf",
+          "robots": "noindex"
+        }
+      ]
+    },
+    {
+      "path": "/api/github/contributions",
+      "request": "/api/github/contributions?username=aliarghyani",
+      "kind": "publicReadOnlyApi",
+      "source": "server/api/github/contributions.ts",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/api/github/contributions?username=aliarghyani",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/api/github/contributions?username=aliarghyani",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "application/json",
+      "invalidRequest": {
+        "request": "/api/github/contributions",
+        "observedStatus": 400,
+        "expectedStatus": 400
+      }
+    },
+    {
+      "path": "/__sitemap__/style.xsl",
+      "request": "/__sitemap__/style.xsl",
+      "kind": "sitemapStylesheet",
+      "source": "nuxt.config.ts",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/__sitemap__/style.xsl",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/__sitemap__/style.xsl",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "application/xslt+xml"
+    },
+    {
+      "path": "/favicon.ico",
+      "request": "/favicon.ico",
+      "kind": "publicAsset",
+      "source": "public/favicon/favicon.ico",
+      "sitemapMember": false,
+      "canonical": null,
+      "robotsMeta": null,
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/favicon.ico",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/favicon.ico",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "contentType": "image/x-icon"
+    }
+  ],
+  "representativeProbes": [
+    {
+      "request": "/fa/blog/getting-started-with-nuxt-content",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/getting-started-with-nuxt-content",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/getting-started-with-nuxt-content"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/getting-started-with-nuxt-content",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/getting-started-with-nuxt-content"
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/blog/draft-post",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/draft-post",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/blog/draft-post"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/draft-post",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/blog/draft-post"
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/fa/blog/draft-post",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/draft-post",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/draft-post"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/draft-post",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/draft-post"
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/blog/st06-missing-route?source=st06&term=a%2Bb&term=c",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/st06-missing-route?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/blog/st06-missing-route?source=st06&term=a%2Bb&term=c"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/st06-missing-route?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/blog/st06-missing-route?source=st06&term=a%2Bb&term=c"
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/st06-missing-route?source=st06&term=a%2Bb&term=c",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/st06-missing-route?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/st06-missing-route?source=st06&term=a%2Bb&term=c"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/st06-missing-route?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/st06-missing-route?source=st06&term=a%2Bb&term=c"
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/fa/blog/graphify-to-codebase-memory-mcp?source=st06&term=a%2Bb&term=c",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp?source=st06&term=a%2Bb&term=c"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp?source=st06&term=a%2Bb&term=c"
+        }
+      },
+      "kind": "positive"
+    },
+    {
+      "request": "/blog/beyond-the-second-brain?source=st06&term=a%2Bb&term=c",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/beyond-the-second-brain?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/blog/beyond-the-second-brain?source=st06&term=a%2Bb&term=c"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/beyond-the-second-brain?source=st06&term=a%2Bb&term=c",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/blog/beyond-the-second-brain?source=st06&term=a%2Bb&term=c"
+        }
+      },
+      "kind": "positive"
+    },
+    {
+      "request": "/fa/resume?source=st06",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/resume?source=st06",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/resume?source=st06"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/resume?source=st06",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/resume?source=st06"
+        }
+      },
+      "kind": "positive"
+    },
+    {
+      "request": "/fa/blog/rss.xml?source=st06",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/rss.xml?source=st06",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/rss.xml?source=st06"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/blog/rss.xml?source=st06",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/fa/blog/rss.xml?source=st06"
+        }
+      },
+      "kind": "positive"
+    },
+    {
+      "request": "/",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/"
+        }
+      },
+      "kind": "positive"
+    },
+    {
+      "request": "/api/resume/pdf?locale=unsupported",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 400,
+          "expectedLocation": null,
+          "observedStatus": 400,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/api/resume/pdf?locale=unsupported",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/api/resume/pdf?locale=unsupported"
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/api/resume/pdf?locale=unsupported",
+          "observedStatus": 308,
+          "observedLocation": "https://aliarghyani.ir/api/resume/pdf?locale=unsupported"
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/en/blog",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/en/blog",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/en/blog",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/sitemap.xml.gz",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/sitemap.xml.gz",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/sitemap.xml.gz",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/sitemap_index.xml",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 404,
+          "expectedLocation": null,
+          "observedStatus": 404,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/sitemap_index.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/sitemap_index.xml",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "kind": "negative"
+    },
+    {
+      "request": "/blog/",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/blog/",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "kind": "trailingSlashAccepted"
+    },
+    {
+      "request": "/fa/",
+      "hosts": {
+        "aliarghyani.ir": {
+          "expectedStatus": 200,
+          "expectedLocation": null,
+          "observedStatus": 200,
+          "observedLocation": null
+        },
+        "www.aliarghyani.ir": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/",
+          "observedStatus": null,
+          "observedLocation": null
+        },
+        "aliarghyani.vercel.app": {
+          "expectedStatus": 308,
+          "expectedLocation": "https://aliarghyani.ir/fa/",
+          "observedStatus": null,
+          "observedLocation": null
+        }
+      },
+      "kind": "trailingSlashAccepted"
+    }
+  ],
+  "releaseSmoke": [
+    {
+      "host": "aliarghyani.ir",
+      "request": "/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "host": "aliarghyani.ir",
+      "request": "/fa/blog?source=release-smoke&term=a%2Bb&term=c",
+      "status": 200,
+      "location": null
+    },
+    {
+      "host": "www.aliarghyani.ir",
+      "request": "/",
+      "status": 308,
+      "location": "https://aliarghyani.ir/"
+    },
+    {
+      "host": "www.aliarghyani.ir",
+      "request": "/fa/blog?source=release-smoke&term=a%2Bb&term=c",
+      "status": 308,
+      "location": "https://aliarghyani.ir/fa/blog?source=release-smoke&term=a%2Bb&term=c"
+    },
+    {
+      "host": "aliarghyani.vercel.app",
+      "request": "/",
+      "status": 308,
+      "location": "https://aliarghyani.ir/"
+    },
+    {
+      "host": "aliarghyani.vercel.app",
+      "request": "/fa/blog?source=release-smoke&term=a%2Bb&term=c",
+      "status": 308,
+      "location": "https://aliarghyani.ir/fa/blog?source=release-smoke&term=a%2Bb&term=c"
+    }
+  ],
+  "indexableSitemapUrls": [
+    "https://aliarghyani.ir/",
+    "https://aliarghyani.ir/blog",
+    "https://aliarghyani.ir/fa",
+    "https://aliarghyani.ir/blog/beyond-the-second-brain",
+    "https://aliarghyani.ir/blog/career-change-huawei-to-frontend",
+    "https://aliarghyani.ir/blog/getting-started-with-nuxt-content",
+    "https://aliarghyani.ir/blog/graphify-vs-codebase-memory-mcp",
+    "https://aliarghyani.ir/blog/nuxt-ui-components",
+    "https://aliarghyani.ir/blog/typescript-best-practices",
+    "https://aliarghyani.ir/blog/using-graphify-as-a-project-map",
+    "https://aliarghyani.ir/blog/why-i-started-personalized-mentorship",
+    "https://aliarghyani.ir/fa/blog",
+    "https://aliarghyani.ir/fa/blog/ai-may-shrink-your-job-market",
+    "https://aliarghyani.ir/fa/blog/beyond-the-second-brain",
+    "https://aliarghyani.ir/fa/blog/career-change-huawei-to-frontend",
+    "https://aliarghyani.ir/fa/blog/graphify-to-codebase-memory-mcp",
+    "https://aliarghyani.ir/fa/blog/nuxt-content-introduction",
+    "https://aliarghyani.ir/fa/blog/tailwind-rtl-tips",
+    "https://aliarghyani.ir/fa/blog/using-graphify-as-a-project-map",
+    "https://aliarghyani.ir/fa/blog/vue-composition-api",
+    "https://aliarghyani.ir/fa/blog/why-i-started-personalized-mentorship"
+  ],
+  "homeFragmentTargets": [
+    "#hero",
+    "#mentorship",
+    "#skills",
+    "#work",
+    "#projects",
+    "#contact"
+  ],
+  "supportingAssetChecks": {
+    "https://aliarghyani.ir/_vercel/image?url=%2Fimg%2FAliProfile.webp&w=320&q=80": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/_vercel/image?url=%2Fimg%2FAliProfile.webp&w=320&q=80",
+      "contentType": "image/jpeg",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/_vercel/image?url=%2Fimg%2Fartemis-new-logo.png&w=320&q=80": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/_vercel/image?url=%2Fimg%2Fartemis-new-logo.png&w=320&q=80",
+      "contentType": "image/png",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/_vercel/image?url=%2Fimg%2Felara-logo.png&w=320&q=80": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/_vercel/image?url=%2Fimg%2Felara-logo.png&w=320&q=80",
+      "contentType": "image/png",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/NexaPortal1.png": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/NexaPortal1.png",
+      "contentType": "image/png",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/blog/ai-job-market-shrink.webp": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/blog/ai-job-market-shrink.webp",
+      "contentType": "image/webp",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/blog/big-career-change.webp": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/blog/big-career-change.webp",
+      "contentType": "image/webp",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/blog/graphify-cbm.webp": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/blog/graphify-cbm.webp",
+      "contentType": "image/webp",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/blog/graphify-project-map.webp": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/blog/graphify-project-map.webp",
+      "contentType": "image/webp",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/blog/mentorship.webp": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/blog/mentorship.webp",
+      "contentType": "image/webp",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/huawei.svg": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/huawei.svg",
+      "contentType": "image/svg+xml",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/icons8-ielts-48.png": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/icons8-ielts-48.png",
+      "contentType": "image/png",
+      "error": null,
+      "requestedFragments": []
+    },
+    "https://aliarghyani.ir/img/portfolio-og.png": {
+      "status": 200,
+      "finalUrl": "https://aliarghyani.ir/img/portfolio-og.png",
+      "contentType": "image/png",
+      "error": null,
+      "requestedFragments": []
+    }
+  }
+}
