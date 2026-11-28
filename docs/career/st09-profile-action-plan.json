@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-09",
+  "observationDate": "2026-11-28",
+  "canonicalOrigin": "https://aliarghyani.ir",
+  "status": "PROPOSAL_ONLY",
+  "sources": {
+    "previousInventory": "docs/seo/st08-profile-alignment.json",
+    "approvedHeadline": "docs/career-alignment-2026-11-18.md",
+    "verification": "Public GitHub API and README endpoints, observed redirect and destination statuses, server-rendered homepages, and a public Medium representation. Current LinkedIn account data was unavailable."
+  },
+  "actions": [
+    {
+      "id": "ST09-L01",
+      "group": "A",
+      "priority": "P1",
+      "surface": "GitHub profile Website",
+      "source": "https://api.github.com/users/aliarghyani",
+      "current": "https://aliarghyani.vercel.app/",
+      "proposed": "https://aliarghyani.ir/",
+      "verification": "VERIFIED_CURRENT",
+      "evidence": "Public API returned 200 and its blog field used the legacy alias. Alias returned 308 to the proposal.",
+      "approval": "Owner authorizes and changes the profile Website field.",
+      "acceptance": "Public GitHub Website links directly to the canonical root."
+    },
+    {
+      "id": "ST09-L02",
+      "group": "A",
+      "priority": "P1",
+      "surface": "GitHub profile README.md and README.fa.md",
+      "source": ["https://github.com/aliarghyani/aliarghyani", "https://github.com/aliarghyani/aliarghyani/blob/main/README.fa.md"],
+      "current": {
+        "en": ["https://aliarghyani.vercel.app/", "https://aliarghyani.vercel.app/#projects"],
+        "fa": ["https://aliarghyani.vercel.app/fa", "https://aliarghyani.vercel.app/fa#projects"]
+      },
+      "proposed": {
+        "en": ["https://aliarghyani.ir/", "https://aliarghyani.ir/#projects"],
+        "fa": ["https://aliarghyani.ir/fa", "https://aliarghyani.ir/fa#projects"]
+      },
+      "verification": "VERIFIED_CURRENT",
+      "evidence": "Both current README assets returned 200. English heading starts Frontend Engineer. Persian and English route and fragment are present.",
+      "approval": "Owner approves an edit in the profile repository.",
+      "acceptance": "Four direct links reach the same-language page and correct fragment. README titles, attributions and cross-language navigation are retained."
+    },
+    {
+      "id": "ST09-L03",
+      "group": "A",
+      "priority": "P1",
+      "surface": "Current Nuxt portfolio repository About and README",
+      "source": "https://github.com/aliarghyani/nuxt-portfolio",
+      "current": {"about": "https://aliarghyani.vercel.app", "readme": "https://aliarghyani.ir"},
+      "proposed": {"about": "https://aliarghyani.ir/", "readme": "KEEP https://aliarghyani.ir"},
+      "verification": "VERIFIED_CURRENT",
+      "evidence": "GitHub metadata and README rechecked from the public API.",
+      "approval": "Owner authorizes a repository About field edit.",
+      "acceptance": "About uses the apex directly. README already opens the apex."
+    },
+    {
+      "id": "ST09-L04",
+      "group": "A",
+      "priority": "P1",
+      "surface": "Legacy Nuxt portfolio About and README",
+      "source": "https://github.com/aliarghyani/nuxt-portfolio-ali",
+      "current": {
+        "about": "https://nuxt-portfolio-ali.vercel.app",
+        "readmeLinkText": "canvas.hrcd.fr",
+        "readmeLinkTarget": "https://aliarghyani.vercel.app/"
+      },
+      "proposed": {
+        "about": "https://aliarghyani.ir/",
+        "readmeEn": "Earlier version of my portfolio. [Current portfolio repository](https://github.com/aliarghyani/nuxt-portfolio) · [Live portfolio](https://aliarghyani.ir/)",
+        "readmeFa": "نسخهٔ پیشین پورتفولیو. [مخزن نسخهٔ فعلی](https://github.com/aliarghyani/nuxt-portfolio) · [پورتفولیوی فعلی](https://aliarghyani.ir/fa)"
+      },
+      "verification": "VERIFIED_CURRENT",
+      "evidence": "About demo returned 404; README displayed canvas.hrcd.fr for the old personal alias.",
+      "approval": "Owner approves repository metadata and an additive README note.",
+      "acceptance": "Readers can identify the older version and open its current replacement. Original attribution, licence and repository history are preserved."
+    },
+    {
+      "id": "ST09-L05",
+      "group": "A",
+      "priority": "P1",
+      "surface": "Bento in bilingual portfolio hero and GitHub social accounts",
+      "source": ["app/data/portfolio.ts:26", "app/data/portfolio.fa.ts:45", "app/components/portfolio/Hero.vue:252", "https://api.github.com/users/aliarghyani/social_accounts"],
+      "current": "https://bento.me/arghyani",
+      "proposed": null,
+      "verification": "CONFIRMED_STALE",
+      "evidence": "Both homepages and GitHub social accounts expose the link. Both profile READMEs returned 200 without an exact Bento link. Live GET returned 301 to generic https://linktr.ee/.",
+      "approval": "Owner approves removal in each owned surface unless the owner supplies a verified personal replacement.",
+      "acceptance": "The retired destination is absent from both hero versions and GitHub social links. Remaining links and access paths work."
+    },
+    {
+      "id": "ST09-L06",
+      "group": "A",
+      "priority": "P2",
+      "surface": "Medium article Website backlink",
+      "source": "https://medium.com/@aliarghyani/a-big-career-change-from-7-years-at-huawei-to-frontend-development-ff66dcf1e85c",
+      "current": "https://aliarghyani.vercel.app/",
+      "proposed": "https://aliarghyani.ir/",
+      "verification": "PUBLIC_REPRESENTATION",
+      "evidence": "Public web representation displayed the old Website link. Direct HTTP returned 403 from this client.",
+      "approval": "Owner confirms the live backlink in the editor before any separately authorized change.",
+      "acceptance": "The article's Website link reaches the apex directly. Narrative and published history are preserved."
+    },
+    {
+      "id": "ST09-L07",
+      "group": "B",
+      "priority": "P2",
+      "surface": "GitHub short bio; profile README positioning",
+      "source": "https://api.github.com/users/aliarghyani",
+      "current": {
+        "bio": "Front-end (Vue.js - Nuxt.js - Typescript) Developer with experience working on an enterprise software program and personal projects.",
+        "readmeHeadlineEn": "Frontend Engineer | AI-Assisted Solutions & Workflow Automation",
+        "readmeHeadlineFa": "مهندس فرانت‌اند | راهکارهای مبتنی بر هوش مصنوعی و خودکارسازی گردش‌کارها"
+      },
+      "proposed": {
+        "bioEn": "Frontend Engineer · Vue, Nuxt & TypeScript · Workflow automation and operational analysis",
+        "bioFa": "مهندس فرانت‌اند · Vue، Nuxt و TypeScript · خودکارسازی گردش‌کار و تحلیل عملکرد",
+        "readmeHeadlineEn": "KEEP Frontend Engineer | AI-Assisted Solutions & Workflow Automation",
+        "readmeHeadlineFaOptional": "مهندس فرانت‌اند | توسعه با کمک هوش مصنوعی و خودکارسازی گردش‌کارها"
+      },
+      "verification": "VERIFIED_CURRENT",
+      "evidence": "GitHub has a single public bio field. The English and Persian READMEs use the approved role. The Persian phrase for AI-based solutions can imply product functionality. The current résumé describes AI-assisted development.",
+      "approval": "Owner selects one bio language or keeps the current bio, and may approve the optional Persian README wording.",
+      "acceptance": "Published bio uses the approved specialty. If the Persian wording is changed, it describes AI assistance in development and preserves the rest of the README."
+    },
+    {
+      "id": "ST09-L08",
+      "group": "D",
+      "priority": "P1",
+      "surface": "LinkedIn owner checklist",
+      "source": ["https://www.linkedin.com/in/aliarghyani/", "docs/career-alignment-2026-11-18.md:6"],
+      "current": "UNVERIFIED",
+      "proposed": {
+        "headline": "Frontend Engineer | AI-Assisted Solutions & Workflow Automation | Process Improvement & Operational Performance",
+        "about": "KEEP if it leads with Vue/Nuxt/TypeScript and accurately separates telecom, individual contribution and developing skills.",
+        "websiteInContactInfo": "https://aliarghyani.ir/",
+        "nuxtProjectLink": "https://aliarghyani.ir/",
+        "featuredPortfolioLinkIfPresent": "https://aliarghyani.ir/",
+        "recommendations": "https://www.linkedin.com/in/aliarghyani/details/recommendations/",
+        "employmentTitlesAndDates": {
+          "NexaPortal": "Frontend Developer · December 2024–Present, subject to current role status",
+          "HuaweiFinal": "Senior Performance Team Analyst and Team Lead · April 2022–August 2023",
+          "DigiHinetIfListed": "Advisor to the CEO & Technical Team (Part-time, Temporary) · April–October 2026"
+        }
+      },
+      "verification": "UNVERIFIED",
+      "evidence": "Trailing slash redirected 301 to the profile path without slash, which returned 999. Regional route returned 999. Prior approved headline is on record. ST-08 observed a legacy project link in a search representation only.",
+      "approval": "Owner reviews all seven fields in the account, checks public viewing permissions and authorizes only necessary edits.",
+      "acceptance": "Each field is marked MATCH, CHANGE NEEDED or NOT PRESENT by the owner. Preview copied website links in a public viewing context if available. No posts are required."
+    },
+    {
+      "id": "ST09-L09",
+      "group": "D",
+      "priority": "P2",
+      "surface": "Jobvision, if maintained",
+      "source": "docs/career-alignment-2026-11-18.md:7",
+      "current": "UNVERIFIED",
+      "proposed": {"en": "April–October 2026 (part-time, temporary)", "fa": "آوریل تا اکتبر ۲۰۲۶ (پاره‌وقت، موقت)"},
+      "verification": "UNVERIFIED",
+      "evidence": "The ST-09 brief confirms the interval. No current external Jobvision entry was read.",
+      "approval": "Owner checks the external field if maintained; owner controls any edit.",
+      "acceptance": "If a conflicting interval exists, correct it on the external account. Approved résumé chronology is retained."
+    },
+    {
+      "id": "ST09-L10",
+      "group": "F",
+      "priority": "P3",
+      "surface": "Instagram, Spotify and messaging contact",
+      "source": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa", "docs/seo/st08-profile-alignment.json"],
+      "current": "The hero includes Instagram and Spotify; messaging and email are contact channels.",
+      "proposed": {
+        "default": "KEEP",
+        "optionalGroupingEn": "Personal links",
+        "optionalGroupingFa": "پیوندهای شخصی"
+      },
+      "verification": "PARTIAL",
+      "evidence": "Spotify returned 200 and Instagram was unreachable from this client. Personal interests can support identity. Their hiring value and owner preference were not measured.",
+      "approval": "Owner chooses whether to retain existing placement or group personal destinations lower on the homepage in a future scoped change.",
+      "acceptance": "If regrouped, GitHub, LinkedIn, projects, résumé and contact remain easy to find in both languages. Private contact literals are not duplicated in audit documentation."
+    }
+  ]
+}
