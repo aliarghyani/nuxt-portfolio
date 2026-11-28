@@ -26,13 +26,19 @@
           </h1>
 
           <p
+            class="mb-3 max-w-4xl text-base leading-relaxed font-semibold text-gray-900 sm:text-lg dark:text-gray-100"
+          >
+            {{ portfolio.profile.professionalHeadline }}
+          </p>
+
+          <p
             class="max-w-4xl text-base leading-relaxed text-gray-700 dark:text-gray-300 sm:text-lg"
           >
             {{ portfolio.profile.summary }}
           </p>
         </div>
 
-        <div class="text-center sm:text-start">
+        <div class="flex flex-col text-center sm:text-start">
           <div
             v-if="portfolio.profile.focusAreas?.length"
             class="mb-6 flex flex-wrap justify-center gap-2 sm:justify-start"
@@ -49,7 +55,7 @@
           </div>
 
           <div
-            class="mb-6 flex flex-wrap items-center justify-center gap-3 sm:justify-start"
+            class="-order-1 mb-6 flex flex-wrap items-center justify-center gap-3 sm:order-none sm:justify-start"
           >
             <UButton
               icon="i-mdi-email-outline"
@@ -248,19 +254,6 @@
                   class="text-[#1DB954] text-lg"
                 />
               </UButton>
-            </ClientTooltip>
-            <ClientTooltip text="Bento" v-if="portfolio.profile.socials?.bento">
-              <UButton
-                :to="portfolio.profile.socials.bento"
-                target="_blank"
-                icon="i-simple-icons-bento"
-                :square="true"
-                color="neutral"
-                variant="ghost"
-                class="chip-button"
-                aria-label="Bento"
-                title="Bento"
-              />
             </ClientTooltip>
             <ClientTooltip
               text="Instagram"

@@ -7,13 +7,13 @@ export type SocialLinks = Partial<{
   email: string;
   instagram: string;
   spotify: string;
-  bento: string;
 }>;
 
 export type Profile = {
   name: string;
   title: string;
   headline?: string;
+  professionalHeadline: string;
   location?: string;
   summary: string;
   seoDescription?: string;
