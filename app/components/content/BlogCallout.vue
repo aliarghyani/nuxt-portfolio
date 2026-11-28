@@ -6,7 +6,7 @@
     <div class="flex items-start gap-3">
       <UIcon :name="icon" :class="iconClass" class="mt-0.5 h-5 w-5 flex-shrink-0" />
       <div class="flex-1">
-        <h4 v-if="title" class="mb-2 font-semibold" :class="titleClass">{{ title }}</h4>
+        <div v-if="title" class="blog-callout-title mb-2 font-semibold" :class="titleClass">{{ title }}</div>
         <div class="prose-sm dark:prose-invert">
           <slot />
         </div>

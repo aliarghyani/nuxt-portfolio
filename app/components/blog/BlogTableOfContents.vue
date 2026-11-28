@@ -15,6 +15,13 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const activeId = ref<string>('')
+const mobileOpen = ref(false)
+// The article renders one mobile TOC. Keep its relationship stable in SSR and hydration.
+const mobilePanelId = 'blog-mobile-toc-panel'
+
+watch(() => props.toc, () => {
+  mobileOpen.value = false
+})
 
 // Check if TOC should be displayed (3+ headings)
 const shouldShowToc = computed(() => {
@@ -140,17 +147,21 @@ onMounted(() => {
       </nav>
     </div>
 
-    <!-- Mobile: Collapsible accordion -->
-    <UAccordion v-if="mobile" :items="[
-      {
-        label: t('blog.tableOfContents'),
-        icon: 'i-heroicons-list-bullet',
-        defaultOpen: false,
-        slot: 'toc'
-      }
-    ]">
-      <template #toc>
-        <ul class="space-y-2 text-sm p-4">
+    <!-- Mobile TOC -->
+    <div v-if="mobile">
+      <button
+        type="button"
+        :aria-expanded="mobileOpen"
+        :aria-controls="mobilePanelId"
+        class="group flex w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md py-3.5 text-start text-sm font-medium outline-primary focus-visible:outline-3"
+        @click="mobileOpen = !mobileOpen"
+      >
+        <UIcon name="i-heroicons-list-bullet" class="size-5 shrink-0" aria-hidden="true" />
+        <span class="break-words">{{ t('blog.tableOfContents') }}</span>
+        <UIcon name="i-lucide-chevron-down" class="ms-auto size-5 shrink-0 transition-transform group-aria-expanded:rotate-180" aria-hidden="true" />
+      </button>
+      <div :id="mobilePanelId" :hidden="!mobileOpen">
+        <ul v-if="mobileOpen" class="space-y-2 text-sm p-4">
           <template v-for="link in toc.links" :key="link.id">
             <li>
               <a :href="`#${link.id}`" :class="[
@@ -177,7 +188,7 @@ onMounted(() => {
             </li>
           </template>
         </ul>
-      </template>
-    </UAccordion>
+      </div>
+    </div>
   </div>
 </template>

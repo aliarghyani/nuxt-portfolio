@@ -108,6 +108,7 @@ const languageLabel = computed(() => {
   line-height: 1.8;
   margin: 0;
   background: transparent !important;
+  color: #e2e8f0;
   min-height: 4rem;
 }
 
