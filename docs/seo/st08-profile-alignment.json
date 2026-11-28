@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-08",
+  "observationDate": "2026-11-28",
+  "canonicalOrigin": "https://aliarghyani.ir",
+  "statusDefinitions": {
+    "VERIFIED_MATCH": "Public source or destination matched the stated expectation in the observed scope.",
+    "VERIFIED_LEGACY": "Public evidence showed a prior portfolio hostname or legacy project URL.",
+    "CONFIRMED_STALE": "A public link returned a missing destination or redirected away from the intended profile.",
+    "PARTIAL": "Some relevant public facts were visible, with at least one current field or destination unresolved.",
+    "UNVERIFIED": "The current destination or field could not be established with available public access."
+  },
+  "matrix": [
+    {
+      "id": "PROFILE-01",
+      "platform": "Portfolio homepage, both languages",
+      "sources": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa"],
+      "observedUrls": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa", "https://github.com/aliarghyani", "https://www.linkedin.com/in/aliarghyani/"],
+      "expectedCanonicalUrls": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa", "https://github.com/aliarghyani", "https://www.linkedin.com/in/aliarghyani/"],
+      "status": "VERIFIED_MATCH",
+      "evidence": "Both pages returned 200, used localized names and the Frontend Engineer identity, and used the same canonical Person ID and GitHub/LinkedIn sameAs targets.",
+      "issue": null,
+      "recommendedAction": "Retain the localized identity and canonical URLs. Treat the GitHub and LinkedIn backlinks as separate alignment checks.",
+      "ownerParticipation": false
+    },
+    {
+      "id": "PROFILE-02",
+      "platform": "HTML and PDF résumés, both languages",
+      "sources": ["https://aliarghyani.ir/resume", "https://aliarghyani.ir/fa/resume", "https://aliarghyani.ir/api/resume/pdf?locale=en&download=true", "https://aliarghyani.ir/api/resume/pdf?locale=fa&download=true"],
+      "observedUrls": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa", "https://github.com/aliarghyani", "https://linkedin.com/in/aliarghyani"],
+      "expectedCanonicalUrls": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa", "https://github.com/aliarghyani", "https://www.linkedin.com/in/aliarghyani/"],
+      "status": "VERIFIED_MATCH",
+      "evidence": "Localized name and frontend identity, canonical-language website backlink and GitHub and LinkedIn paths were observed. Both PDF link-annotation sets matched ST-07. Direct LinkedIn resolution is tracked in PROFILE-07. Email and messenger contact literals are omitted.",
+      "issue": "LinkedIn host formatting differs from sameAs. It addresses the same profile path.",
+      "recommendedAction": "Retain the canonical résumé backlinks and noindex. Consider host normalization only when owner-approved résumé edits are made.",
+      "ownerParticipation": false
+    },
+    {
+      "id": "PROFILE-03",
+      "platform": "GitHub profile and EN/FA profile READMEs",
+      "sources": ["https://github.com/aliarghyani", "https://github.com/aliarghyani/aliarghyani", "https://github.com/aliarghyani/aliarghyani/blob/main/README.fa.md"],
+      "observedUrls": ["https://aliarghyani.vercel.app/", "https://aliarghyani.vercel.app/fa", "https://bento.me/arghyani"],
+      "expectedCanonicalUrls": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa"],
+      "status": "VERIFIED_LEGACY",
+      "evidence": "Profile Website and both profile READMEs link to the Vercel alias. The alias returns 308 to the matching locale. Public profile name matches. Current README title starts Frontend Engineer and names the core stack in its body, while profile bio uses Developer.",
+      "issue": "Backlinks require redirects, the bio uses a different short title, and Bento still appears.",
+      "recommendedAction": "Use the canonical locale-aware URLs and reconcile the short bio after owner review. Remove or replace the stale Bento link.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-04",
+      "platform": "Current portfolio GitHub repository",
+      "sources": ["https://github.com/aliarghyani/nuxt-portfolio", "https://api.github.com/repos/aliarghyani/nuxt-portfolio"],
+      "observedUrls": ["https://aliarghyani.vercel.app", "https://aliarghyani.ir/"],
+      "expectedCanonicalUrls": ["https://aliarghyani.ir/"],
+      "status": "VERIFIED_LEGACY",
+      "evidence": "Public GitHub homepage field and About use the old host. README uses the current domain.",
+      "issue": "About and README disagree on the direct website address.",
+      "recommendedAction": "Update the About field in a separately authorized profile-alignment pass.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-05",
+      "platform": "Pinned legacy portfolio repository",
+      "sources": ["https://github.com/aliarghyani/nuxt-portfolio-ali"],
+      "observedUrls": ["https://nuxt-portfolio-ali.vercel.app", "https://aliarghyani.vercel.app/"],
+      "expectedCanonicalUrls": ["https://aliarghyani.ir/", "https://github.com/aliarghyani/nuxt-portfolio"],
+      "status": "CONFIRMED_STALE",
+      "evidence": "About points to a different Vercel host that returned 404. The README displays canvas.hrcd.fr as link text with the personal Vercel alias as href. The alias returns 308 to the current portfolio.",
+      "issue": "The old demo field is broken and the README link text misidentifies its destination.",
+      "recommendedAction": "Label the repository as an earlier version and point readers to the current repository or live portfolio. Review any retained attribution separately.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-06",
+      "platform": "Other public GitHub repositories",
+      "sources": ["https://api.github.com/users/aliarghyani/repos?per_page=100"],
+      "observedUrls": ["https://15ecosystem.vercel.app", "https://rest-countries-assignmnet-final.vercel.app"],
+      "expectedCanonicalUrls": [],
+      "status": "PARTIAL",
+      "evidence": "Public API enumerated 12 repository entries and their About homepage fields. Beyond PROFILE-03 to PROFILE-05, eight visible README surfaces had no confirmed backlink to either personal hostname. The README API for portfolio-blog-content returned 404.",
+      "issue": "Backlink coverage for that README is unavailable. Separate demo URLs have their own purpose.",
+      "recommendedAction": "Preserve project-specific destinations. Recheck portfolio-blog-content only if it is selected as professional evidence.",
+      "ownerParticipation": false
+    },
+    {
+      "id": "PROFILE-07",
+      "platform": "LinkedIn",
+      "sources": ["https://www.linkedin.com/in/aliarghyani/", "https://ir.linkedin.com/in/aliarghyani", "https://www.linkedin.com/in/aliarghyani/details/recommendations/"],
+      "observedUrls": ["https://www.linkedin.com/in/aliarghyani/", "https://aliarghyani.vercel.app/"],
+      "expectedCanonicalUrls": ["https://www.linkedin.com/in/aliarghyani/", "https://aliarghyani.ir/"],
+      "status": "PARTIAL",
+      "evidence": "Public search representation showed the name and NexaPortal affiliation and included the old domain in the Nuxt project entry. Direct public reads returned 999 or 429. Live headline, Contact Info and Recommendations were not verified.",
+      "issue": "Old domain is present in the search representation. Current backlink fields and title are unverified.",
+      "recommendedAction": "Have the owner verify the live headline, Contact Info, project links and recommendations destination. Replace the old website URL only where it remains present.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-08",
+      "platform": "Bento on homepage and GitHub",
+      "sources": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa", "https://github.com/aliarghyani"],
+      "observedUrls": ["https://bento.me/arghyani", "https://linktr.ee/"],
+      "expectedCanonicalUrls": [],
+      "status": "CONFIRMED_STALE",
+      "evidence": "Both live server-rendered hero sections contained an anchor to the exact Bento handle. An HTTP GET recorded 301 to the generic Linktree root. A separate public fetch was restricted.",
+      "issue": "The observed redirect leads readers away from the intended personal profile.",
+      "recommendedAction": "Confirm a replacement profile with the owner or remove the stale link in a separately approved change.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-09",
+      "platform": "Medium",
+      "sources": ["https://medium.com/@aliarghyani/about", "https://medium.com/@aliarghyani/a-big-career-change-from-7-years-at-huawei-to-frontend-development-ff66dcf1e85c"],
+      "observedUrls": ["https://medium.com/@aliarghyani/about", "https://aliarghyani.vercel.app/", "https://www.linkedin.com/in/aliarghyani/"],
+      "expectedCanonicalUrls": ["https://aliarghyani.ir/", "https://www.linkedin.com/in/aliarghyani/"],
+      "status": "VERIFIED_LEGACY",
+      "evidence": "Public About uses the matching name and Frontend developer (Vue/Nuxt). The article links to the same LinkedIn profile and the legacy alias.",
+      "issue": "The article uses a redirected portfolio URL.",
+      "recommendedAction": "Update the article backlink if the owner maintains it. Review the profile title only if Medium remains in the professional scope.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-10",
+      "platform": "Work references in the portfolio",
+      "sources": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa"],
+      "observedUrls": ["https://nexaportal.com/", "https://app.elaramedical.com/", "https://app.artemisclinics.com/", "https://dev.artemisclinics.com/", "https://www.instagram.com/elaramedical/"],
+      "expectedCanonicalUrls": ["https://nexaportal.com/", "https://app.elaramedical.com/", "https://app.artemisclinics.com/", "https://dev.artemisclinics.com/", "https://www.instagram.com/elaramedical/"],
+      "status": "PARTIAL",
+      "evidence": "Elara app and both Artemis entry points returned 200. NexaPortal and Elara Instagram were not reachable from the probe. Four personal work-sample GitHub destinations are in the repository inventory.",
+      "issue": "Employer/social destinations and application access beyond the public entry points are unverified. These projects belong to separate organizations.",
+      "recommendedAction": "Confirm destinations and permission to reference company work before any new case-study publication.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-11",
+      "platform": "Other social and direct-contact links",
+      "sources": ["https://aliarghyani.ir/", "https://aliarghyani.ir/fa", "https://aliarghyani.ir/resume", "https://aliarghyani.ir/fa/resume"],
+      "observedUrls": ["https://www.instagram.com/ali.arghyani/", "https://open.spotify.com/user/aliarghyani"],
+      "expectedCanonicalUrls": [],
+      "status": "PARTIAL",
+      "evidence": "Both homepage HTML sources contain Instagram and Spotify links. Spotify returned 200 at the public URL. Instagram and Telegram were not reachable from this client. The résumé included mailto and Telegram contact anchors. No message was sent.",
+      "issue": "Professional purpose and account coverage for these contacts are unverified.",
+      "recommendedAction": "Ask the owner which links are intended for professional discovery. Record direct contact verification without publishing additional contact identifiers.",
+      "ownerParticipation": true
+    },
+    {
+      "id": "PROFILE-12",
+      "platform": "Third-party search directory",
+      "sources": ["https://vibedprojects.com/projects/commons/aliarghyani"],
+      "observedUrls": ["https://aliarghyani.vercel.app/"],
+      "expectedCanonicalUrls": ["https://aliarghyani.ir/"],
+      "status": "VERIFIED_LEGACY",
+      "evidence": "A branded result showed an independent directory listing with the old address and a source-repository association different from the current portfolio repository.",
+      "issue": "The cached directory representation can misdirect readers and misattribute the source repository.",
+      "recommendedAction": "Owner may decide whether to request a correction after confirming the listing. No claim of owner control was established.",
+      "ownerParticipation": true
+    }
+  ],
+  "githubRepositoryScope": {
+    "apiCount": 12,
+    "enumeration": "Public GitHub API list and About homepage fields, backed by visible profile and README evidence. No repository history scan.",
+    "repositories": [
+      {"name": "15ecosystem", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"},
+      {"name": "ADHD-Interactive-Explorer", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"},
+      {"name": "aliarghyani", "readmeEvidence": "LEGACY_PORTFOLIO_EN_FA"},
+      {"name": "g2ray", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"},
+      {"name": "mybudget", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"},
+      {"name": "nuxt-nuxtui-ts-tw-inspiraui-saas-starter", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"},
+      {"name": "nuxt-portfolio", "readmeEvidence": "CANONICAL_PORTFOLIO"},
+      {"name": "nuxt-portfolio-ali", "readmeEvidence": "LEGACY_PORTFOLIO"},
+      {"name": "offline-audio-transcription", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"},
+      {"name": "portfolio-blog-content", "readmeEvidence": "UNAVAILABLE_HTTP_404"},
+      {"name": "rest-countries-assignmnet", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"},
+      {"name": "vue-cursor-rules", "readmeEvidence": "NO_PERSONAL_HOST_LINK_OBSERVED"}
+    ]
+  },
+  "historicalOnly": {
+    "source": "docs/career-alignment-2026-11-18.md",
+    "ownerApprovedLinkedInWording": "Recorded in the prior review. The current account headline remains unverified.",
+    "jobvision": "Prior documentation flags a date confirmation. No current public Jobvision profile link was supplied or observed in the scoped site and résumé evidence."
+  }
+}
