@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "story": "ST-10A",
+  "status": "EDITORIAL_PROPOSAL",
+  "sourceRevision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+  "productionDeploymentId": "dpl_GuKVVTfMrYB2yPSPqzJ65f93fvxu",
+  "pullRequests": [
+    {
+      "number": 14,
+      "mergeSha": "34afa15c6e3f86183632c24a870bc91909dbde85",
+      "subject": "Release regression scripts",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/14"
+    },
+    {
+      "number": 15,
+      "mergeSha": "b619c4267448a0a243bf006e652ee1cc7b8ad7bf",
+      "subject": "Performance baseline",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/15"
+    },
+    {
+      "number": 16,
+      "mergeSha": "fe784ef5d105ac0f4efc3c95dab96e9b3d73015f",
+      "subject": "Roobert removal",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/16"
+    },
+    {
+      "number": 17,
+      "mergeSha": "064c985ceda01a2a0473c5d4165286ae995c8408",
+      "subject": "Production validation and ST-04A disposition",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/17"
+    },
+    {
+      "number": 19,
+      "mergeSha": "2581f1dfe9a56167bcd621665126d8041d8daab9",
+      "subject": "Usability and navigation",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/19"
+    },
+    {
+      "number": 20,
+      "mergeSha": "b66f63c435bc1419131c596ac36e050d914a649e",
+      "subject": "Content audit",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/20"
+    },
+    {
+      "number": 21,
+      "mergeSha": "ea72bf020c8e2863dd5d2f8d43f71055de643392",
+      "subject": "Accessibility and release evidence",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/21"
+    },
+    {
+      "number": 24,
+      "mergeSha": "4219e0d062f4c36988f818f1135abcb8676680b3",
+      "subject": "Approved professional alignment",
+      "merged": true,
+      "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/24"
+    }
+  ],
+  "claims": [
+    {
+      "id": "ST10A-01",
+      "topic": "Provenance",
+      "proposedClaim": {
+        "en": "The earliest repository snapshot already contains a bilingual Nuxt app. The public history records earlier blog, résumé and PDF work by mahdiarghyani and later localization and professional alignment changes by Ali Arghyani.",
+        "fa": "اولین تصویر ثبت‌شدهٔ مخزن از قبل یک برنامهٔ دوزبانهٔ Nuxt دارد. تاریخچهٔ عمومی مشارکت mahdiarghyani در وبلاگ، رزومه و PDF اولیه و تغییرهای بعدی زبان و معرفی حرفه‌ای از علی ارغیانی را ثبت کرده است."
+      },
+      "problem": "Accurately scope personal credit.",
+      "decision": "Extend the existing project and retain attribution.",
+      "alternatives": "A rewrite would discard a working base and blur inherited work.",
+      "sources": [
+        {
+          "revision": "e1bc3d8adf905dd3eea75d8bee276bc4f6d9f2cd",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/e1bc3d8adf905dd3eea75d8bee276bc4f6d9f2cd"
+        },
+        {
+          "path": "LICENSE",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/LICENSE"
+        },
+        {
+          "revision": "c7e5eb0713557f5eacbf0f769fbeeca9e0059515",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/c7e5eb0713557f5eacbf0f769fbeeca9e0059515"
+        },
+        {
+          "revision": "171cac9101fd0095707f6e4e99bc025b2e40c6eb",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/171cac9101fd0095707f6e4e99bc025b2e40c6eb"
+        },
+        {
+          "revision": "3ecd1616e0930ce390becff09b13868cff770012",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/3ecd1616e0930ce390becff09b13868cff770012"
+        },
+        {
+          "revision": "6a15313f7e873cfeadf1dfe7f23f0a11dd238f63",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/6a15313f7e873cfeadf1dfe7f23f0a11dd238f63"
+        },
+        {
+          "revision": "0ded1bbdbc1a16be14ece5645e27e040a125f85c",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/0ded1bbdbc1a16be14ece5645e27e040a125f85c"
+        }
+      ],
+      "test": "Earliest tree has app and i18n; MIT notice credits David Dahan; addition history ties roles to diffs.",
+      "reproduction": "Use git ls-tree and git log --diff-filter=A for the public app paths; compare later diffs.",
+      "contribution": "The cited public commits attribute specific changes to the named contributors.",
+      "confidence": "HIGH",
+      "limitations": "Earlier scaffold lineage and exclusive ownership of decisions cannot be established from Git authorship.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-02",
+      "topic": "Serving and language architecture",
+      "proposedClaim": {
+        "en": "The two languages share Nuxt and Vue rendering with localized TypeScript data and Markdown. Nitro supplies prerendered pages and runtime server endpoints, including PDF generation.",
+        "fa": "دو زبان رندر مشترک Nuxt و Vue و دادهٔ محلی TypeScript و Markdown دارند. Nitro صفحه‌های پیش‌رندر و مسیرهای زمان اجرا، از جمله ساخت PDF، را فراهم می‌کند."
+      },
+      "problem": "Keep two language journeys maintainable.",
+      "decision": "Select locale data within a shared app and retain server execution for PDF.",
+      "alternatives": "Two independent sites would duplicate UI and consistency checks.",
+      "sources": [
+        {
+          "path": "nuxt.config.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/nuxt.config.ts"
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/pnpm-lock.yaml"
+        },
+        {
+          "path": "content.config.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/content.config.ts"
+        },
+        {
+          "path": "app/composables/usePortfolio.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/composables/usePortfolio.ts"
+        },
+        {
+          "path": "app/pages/blog/[...slug].vue",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/pages/blog/%5B...slug%5D.vue"
+        },
+        {
+          "path": "vercel.json",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/vercel.json"
+        }
+      ],
+      "test": "Lockfile: Nuxt 4.2.1, Vue 3.5.24, Nuxt Content 3.8.2. Route rules, prerender and the runtime handler coexist.",
+      "reproduction": "Inspect pinned config and check HTML and browser behavior on both routes.",
+      "contribution": "Architecture evolved across the public repository history.",
+      "confidence": "HIGH",
+      "limitations": "The presence of prerender does not establish that every route is static or that every request is rendered afresh.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-03",
+      "topic": "Shared data and PDF",
+      "proposedClaim": {
+        "en": "The localized HTML résumé and PDF share the same data and print view. Persian reuses the English chronology and localizes the wording.",
+        "fa": "HTML و PDF رزومه از داده و نمای چاپ مشترک استفاده می‌کنند. فارسی تاریخ‌ها را از نسخهٔ انگلیسی به ارث می‌برد و متن را بومی می‌کند."
+      },
+      "problem": "Keep language, dates and links aligned across formats.",
+      "decision": "Print the appropriate localized HTML route with server-side Chromium and wait for fonts.",
+      "alternatives": "Independent editable documents remove server browser work but add synchronization risk.",
+      "sources": [
+        {
+          "path": "app/data/resume.fa.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/data/resume.fa.ts"
+        },
+        {
+          "path": "app/composables/useResumeData.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/composables/useResumeData.ts"
+        },
+        {
+          "path": "app/pages/resume.vue",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/pages/resume.vue"
+        },
+        {
+          "path": "server/api/resume/pdf.get.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/server/api/resume/pdf.get.ts"
+        },
+        {
+          "revision": "3ecd1616e0930ce390becff09b13868cff770012",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/3ecd1616e0930ce390becff09b13868cff770012"
+        },
+        {
+          "revision": "6a15313f7e873cfeadf1dfe7f23f0a11dd238f63",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/6a15313f7e873cfeadf1dfe7f23f0a11dd238f63"
+        }
+      ],
+      "test": "Shared ResumePreview and server handler that opens the locale-specific print URL.",
+      "reproduction": "Inspect the shared data and handler; run check-locale-ux.mjs against a local Nitro build.",
+      "contribution": "Earlier PDF work by mahdiarghyani; Ali authored the multilingual extension.",
+      "confidence": "HIGH",
+      "limitations": "Chromium, fonts and page-break behavior are runtime dependencies.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-04",
+      "topic": "Résumé acceptance",
+      "proposedClaim": {
+        "en": "Both released downloads had two pages of selectable text and five URI annotations. Extracted text, rendered pixels and link targets matched the accepted ST-07 Production PDFs.",
+        "fa": "هر دو دانلود منتشرشده دو صفحه متن قابل انتخاب و پنج پیوند URI داشتند. متن استخراج‌شده، رندر و مقصد پیوندها با PDFهای پذیرفته‌شدهٔ Production در ST-07 برابر بود."
+      },
+      "problem": "Detect layout or link regressions.",
+      "decision": "Verify actual browser downloads, headers, text, render and annotations.",
+      "alternatives": "Raw hashes alone are sensitive to changing PDF metadata.",
+      "sources": [
+        {
+          "path": "docs/quality/st07-post-release-verification.json",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/quality/st07-post-release-verification.json"
+        },
+        {
+          "path": "app/components/resume/ResumePreview.vue",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/components/resume/ResumePreview.vue"
+        },
+        {
+          "number": 24,
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/24"
+        }
+      ],
+      "test": "ST-10A EN 78879 B and FA 178347 B. Page count, dimensions, text, pixels and five targets per file matched. The current Persian PDF has embedded Vazirmatn regular and bold, consistent with ST-07.",
+      "reproduction": "Click both locale download buttons; use PyMuPDF with equal render options to compare the accepted baselines.",
+      "contribution": "The checks validate a collaboratively developed artifact.",
+      "confidence": "HIGH",
+      "limitations": "Two localized baselines and one release; no ATS or all-viewer assertion.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-05",
+      "topic": "Migration, genuine translations and noindex",
+      "proposedClaim": {
+        "en": "Sampled 308 redirects preserved path and query. Canonicals use the apex, hreflang follows real published translations, and HTML and PDF résumés retain noindex.",
+        "fa": "هدایت‌های ۳۰۸ نمونه مسیر و query را حفظ کردند. canonical از دامنهٔ اصلی می‌آید، hreflang به ترجمهٔ واقعاً منتشرشده می‌رسد و رزومه‌های HTML و PDF دارای noindex هستند."
+      },
+      "problem": "Preserve existing inbound discovery and language relationships.",
+      "decision": "Share one site origin and verify translated content and host redirects.",
+      "alternatives": "Guessing alternate slugs can create broken or misleading alternates.",
+      "sources": [
+        {
+          "revision": "82d57719f85fc8a911489a3adfd6ba23d3524082",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/82d57719f85fc8a911489a3adfd6ba23d3524082"
+        },
+        {
+          "path": "shared/utils/site.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/shared/utils/site.ts"
+        },
+        {
+          "path": "shared/utils/blog.ts",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/shared/utils/blog.ts"
+        },
+        {
+          "path": "app/pages/blog/[...slug].vue",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/pages/blog/%5B...slug%5D.vue"
+        },
+        {
+          "number": 20,
+          "revision": "b66f63c435bc1419131c596ac36e050d914a649e",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/20"
+        },
+        {
+          "path": "docs/seo/st08-public-audit.json",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/seo/st08-public-audit.json"
+        }
+      ],
+      "test": "ST-08: 21 sitemap URLs, 17 published articles, six translation pairs, five unpaired, RSS 8 EN and 9 FA; ST-10A replayed alias query smoke.",
+      "reproduction": "Run pnpm check:production and inspect SSR canonicals/alternates, sitemap, RSS and résumé directives.",
+      "contribution": "Ali authored the site-origin change. The host configuration is covered by deployment observations.",
+      "confidence": "HIGH",
+      "limitations": "Technical eligibility and URL discovery do not establish Google indexing or ranking.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-06",
+      "topic": "Synthetic baseline",
+      "proposedClaim": {
+        "en": "The performance baseline retained 32 valid runs and found the first-card image to be the LCP element in sampled mobile listings.",
+        "fa": "خط پایهٔ عملکرد ۳۲ اجرای معتبر ثبت کرد و تصویر کارت اول، عنصر LCP در فهرست‌های موبایل نمونه بود."
+      },
+      "problem": "Choose an observable bottleneck.",
+      "decision": "Read asset discovery and LCP together.",
+      "alternatives": "A single aggregate score cannot show whether delay comes from discovery or rendering.",
+      "sources": [
+        {
+          "number": 15,
+          "revision": "b619c4267448a0a243bf006e652ee1cc7b8ad7bf",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/15"
+        },
+        {
+          "path": "docs/phase01-performance-baseline.md",
+          "revision": "b619c4267448a0a243bf006e652ee1cc7b8ad7bf",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/b619c4267448a0a243bf006e652ee1cc7b8ad7bf/docs/phase01-performance-baseline.md"
+        },
+        {
+          "path": "docs/performance/st03-lighthouse-runs.json",
+          "revision": "b619c4267448a0a243bf006e652ee1cc7b8ad7bf",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/b619c4267448a0a243bf006e652ee1cc7b8ad7bf/docs/performance/st03-lighthouse-runs.json"
+        },
+        {
+          "path": "app/components/blog/BlogCard.vue",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/components/blog/BlogCard.vue"
+        }
+      ],
+      "test": "Historical modeled mobile listing LCP medians 4603 ms EN and 4389 ms FA; six listing traces recorded image start 423–1922 ms after TTFB.",
+      "reproduction": "Inspect the preserved run methodology and cohort; reproduce with the same profile only for a separately approved campaign.",
+      "contribution": "The public baseline documents evidence collection and release context.",
+      "confidence": "HIGH",
+      "limitations": "Synthetic runs and limited per-route samples; CrUX field data was unavailable.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-07",
+      "topic": "Rejected image priority",
+      "proposedClaim": {
+        "en": "Five paired local mobile runs per listing showed earlier image start after document response, 206 to 29 ms in English and 162 to 69 ms in Persian. Modeled LCP was nearly flat in English and rose by about 93 ms in Persian. The experiment remained unmerged.",
+        "fa": "در پنج جفت اجرای محلی موبایل برای هر فهرست، آغاز درخواست تصویر پس از پاسخ سند از ۲۰۶ به ۲۹ میلی‌ثانیه در انگلیسی و از ۱۶۲ به ۶۹ در فارسی رسید. LCP مدل‌شده در انگلیسی تقریباً ثابت و در فارسی حدود ۹۳ میلی‌ثانیه بیشتر شد. آزمایش ادغام نشد."
+      },
+      "problem": "Test whether earlier image discovery improves rendering.",
+      "decision": "Try eager/high priority for one image and archive after the outcome failed to support a merge.",
+      "alternatives": "Retain normal priority to avoid unproven competition with fonts and CSS.",
+      "sources": [
+        {
+          "revision": "62983e58806e9ee1655d578a55e5a3c3bceb1b01",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/62983e58806e9ee1655d578a55e5a3c3bceb1b01"
+        },
+        {
+          "number": 17,
+          "revision": "064c985ceda01a2a0473c5d4165286ae995c8408",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/17"
+        },
+        {
+          "path": "docs/performance/st04c-production-runs.json",
+          "revision": "064c985ceda01a2a0473c5d4165286ae995c8408",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/064c985ceda01a2a0473c5d4165286ae995c8408/docs/performance/st04c-production-runs.json"
+        }
+      ],
+      "test": "st04a.controlledLocalComparison contains the values and deltas −0.321 and +92.610 ms. The commit is not an ancestor of main.",
+      "reproduction": "Read the five-pair medians in the JSON and check commit ancestry with git merge-base --is-ancestor.",
+      "contribution": "Ali authored the experiment commit; its disposition is recorded in the public release review.",
+      "confidence": "HIGH",
+      "limitations": "Local Lighthouse model and small cohort. The historical preview required Vercel SSO and the experiment was not measured in Production.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-08",
+      "topic": "Accepted font transfer change",
+      "proposedClaim": {
+        "en": "Removing three unused Roobert preloads cut three requests and 139,237 bytes (135.97 KiB) of font transfer per cold navigation across 24 matched local pairs.",
+        "fa": "حذف سه preload بلااستفادهٔ Roobert در هر ناوبری سرد از ۲۴ جفت اجرای محلی، سه درخواست و ۱۳۹٬۲۳۷ بایت (۱۳۵٫۹۷ کی‌بی‌بایت) انتقال قلم را حذف کرد."
+      },
+      "problem": "Remove measurable, unused transfer.",
+      "decision": "Delete preload hints while retaining the font files, faces and Persian loading path.",
+      "alternatives": "Changing the whole font stack risks glyph and layout regressions.",
+      "sources": [
+        {
+          "revision": "a2b01f7f42fffade6faec922cfb2f587f2fdbf4e",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/commit/a2b01f7f42fffade6faec922cfb2f587f2fdbf4e"
+        },
+        {
+          "number": 16,
+          "revision": "fe784ef5d105ac0f4efc3c95dab96e9b3d73015f",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/16"
+        },
+        {
+          "path": "docs/phase01-st04b-font-performance.md",
+          "revision": "fe784ef5d105ac0f4efc3c95dab96e9b3d73015f",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/fe784ef5d105ac0f4efc3c95dab96e9b3d73015f/docs/phase01-st04b-font-performance.md"
+        },
+        {
+          "path": "docs/performance/st04b-font-runs.json",
+          "revision": "fe784ef5d105ac0f4efc3c95dab96e9b3d73015f",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/fe784ef5d105ac0f4efc3c95dab96e9b3d73015f/docs/performance/st04b-font-runs.json"
+        },
+        {
+          "path": "app/app.vue",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/app/app.vue"
+        }
+      ],
+      "test": "46343 + 46195 + 46699 bytes; 24 matched pairs; median total transfer declined 138933–139933 bytes across device/route groups.",
+      "reproduction": "Compare the two local Nitro builds in the documented cold-run order and sum the three observed request transfers.",
+      "contribution": "Ali authored the scoped preload change. PR #16 records the accepted result.",
+      "confidence": "HIGH",
+      "limitations": "Direct transfer outcome; mixed LCP and TBT results do not support a broad speedup claim.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-09",
+      "topic": "Historical Production cross-check",
+      "proposedClaim": {
+        "en": "In a separate Production deployment window, twenty cold mobile runs over four routes recorded zero Roobert requests after release.",
+        "fa": "در پنجرهٔ جداگانهٔ Production بعد از انتشار، بیست اجرای سرد موبایل روی چهار مسیر هیچ درخواستی برای Roobert ثبت نکردند."
+      },
+      "problem": "Establish that the network change reached the live release.",
+      "decision": "Validate Production independently of the paired lab run.",
+      "alternatives": "Historical comparisons across deployment windows can include browser and environment changes.",
+      "sources": [
+        {
+          "number": 17,
+          "revision": "064c985ceda01a2a0473c5d4165286ae995c8408",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/17"
+        },
+        {
+          "path": "docs/performance/st04c-production-runs.json",
+          "revision": "064c985ceda01a2a0473c5d4165286ae995c8408",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/064c985ceda01a2a0473c5d4165286ae995c8408/docs/performance/st04c-production-runs.json"
+        },
+        {
+          "path": "docs/phase01-st04c-production-validation.md",
+          "revision": "064c985ceda01a2a0473c5d4165286ae995c8408",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/064c985ceda01a2a0473c5d4165286ae995c8408/docs/phase01-st04c-production-validation.md"
+        }
+      ],
+      "test": "Five trials per route. English-home historical modeled LCP median 1728 then 1631 ms in separate windows.",
+      "reproduction": "Read the deployment identity and summaries in the saved JSON; compare historical windows only as context.",
+      "contribution": "Release evidence verifies bounded behavior.",
+      "confidence": "HIGH",
+      "limitations": "Historical Production release, no controlled causal inference, field performance or user adoption.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-10",
+      "topic": "Usability and accessibility",
+      "proposedClaim": {
+        "en": "The scoped tests covered contact and navigation, mobile TOC disclosure, code-token contrast in both themes and ten repaired heading jumps with anchors preserved.",
+        "fa": "آزمون‌های محدود تماس و ناوبری، کنترل فهرست مطالب موبایل، کنتراست کد در دو تم و ده پرش اصلاح‌شدهٔ تیتر با حفظ شناسه‌ها را بررسی کردند."
+      },
+      "problem": "Keep interactions usable and preserve incoming heading links.",
+      "decision": "Measure contrast and verify keyboard, focus and disclosure relationships.",
+      "alternatives": "Visual checks alone miss focus and document structure behavior.",
+      "sources": [
+        {
+          "number": 19,
+          "revision": "2581f1dfe9a56167bcd621665126d8041d8daab9",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/19"
+        },
+        {
+          "number": 20,
+          "revision": "b66f63c435bc1419131c596ac36e050d914a649e",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/20"
+        },
+        {
+          "number": 21,
+          "revision": "ea72bf020c8e2863dd5d2f8d43f71055de643392",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/21"
+        },
+        {
+          "path": "scripts/check-contact-usability.mjs",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/scripts/check-contact-usability.mjs"
+        },
+        {
+          "path": "scripts/check-blog-accessibility.mjs",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/scripts/check-blog-accessibility.mjs"
+        },
+        {
+          "path": "docs/quality/st07-post-release-verification.json",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/quality/st07-post-release-verification.json"
+        }
+      ],
+      "test": "16 contact, 5 article and 8 section checks; 17 outlines; min contrast 4.815:1 light / 6.892:1 dark rounded.",
+      "reproduction": "Run focused scripts against the built Nitro candidate; compare anchors and post-release counters.",
+      "contribution": "Usability and accessibility work is recorded across public contributors, tests and review.",
+      "confidence": "HIGH",
+      "limitations": "These scopes do not establish full WCAG conformance.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-11",
+      "topic": "Release gate and known warning",
+      "proposedClaim": {
+        "en": "ST-07 post-release recorded 171 HTTP checks. The hydration warning also occurred in earlier Nitro samples, while all six tested mobile heading journeys worked.",
+        "fa": "پذیرش پس از انتشار ST-07، ۱۷۱ بررسی HTTP ثبت کرد. پیام hydration در نمونه‌های Nitro پیشین هم دیده شد و هر شش مسیر آزموده‌شدهٔ ناوبری تیتر در موبایل کار کرد."
+      },
+      "problem": "Distinguish release regressions from known issues.",
+      "decision": "Verify live deployment and keep deferred observations alongside task results.",
+      "alternatives": "Aggregating outcomes into a single pass can hide a warning and its provenance.",
+      "sources": [
+        {
+          "number": 14,
+          "revision": "34afa15c6e3f86183632c24a870bc91909dbde85",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/14"
+        },
+        {
+          "number": 21,
+          "revision": "ea72bf020c8e2863dd5d2f8d43f71055de643392",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/21"
+        },
+        {
+          "path": "docs/quality/st07-post-release-verification.json",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/quality/st07-post-release-verification.json"
+        },
+        {
+          "path": "docs/quality/st07-post-release-acceptance.md",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/quality/st07-post-release-acceptance.md"
+        }
+      ],
+      "test": "93 stable + 78 variant HTTP cases; warning reproduced 7/7 in live retests and 3/3 in earlier Nitro; six functional mobile journeys.",
+      "reproduction": "Read the HTTP rows and mismatch evidence separately; identify the exact revision before rerunning the gate.",
+      "contribution": "Public records show bounded release acceptance and jointly reviewed evidence.",
+      "confidence": "HIGH",
+      "limitations": "Reproduction establishes prior occurrence, not a root cause.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-12",
+      "topic": "AI-assisted engineering and review",
+      "proposedClaim": {
+        "en": "The public workflow records scoped proposals, implementation, independent review, approval or rejection and post-release checks. ST-04A shows a functional implementation can still be archived.",
+        "fa": "فرایند عمومی پیشنهاد محدود، پیاده‌سازی، بازبینی مستقل، تصویب یا رد و بررسی پس از انتشار را ثبت می‌کند. ST-04A نشان می‌دهد یک تغییر قابل اجرا هم می‌تواند آرشیو شود."
+      },
+      "problem": "Keep accountability and evidence when using AI assistance.",
+      "decision": "Approve a change only when checks on the intended outcome and known risks support it.",
+      "alternatives": "Code generation or a build result alone is insufficient evidence for merge.",
+      "sources": [
+        {
+          "number": 16,
+          "revision": "fe784ef5d105ac0f4efc3c95dab96e9b3d73015f",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/16"
+        },
+        {
+          "number": 17,
+          "revision": "064c985ceda01a2a0473c5d4165286ae995c8408",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/17"
+        },
+        {
+          "number": 21,
+          "revision": "ea72bf020c8e2863dd5d2f8d43f71055de643392",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/21"
+        },
+        {
+          "number": 24,
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/24"
+        },
+        {
+          "path": "docs/career/st09-owner-decisions.md",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/career/st09-owner-decisions.md"
+        },
+        {
+          "path": "docs/phase02-st09b-implementation.md",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/phase02-st09b-implementation.md"
+        }
+      ],
+      "test": "PR discussion and decision records retain approved scope, independent evidence, merge identifiers and a rejected alternative.",
+      "reproduction": "Follow the linked diffs, PR review comments and post-release records; compare archive and accepted change.",
+      "contribution": "Ali owns professional scope decisions; evidence and implementation were reviewed. Line-level authorship attributable to AI is unspecified.",
+      "confidence": "HIGH for workflow; line-level attribution is unverified",
+      "limitations": "No private AI conversations or measured productivity claim supported.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    },
+    {
+      "id": "ST10A-13",
+      "topic": "ST-09B public homepage and journeys",
+      "proposedClaim": {
+        "en": "The released bilingual homepage contains the approved headline and technology summary. Five viewport journeys passed contact and localized résumé checks, and both browser PDF downloads remained noindex.",
+        "fa": "خانهٔ دوزبانهٔ منتشرشده عنوان مصوب و خلاصهٔ فناوری را دارد. مسیر تماس و رزومهٔ محلی در پنج نما گذشت و هر دو دانلود PDF دارای noindex باقی ماندند."
+      },
+      "problem": "Protect critical contact and résumé journeys during identity changes.",
+      "decision": "Check the live revision and repeat the focused paths.",
+      "alternatives": "Candidate artifacts alone cannot establish active public behavior.",
+      "sources": [
+        {
+          "number": 24,
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/pull/24"
+        },
+        {
+          "path": "docs/phase02-st09b-implementation.md",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/phase02-st09b-implementation.md"
+        },
+        {
+          "path": "docs/career/st09-owner-decisions.md",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/docs/career/st09-owner-decisions.md"
+        },
+        {
+          "path": "scripts/check-production.mjs",
+          "revision": "4219e0d062f4c36988f818f1135abcb8676680b3",
+          "url": "https://github.com/aliarghyani/nuxt-portfolio/blob/4219e0d062f4c36988f818f1135abcb8676680b3/scripts/check-production.mjs"
+        }
+      ],
+      "test": "Focused ST-10A report verified live SHA before and after, five viewports, five contact and résumé journeys and two real downloads.",
+      "reproduction": "Run production smoke; check exact localized copy, direction, canonical and alternates, keyboard focus/closure and real browser download.",
+      "contribution": "Owner-approved wording and scoped implementation are in public PR #24.",
+      "confidence": "HIGH",
+      "limitations": "Representative Chrome viewports rather than a full browser/device or accessibility campaign.",
+      "publicationSuitability": "SUITABLE_WITH_STATED_LIMITATIONS"
+    }
+  ]
+}
