@@ -28,9 +28,11 @@ export function inspectPublications() {
       ),
     ),
   );
-  const legacyImages = inventory.articles
-    .filter((a) => a.coverImage)
-    .map((a) => a.source.replace(/^content\//, ""));
+  const legacyImages = new Map(
+    inventory.articles
+      .filter((a) => a.coverImage)
+      .map((a) => [a.source.replace(/^content\//, ""), a.coverImage]),
+  );
   const issues = validateCatalog(files, {
     legacyImages,
     rehearsal: isRehearsalExport(),

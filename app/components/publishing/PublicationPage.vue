@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { projectAnchor } from "~~/shared/publishing/projects.mjs";
 const props = defineProps<{ section: "blog" | "case-studies" }>();
 const { publicationTranslations } = useAppConfig();
 const { open: openContact } = useProjectContact();
@@ -296,7 +297,7 @@ const articleBody = computed(() => {
             <NuxtLink
               v-if="post.project"
               class="underline"
-              :to="localePath('/') + '#project-' + post.project"
+              :to="localePath('/') + '#' + projectAnchor(post.project)"
               >{{ post.project }}</NuxtLink
             >
             <NuxtLink class="underline" :to="localePath('/resume')">{{

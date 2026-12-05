@@ -16,6 +16,42 @@ const handoff = JSON.parse(
   readFileSync(new URL("./rehearsal-handoff.json", import.meta.url)),
 );
 assert.equal(handoff.approval, "local-rehearsal-only");
+// Exercise the two later project destinations with neutral, disposable text.
+for (const project of ["elara-panel", "artemis-clinics"]) {
+  for (const locale of ["en", "fa"]) {
+    const fa = locale === "fa";
+    handoff.documents.push({
+      path: `${locale}/case-studies/rehearsal-${project}-${locale}.md`,
+      metadata: {
+        title: (fa ? "نمونهٔ تمرینی " : "Synthetic routing example ") + project,
+        description: fa
+          ? "آزمون محلی پیوند کارت."
+          : "Local project-card relationship check.",
+        date: handoff.updateDate,
+        author: "Editorial rehearsal",
+        tags: ["verification"],
+        project,
+        translationId: "rehearsal-" + project,
+      },
+      body: fa
+        ? "## روش\n\nنمونهٔ ساختگی برای آزمون مسیر."
+        : "## Method\n\nDisposable routing example.",
+    });
+  }
+}
+handoff.documents.push({
+  path: "en/case-studies/zz-rehearsal-withdrawn.md",
+  metadata: {
+    title: "Withdrawn routing example",
+    description: "Synthetic draft for link checks.",
+    date: handoff.updateDate,
+    author: "Editorial rehearsal",
+    tags: ["verification"],
+    project: "elara-panel",
+    draft: true,
+  },
+  body: "Excluded rehearsal study body.",
+});
 for (const { path, metadata, body } of handoff.documents) {
   assert.match(path, /^(en|fa)\/(blog|case-studies)\/[a-z0-9-]+\.md$/);
   const target = resolve("content", path);

@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readDocument, readCatalog } from "./catalog.mjs";
 import { validateCatalog } from "./validate.mjs";
+import {
+  publicationProjects,
+  projectAnchor,
+} from "../../shared/publishing/projects.mjs";
 
 function article(
   locale = "en",
@@ -205,3 +209,105 @@ test("historical public URLs and confirmed translation identities", () => {
     assert.equal(en.data.translationId, fa.data.translationId);
   }
 });
+
+for (const locale of ["en", "fa"]) {
+  const prefix = locale === "en" ? "" : "/fa";
+  for (const id of Object.values(publicationProjects)) {
+    test(locale + " publication and project anchor " + id, () => {
+      const file = article(
+        locale,
+        "example",
+        { project: id },
+        "[Card](" + (prefix || "/") + "#" + projectAnchor(id) + ")",
+      );
+      assert.deepEqual(errors([file]), []);
+    });
+  }
+}
+
+for (const [url, expected] of [
+  ["/fa/?utm_source=test#project%2Delara-panel", null],
+  ["https://aliarghyani.ir/#project-artemis-clinics", null],
+  ["/#services", null],
+  ["/fa/blog/two/?view=article#%65vidence", null],
+  ["/fa/blog/rss.xml/?source=test", null],
+  ["/blog/rss.xml", null],
+  ["/resume/#resume-summary", null],
+  ["/case-studies/measured/#evidence", null],
+  ["/#project-unlisted", "anchor"],
+  ["/fa/blog/two/#absent", "anchor"],
+  ["/fa/blog/two#%GG", "url"],
+  ["/blog/rss.xml#absent", "anchor"],
+  ["/resume#absent", "anchor"],
+  ["/not-a-page/", "internal-link"],
+  ["/blog/unreleased/?read=1", "draft-reference"],
+  ["ftp://example.org/file", "url"],
+  ["http://aliarghyani.ir/blog/unreleased", "url"],
+]) {
+  test("destination " + url, () => {
+    const found = errors([
+      article("en", "source", {}, "[Read](" + url + ")"),
+      fa,
+      study,
+      draft,
+    ]);
+    if (expected) assert.ok(found.includes(expected), found.join(","));
+    else assert.deepEqual(found, []);
+  });
+}
+
+const originalCover = "/img/blog/big-career-change.webp";
+const historical = article("en", "career-change-huawei-to-frontend");
+const historicalImages = new Map([[historical.path, originalCover]]);
+for (const [name, source, fields, expected] of [
+  [
+    "original cover",
+    historical,
+    { image: originalCover },
+    ["warning:cover-alt"],
+  ],
+  [
+    "replaced cover",
+    historical,
+    { image: "/img/portfolio-og.png" },
+    ["error:cover-alt"],
+  ],
+  [
+    "described replacement",
+    historical,
+    { image: "/img/portfolio-og.png", imageAlt: "Portfolio identity graphic" },
+    [],
+  ],
+  [
+    "new article cover",
+    en,
+    { image: "/img/portfolio-og.png" },
+    ["error:cover-alt"],
+  ],
+  [
+    "unrelated historical asset",
+    en,
+    { image: originalCover },
+    ["error:cover-alt"],
+  ],
+  [
+    "missing file",
+    historical,
+    { image: "/img/missing.png", imageAlt: "Example diagram" },
+    ["error:asset"],
+  ],
+  ["no cover", historical, {}, []],
+]) {
+  test(name, () => {
+    const issues = validateCatalog(
+      [{ ...source, data: { ...source.data, ...fields } }],
+      { legacyImages: historicalImages },
+    );
+    assert.deepEqual(
+      issues
+        .filter((i) => i.level !== "info")
+        .map((i) => i.level + ":" + i.code),
+      expected,
+    );
+  });
+}

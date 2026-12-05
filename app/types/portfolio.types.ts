@@ -132,7 +132,7 @@ export type Education = {
 };
 
 export type Project = {
-  publicationId?: "nuxt-portfolio";
+  publicationId?: import("~~/shared/publishing/projects.mjs").PublicationProject;
   featured?: boolean;
   limitations?: string;
   preview?: { src: string; alt: string };

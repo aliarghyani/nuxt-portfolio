@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { publicationProjects } from "./projects.mjs";
 
 export const topics = [
   "ai-assisted-engineering",
@@ -33,7 +34,7 @@ export const publicationFields = {
   socialDescription: text.optional(),
   socialImage: asset.optional(),
   related: z.array(route).optional(),
-  project: z.enum(["nuxt-portfolio"]).optional(),
+  project: z.enum(publicationProjects).optional(),
   disclosure: text.optional(),
   flow: z
     .object({

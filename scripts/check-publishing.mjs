@@ -3,6 +3,11 @@ import { resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import puppeteer from "puppeteer";
 import { readCatalog } from "./publishing/catalog.mjs";
+import {
+  projectAnchor,
+  publicationProjects,
+} from "../shared/publishing/projects.mjs";
+import { checkPublicationNavigation } from "./publishing/check-navigation.mjs";
 
 const base = new URL(process.argv[2] ?? "http://127.0.0.1:3100");
 assert.ok(["localhost", "127.0.0.1"].includes(base.hostname));
@@ -73,6 +78,35 @@ try {
     (await query.json()).map((row) => row.path).sort(),
     visible.map((f) => "/" + f.path.slice(0, -3)).sort(),
   );
+  for (const locale of ["en", "fa"]) {
+    const home = await (await get(locale === "en" ? "/" : "/fa")).text();
+    for (const project of Object.values(publicationProjects)) {
+      const links = await page.evaluate(
+        (source, anchor) => {
+          const doc = new DOMParser().parseFromString(source, "text/html");
+          const cards = doc.querySelectorAll("#" + anchor);
+          if (cards.length !== 1)
+            throw Error(anchor + " card count " + cards.length);
+          return [
+            ...cards[0].querySelectorAll('a[href*="/case-studies/"]'),
+          ].map((a) => a.getAttribute("href"));
+        },
+        home,
+        projectAnchor(project),
+      );
+      assert.deepEqual(
+        links,
+        visible
+          .filter(
+            (f) =>
+              f.locale === locale &&
+              f.kind === "case-studies" &&
+              f.data.project === project,
+          )
+          .map((f) => f.route),
+      );
+    }
+  }
   for (const file of files) {
     const response = await get(file.route + "?utm_source=linkedin");
     assert.equal(response.status, file.data.draft ? 404 : 200, file.route);
@@ -171,13 +205,14 @@ try {
     }
     if (file.kind === "case-studies" && file.data.project) {
       const prefix = file.locale === "fa" ? "/fa" : "";
-      const home = await (await get(prefix || "/")).text();
       assert.ok(
-        home.includes('href="' + file.route + '"'),
-        "missing project-to-study link " + file.route,
-      );
-      assert.ok(
-        html.includes("#project-" + file.data.project),
+        html.includes(
+          'href="' +
+            (prefix || "/") +
+            "#" +
+            projectAnchor(file.data.project) +
+            '"',
+        ),
         "missing study-to-project link",
       );
     }
@@ -243,6 +278,7 @@ try {
   }
   for (const locale of ["", "/fa"])
     assert.equal((await get(locale + "/case-studies")).status, 404);
+  await checkPublicationNavigation(page, base, visible);
   assert.deepEqual(analytics, []);
   console.log(
     "PASS",

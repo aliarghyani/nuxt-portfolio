@@ -6,6 +6,10 @@ import mdc from "remark-mdc";
 import gfm from "remark-gfm";
 import Slugger from "github-slugger";
 import { publicationSchema } from "../../shared/publishing/model.mjs";
+import {
+  projectAnchor,
+  publicationProjects,
+} from "../../shared/publishing/projects.mjs";
 
 const parser = unified().use(markdown).use(gfm).use(mdc);
 const allowed = {
@@ -15,14 +19,36 @@ const allowed = {
   "pull-quote": ["highlight", "author"],
 };
 const assetPath = /^\/img\/(?:[\w-]+\/)*[\w-]+\.(?:png|jpe?g|webp|avif)$/i;
-const sections = [
+const homeAnchors = new Set([
   "hero",
   "mentorship",
   "skills",
   "work",
   "projects",
   "contact",
-];
+  "main-content",
+  "services",
+  "react-next",
+  "ai-stack",
+  "github-activity",
+  ...Object.values(publicationProjects).map(projectAnchor),
+]);
+const staticDestinations = new Map([
+  ["/", homeAnchors],
+  ["/blog", new Set(["main-content"])],
+  ["/blog/rss.xml", new Set()],
+  [
+    "/resume",
+    new Set([
+      "resume-header",
+      "resume-summary",
+      "resume-skills",
+      "resume-work",
+      "resume-education",
+      "resume-languages",
+    ]),
+  ],
+]);
 const getText = (node) =>
   node.value ?? (node.children ?? []).map(getText).join("");
 function visit(node, fn) {
@@ -80,7 +106,11 @@ export function analyzeBody(file) {
 
 export function validateCatalog(
   files,
-  { publicDir = resolve("public"), rehearsal = false, legacyImages = [] } = {},
+  {
+    publicDir = resolve("public"),
+    rehearsal = false,
+    legacyImages = new Map(),
+  } = {},
 ) {
   const issues = [],
     groups = new Map(),
@@ -144,7 +174,7 @@ export function validateCatalog(
           file,
           "cover-alt",
           data.image,
-          legacyImages.includes(path) ? "warning" : "error",
+          legacyImages.get(path) === data.image ? "warning" : "error",
         );
     }
     if (typeof data.socialImage === "string")
@@ -197,6 +227,7 @@ export function validateCatalog(
     }
     let target;
     try {
+      decodeURI(url);
       target = new URL(url, "https://aliarghyani.ir" + file.route);
     } catch {
       issue(file, "url", url);
@@ -208,8 +239,21 @@ export function validateCatalog(
       issue(file, "url", url);
       continue;
     }
-    if (target.origin !== "https://aliarghyani.ir") continue;
-    const dest = pages.get(target.pathname);
+    if (target.hostname !== "aliarghyani.ir") continue;
+    if (target.origin !== "https://aliarghyani.ir") {
+      issue(file, "url", url);
+      continue;
+    }
+    let pathname, fragment;
+    try {
+      // Check percent escapes before matching. An encoded separator is not a route boundary.
+      pathname = decodeURI(target.pathname).replace(/\/+$/, "") || "/";
+      fragment = decodeURIComponent(target.hash.slice(1));
+    } catch {
+      issue(file, "url", url);
+      continue;
+    }
+    const dest = pages.get(pathname);
     if (
       related &&
       (!dest ||
@@ -220,26 +264,19 @@ export function validateCatalog(
     if (dest) {
       if (dest.file.data.draft && !file.data.draft)
         issue(file, "draft-reference", url);
-      if (target.hash) {
-        try {
-          if (!dest.headings.has(decodeURIComponent(target.hash.slice(1))))
-            issue(file, "anchor", url);
-        } catch {
-          issue(file, "anchor", url);
-        }
-      }
-    } else if (
-      !["/", "/fa", "/blog", "/fa/blog", "/resume", "/fa/resume"].includes(
-        target.pathname,
+      if (
+        fragment &&
+        fragment !== "main-content" &&
+        !dest.headings.has(fragment)
       )
-    )
-      issue(file, "internal-link", url);
-    else if (
-      target.hash &&
-      ["/", "/fa"].includes(target.pathname) &&
-      !sections.includes(target.hash.slice(1))
-    )
-      issue(file, "anchor", url);
+        issue(file, "anchor", url);
+    } else {
+      const anchors = staticDestinations.get(
+        pathname.replace(/^\/fa(?:\/|$)/, "/"),
+      );
+      if (!anchors) issue(file, "internal-link", url);
+      else if (fragment && !anchors.has(fragment)) issue(file, "anchor", url);
+    }
   }
   return issues;
 }

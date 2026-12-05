@@ -56,7 +56,7 @@
                 <UCard
                   v-for="(p, i) in item.items"
                   :id="
-                    p.publicationId ? 'project-' + p.publicationId : undefined
+                    p.publicationId ? projectAnchor(p.publicationId) : undefined
                   "
                   :key="`${item.cat}-${i}-${p.name}`"
                   class="flex h-full flex-col border border-gray-200/60 shadow-none transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-700/40"
@@ -288,6 +288,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { projectAnchor } from "~~/shared/publishing/projects.mjs";
 import { usePortfolio } from "@/composables/usePortfolio";
 import type { Project } from "@/types/portfolio.types";
 
