@@ -1,10 +1,22 @@
-# Publishing on the portfolio
+# انتشار مقاله و مطالعهٔ موردی
 
-Start with the [v1 publishing contract](../docs/publishing/content-publishing-contract.md) for a new article, engineering case study or meaningful update. It links the handoff sheet, source templates and executable schema.
+از [قرارداد انتشار](../docs/publishing/content-publishing-contract.md) و [فرم تحویل](../docs/publishing/article-handoff-template.md) شروع کنید. فرم، شواهد خصوصی و متن محرمانه باید خارج از مخزن عمومی بمانند. مالک ابتدا مشخص می‌کند کدام نسخه برای بازبینی محلی و کدام نسخه برای شاخهٔ عمومی مجاز است.
 
-1. Complete the private handoff and obtain clearance for the proposed audience.
-2. Prepare Markdown in the locale's blog or case-studies directory and assets under public/img.
-3. Run `pnpm check:content` and inspect the local candidate.
-4. Follow the [release checklist](../docs/publishing/release-checklist.md) for review and release.
+۱. برای هر زبان یک فایل Markdown در مسیر مربوط به مقاله یا مطالعهٔ موردی آماده کنید. تصویرهای تأییدشده در پوشهٔ عمومی تصاویر قرار می‌گیرند. دو ترجمهٔ واقعی یک شناسهٔ مشترک دارند. مقالهٔ تک‌زبانه به شناسهٔ ترجمه نیاز ندارد.
 
-A draft flag excludes a file from the public content collection. Store confidential writing outside this public repository.
+```text
+content/en/blog/
+content/fa/blog/
+content/en/case-studies/
+content/fa/case-studies/
+public/img/
+```
+
+۲. فراداده، پیوندها و تصویرها را اعتبارسنجی کنید. برای پیش‌نمایش، نسخهٔ مجاز برای مشاهده را در یک کپی محلی اجرا کنید. پس از تغییر مسیر، زبان یا وضعیت انتشار، سرور را از نو اجرا کنید.
+
+```sh
+pnpm check:content
+pnpm dev:local
+```
+
+۳. در مرورگر، متن، جهت، تصویر، پیوند به شواهد و نمایش موبایل را بررسی کنید. برای بازبینی شاخه، انتشار و آزمون پس از انتشار، [چک‌لیست تحویل](../docs/publishing/release-checklist.md) را دنبال کنید. پیش‌نویس علامت‌گذاری‌شده از مجموعهٔ عمومی کنار گذاشته می‌شود. ثبت فایل در تاریخچهٔ یک مخزن عمومی، خودِ فایل را در دسترس قرار می‌دهد.

@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-05",
+  "base": "4219e0d062f4c36988f818f1135abcb8676680b3",
+  "boundedScope": "Local content collection, application publishing routes and consumers, public configuration and 17 previously published URLs. Historical findings reused where code did not change.",
+  "rows": [
+    {
+      "id": "source",
+      "priority": "P0",
+      "baselineClassification": "already implemented",
+      "sources": ["content.config.ts", "vercel.json"],
+      "evidence": "Local collection drives build. External repository has ten blobs from initial import.",
+      "impact": "Cross-repo sync would complicate rollback.",
+      "solution": "Retain local ownership; record ADR.",
+      "complexity": "low",
+      "maintenance": "low",
+      "risk": "stale parallel copy",
+      "dependencies": "public Git trees",
+      "acceptance": "Same revision supplies Markdown, application and assets."
+    },
+    {
+      "id": "translation",
+      "priority": "P0",
+      "baselineClassification": "implemented but incomplete",
+      "sources": [
+        "shared/utils/blog.ts",
+        "app/components/LanguageSwitcher.vue"
+      ],
+      "evidence": "Baseline hardcoded two asymmetric pairs and presumed same slugs elsewhere.",
+      "impact": "Wrong alternates can mislead readers and crawlers.",
+      "solution": "Explicit reciprocal translationId on all six confirmed pairs.",
+      "complexity": "medium",
+      "maintenance": "low",
+      "risk": "missing/duplicate member",
+      "dependencies": "ST-06 semantic review",
+      "acceptance": "Existing six pairs pass; new asymmetric pair needs only Markdown; invalid groups fail."
+    },
+    {
+      "id": "draft",
+      "priority": "P0",
+      "baselineClassification": "implemented but incomplete",
+      "sources": ["content.config.ts", "content/README.md"],
+      "evidence": "Baseline draft route returned 404 but public v3 collection dump contained the historical synthetic draft title.",
+      "impact": "Route filtering alone exposes included content to clients.",
+      "solution": "Source exclusion, parser guard, private editorial lifecycle.",
+      "complexity": "medium",
+      "maintenance": "low",
+      "risk": "public Git and historical deployments",
+      "dependencies": "cold preview and decoded client dump",
+      "acceptance": "Published routes/dump/feed/sitemap omit the draft; private drafts stay outside public Git."
+    },
+    {
+      "id": "validation",
+      "priority": "P0",
+      "baselineClassification": "missing and necessary",
+      "sources": [
+        "package.json",
+        "scripts/check-content.mjs",
+        "scripts/publishing/validate.mjs"
+      ],
+      "evidence": "Original release smoke checks HTTP surfaces after build; schema and content relationships lacked an editorial gate.",
+      "impact": "Malformed dates, assets, references and markup could ship.",
+      "solution": "Parser-based validation, tests and build/generate gates.",
+      "complexity": "medium",
+      "maintenance": "low",
+      "risk": "renderer and validator drift",
+      "dependencies": "pinned YAML, remark and Nuxt Content",
+      "acceptance": "Positive fixtures validate; every negative fixture fails its specific assertion."
+    },
+    {
+      "id": "case",
+      "priority": "P0",
+      "baselineClassification": "missing and necessary",
+      "sources": [
+        "app/pages/blog/[...slug].vue",
+        "app/components/portfolio/ProjectsList.vue"
+      ],
+      "evidence": "Existing article page contained heading/TOC/share/SEO logic, project cards had inline summaries alone.",
+      "impact": "Independent copies would drift in two languages.",
+      "solution": "One shared page, kind-specific route, optional project relationship.",
+      "complexity": "medium",
+      "maintenance": "low",
+      "risk": "missing case-study route or accidental RSS entry",
+      "dependencies": "catalog, shared renderer",
+      "acceptance": "Both case paths render in isolated build; feed excludes them; no empty index."
+    },
+    {
+      "id": "share",
+      "priority": "P0",
+      "baselineClassification": "implemented but incomplete",
+      "sources": [
+        "app/pages/blog/index.vue",
+        "app/components/publishing/PublicationPage.vue"
+      ],
+      "evidence": "Baseline SSR metadata exists. RSS discovery, social description and image override needed.",
+      "impact": "Readers and feed clients lack reliable discovery or localized previews.",
+      "solution": "Shared fallback and locale-correct RSS link.",
+      "complexity": "low",
+      "maintenance": "low",
+      "risk": "stale social cache",
+      "dependencies": "canonical asset URL",
+      "acceptance": "Initial HTML contains correct links and metadata; images return 200."
+    },
+    {
+      "id": "workflow",
+      "priority": "P0",
+      "baselineClassification": "missing and necessary",
+      "sources": ["content/README.md", "docs/publishing"],
+      "evidence": "Former guide advertised a development-only draft route; no versioned external handoff contract.",
+      "impact": "Editorial inputs and approval boundaries were ambiguous.",
+      "solution": "Versioned handoff, template, exact workflow and rehearsal.",
+      "complexity": "low",
+      "maintenance": "low",
+      "risk": "confidential handoff copied to Git",
+      "dependencies": "owner clearance",
+      "acceptance": "Synthetic publication prepared with only Markdown changes and existing assets."
+    },
+    {
+      "id": "related",
+      "priority": "P1",
+      "baselineClassification": "implemented but incomplete",
+      "sources": [
+        "app/components/blog/BlogNavigation.vue",
+        "app/components/publishing/PublicationPage.vue"
+      ],
+      "evidence": "Previous/next order was chronology alone. Contact dialog already mounts globally.",
+      "impact": "Weak contextual route to evidence.",
+      "solution": "Rank explicit links then meaningful overlap; reuse contact and résumé.",
+      "complexity": "low",
+      "maintenance": "low",
+      "risk": "irrelevant recommendations",
+      "dependencies": "locale metadata projection",
+      "acceptance": "At most three eligible other publications; no drafts or self."
+    },
+    {
+      "id": "visual",
+      "priority": "P1",
+      "baselineClassification": "missing and necessary",
+      "sources": [
+        "app/components/content",
+        "app/components/publishing/PublicationFlow.vue"
+      ],
+      "evidence": "Existing Markdown images and callouts; no ordered reusable walkthrough.",
+      "impact": "Interactive educational explanations required custom components.",
+      "solution": "Local raster illustrations and typed native disclosure sequence.",
+      "complexity": "low",
+      "maintenance": "low",
+      "risk": "keyboard, motion and RTL",
+      "dependencies": "SSR/browser rehearsal",
+      "acceptance": "Labels and explanations in initial HTML; keyboard/mobile checks pass."
+    },
+    {
+      "id": "payload",
+      "priority": "P0",
+      "baselineClassification": "existing technical debt",
+      "sources": [
+        "app/pages/blog/index.vue",
+        "app/pages/blog/[...slug].vue",
+        "server/routes/blog/rss.xml.ts"
+      ],
+      "evidence": "Baseline listing/navigation obtained whole Markdown bodies.",
+      "impact": "High serialized HTML size and unnecessary work.",
+      "solution": "Select only metadata, keep reading time via parse hook.",
+      "complexity": "medium",
+      "maintenance": "low",
+      "risk": "lost reading-time metadata",
+      "dependencies": "comparable local builds",
+      "acceptance": "Smaller listing and article HTML with real reading times and working navigation."
+    },
+    {
+      "id": "measure",
+      "priority": "P1",
+      "baselineClassification": "implemented but incomplete",
+      "sources": [
+        "app/plugins/analytics.client.ts",
+        "app/composables/usePortfolioAnalytics.ts",
+        "docs/seo"
+      ],
+      "evidence": "Plausible is opt-in. Search Console property, billing and outcomes require owner access.",
+      "impact": "Public measurements cannot establish professional outcomes.",
+      "solution": "Proposal and minimal taxonomy, no changes to collection.",
+      "complexity": "low",
+      "maintenance": "low",
+      "risk": "privacy, hosting eligibility",
+      "dependencies": "owner decision",
+      "acceptance": "No analytics request in browser checks; costs and privacy tied to official sources."
+    },
+    {
+      "id": "debt",
+      "priority": "P2",
+      "baselineClassification": "existing technical debt",
+      "sources": [
+        "docs/phase01-handoff.md",
+        "docs/quality/st07-post-release-acceptance.md"
+      ],
+      "evidence": "Historical hydration warning, elevated TBT, contact contrast, GitHub limits and dependency/build warnings.",
+      "impact": "Potential UX and performance regressions need comparable measurement.",
+      "solution": "Retain monitoring and existing audits; narrow fixes only if publishing affected.",
+      "complexity": "medium",
+      "maintenance": "medium",
+      "risk": "over-attribution",
+      "dependencies": "separate repeatable comparisons",
+      "acceptance": "Document reproduced warnings and bounded current checks."
+    },
+    {
+      "id": "services",
+      "priority": "Deferred",
+      "baselineClassification": "missing but not currently justified",
+      "sources": ["docs/execution-pack/portfolio_phase2_execution_pack_v3.md"],
+      "evidence": "Current frequency and inventory do not establish need for CMS, remote collection, newsletter, global search, recommendation/graphics service or AI markup.",
+      "impact": "Additional cost, data handling and operational burden.",
+      "solution": "Reconsider per documented triggers.",
+      "complexity": "high",
+      "maintenance": "high",
+      "risk": "scope and cost growth",
+      "dependencies": "new owner decision",
+      "acceptance": "No added network, service, paid account, CI or experimental crawler policy."
+    }
+  ]
+}

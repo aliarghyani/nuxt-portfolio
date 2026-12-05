@@ -13,9 +13,7 @@
         "title": "A reproducible review",
         "description": "A reproducible review — an editorial rehearsal.",
         "date": "2026-12-01",
-        "tags": [
-          "verification"
-        ],
+        "tags": ["verification"],
         "author": "Editorial rehearsal",
         "topic": "knowledge-systems",
         "flow": {
@@ -52,9 +50,7 @@
         "socialImage": "/img/portfolio-og.png",
         "socialTitle": "Review workflow",
         "socialDescription": "Six manually controlled steps.",
-        "related": [
-          "/case-studies/nuxt-portfolio"
-        ]
+        "related": ["/case-studies/nuxt-portfolio"]
       },
       "body": "## Method\n\nFollow the numbered steps. [Study](/case-studies/nuxt-portfolio)"
     },
@@ -64,9 +60,7 @@
         "title": "An isolated comparison",
         "description": "An isolated comparison — an editorial rehearsal.",
         "date": "2026-12-01",
-        "tags": [
-          "verification"
-        ],
+        "tags": ["verification"],
         "author": "Editorial rehearsal",
         "topic": "knowledge-systems",
         "translationId": "rehearsal-comparison"
@@ -79,9 +73,7 @@
         "title": "مقایسهٔ آموزشی",
         "description": "مقایسهٔ آموزشی — an editorial rehearsal.",
         "date": "2026-12-01",
-        "tags": [
-          "verification"
-        ],
+        "tags": ["verification"],
         "author": "Editorial rehearsal",
         "topic": "knowledge-systems",
         "translationId": "rehearsal-comparison"
@@ -94,9 +86,7 @@
         "title": "An illustrative portfolio study",
         "description": "An illustrative portfolio study — an editorial rehearsal.",
         "date": "2026-12-01",
-        "tags": [
-          "verification"
-        ],
+        "tags": ["verification"],
         "author": "Editorial rehearsal",
         "topic": "knowledge-systems",
         "project": "nuxt-portfolio",
@@ -111,9 +101,7 @@
         "title": "مطالعهٔ آموزشی پورتفولیو",
         "description": "مطالعهٔ آموزشی پورتفولیو — an editorial rehearsal.",
         "date": "2026-12-01",
-        "tags": [
-          "verification"
-        ],
+        "tags": ["verification"],
         "author": "Editorial rehearsal",
         "topic": "knowledge-systems",
         "project": "nuxt-portfolio",
@@ -128,9 +116,7 @@
         "title": "Unreleased rehearsal",
         "description": "Unreleased rehearsal — an editorial rehearsal.",
         "date": "2026-12-01",
-        "tags": [
-          "verification"
-        ],
+        "tags": ["verification"],
         "author": "Editorial rehearsal",
         "topic": "knowledge-systems",
         "draft": true

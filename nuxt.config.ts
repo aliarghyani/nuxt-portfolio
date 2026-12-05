@@ -1,18 +1,32 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { SITE_URL } from "./shared/utils/site";
 
-import { readCatalog, readDocument } from "./scripts/publishing/catalog.mjs";
+import { inspectPublications } from "./scripts/publishing/publication-input.mjs";
+import { readDocument } from "./scripts/publishing/catalog.mjs";
+import { analyzeBody } from "./scripts/publishing/validate.mjs";
 import { publicationSchema } from "./shared/publishing/model.mjs";
 import { readingMinutes } from "./shared/utils/blog";
-const publications = readCatalog().filter(file => file.data.draft !== true);
+const { files, issues } = inspectPublications();
+const errors = issues.filter((issue) => issue.level === "error");
+if (errors.length)
+  throw Error(
+    errors.map((i) => i.path + ": " + i.code + " " + i.detail).join("\n"),
+  );
+const publications = files.filter((file) => file.data.draft !== true);
 const translations: Record<string, string> = {};
 const studies: Record<string, string> = {};
 for (const item of publications) {
-  if(item.data.translationId) {
-    const other = publications.find(f => f.locale !== item.locale && f.kind === item.kind && f.data.translationId === item.data.translationId);
-    if(other) translations[item.route] = other.route;
+  if (item.data.translationId) {
+    const other = publications.find(
+      (f) =>
+        f.locale !== item.locale &&
+        f.kind === item.kind &&
+        f.data.translationId === item.data.translationId,
+    );
+    if (other) translations[item.route] = other.route;
   }
-  if(item.kind === "case-studies" && item.data.project) studies[item.locale+"/"+item.data.project] = item.route;
+  if (item.kind === "case-studies" && item.data.project)
+    studies[item.locale + "/" + item.data.project] = item.route;
 }
 const isGenerate = process.env.npm_lifecycle_event === "generate";
 
@@ -23,16 +37,30 @@ if (!isGenerate)
 
 export default defineNuxtConfig({
   srcDir: "app",
+  watch: [
+    "../content",
+    /(?:^|\/)content\/(?:en|fa)\/(?:blog|case-studies)\/.*\.md$/,
+  ],
   appConfig: { publicationTranslations: translations, projectStudies: studies },
   hooks: {
     "content:file:beforeParse"({ file, collection }) {
       if (collection.name !== "blog") return;
-      const {data} = readDocument(file.body);
-      publicationSchema.parse(data);
-      if (data.draft) throw Error("Draft excluded. Restart the local server after changing publication state.");
+      const doc = readDocument(file.body);
+      if (doc.data.draft === true) {
+        // A live edit can reach the watcher before Nuxt restarts and rebuilds source exclusions.
+        file.body = "---\ndraft: true\n---\n";
+        return;
+      }
+      publicationSchema.parse(doc.data);
+      const { issues } = analyzeBody({ ...doc, path: file.path });
+      if (issues.length)
+        throw Error(
+          file.path + ": " + issues.map((issue) => issue.code).join(", "),
+        );
     },
     "content:file:afterParse"({ content, collection }) {
-      if (collection.name === "blog") content.readingMinutes = readingMinutes(content.body);
+      if (collection.name === "blog")
+        content.readingMinutes = readingMinutes(content.body);
     },
   },
   // Allow validation builds to run without touching an active dev server’s artifacts.
@@ -180,6 +208,8 @@ export default defineNuxtConfig({
 
   // Nuxt Content configuration
   content: {
+    // Validate a fresh collection and translation map together after content edits.
+    watch: { enabled: false },
     build: {
       markdown: {
         highlight: {
@@ -236,7 +266,14 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: [...publications.map(file => file.route), "/", "/blog", "/fa/blog", "/blog/rss.xml", "/fa/blog/rss.xml"],
+      routes: [
+        ...publications.map((file) => file.route),
+        "/",
+        "/blog",
+        "/fa/blog",
+        "/blog/rss.xml",
+        "/fa/blog/rss.xml",
+      ],
       failOnError: false,
       // Avoid crawling internal endpoints during SSR builds (speeds up builds significantly)
       ignore: prerenderIgnore,

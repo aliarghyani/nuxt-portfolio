@@ -123,12 +123,22 @@ async function changeLanguage(value: unknown) {
     let target = switchLocalePath(nextLocale);
     let preserve = true;
     if (/^\/(blog|case-studies)\//.test(normalizedPath)) {
-      const currentPath = (previousLocale === "fa" ? "/fa" : "") + normalizedPath;
-      const translated = (publicationTranslations as Record<string,string>)[currentPath];
+      const currentPath =
+        (previousLocale === "fa" ? "/fa" : "") + normalizedPath;
+      const translated = (publicationTranslations as Record<string, string>)[
+        currentPath
+      ];
       if (translated) {
-        target = router.resolve({path: translated, query: current.query, hash: current.hash}).fullPath;
+        target = router.resolve({
+          path: translated,
+          query: current.query,
+          hash: current.hash,
+        }).fullPath;
       } else {
-        target = localePath(normalizedPath.startsWith("/blog/") ? "/blog" : "/", nextLocale);
+        target = localePath(
+          normalizedPath.startsWith("/blog/") ? "/blog" : "/",
+          nextLocale,
+        );
         preserve = false;
       }
     }
