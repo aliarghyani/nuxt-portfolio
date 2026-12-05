@@ -261,7 +261,7 @@ const articleBody = computed(() => {
             <strong>{{ t("publishing.disclosure") }}</strong>
             {{ post.disclosure }}
           </p>
-          <PublicationFlow v-if="post.flow" :flow="post.flow" />
+          <LazyPublicationFlow v-if="post.flow" :flow="post.flow" />
 
           <!-- Content Renderer -->
           <article
