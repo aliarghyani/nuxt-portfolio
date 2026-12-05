@@ -1,4 +1,5 @@
 ---
+translationId: career-change-huawei-to-frontend
 title: "A Big Career Change: From 7 Years at Huawei to Frontend Development"
 description: "A personal story of leaving telecom and team management at Huawei to pursue frontend development, covering the challenges, lessons, and mental shifts required for a successful career transition."
 date: "2025-11-25"

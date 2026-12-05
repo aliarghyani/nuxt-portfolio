@@ -340,6 +340,7 @@ const portfolioFa: PortfolioData = {
   projects: [
     {
       name: "nuxt-portfolio",
+      publicationId: "nuxt-portfolio",
       featured: true,
       description:
         "استخدام‌کننده می‌تواند در همین سایت نمونه‌کارها را بخواند، زبان را عوض کند و رزومهٔ همان زبان را بگیرد.",

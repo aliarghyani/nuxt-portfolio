@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
   const locale = 'fa'
 
   // In Nitro server routes, `queryCollection` expects the H3 event as the first argument.
-  const allPosts = await queryCollection(event, 'blog').all()
+  const allPosts = await queryCollection(event, 'blog').where('path','LIKE','/fa/blog/%').select('path','date','draft','title','description').all()
 
   const posts = allPosts
     .filter((post: any) => post.path?.startsWith('/fa/blog/') && post.draft !== true)

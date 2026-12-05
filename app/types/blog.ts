@@ -7,6 +7,8 @@ export interface BlogPost {
   path: string // Nuxt Content v3 uses 'path' instead of '_path'
 
   // Optional fields
+  readingMinutes?: number
+  imageAlt?: string
   image?: string // Cover image path
   author?: string
   draft?: boolean
@@ -16,7 +18,9 @@ export interface BlogPost {
   head?: {
     title?: string
     description?: string
-    image?: string
+    readingMinutes?: number
+  imageAlt?: string
+  image?: string
   }
 
   // Body with TOC (MarkdownRoot from Nuxt Content)

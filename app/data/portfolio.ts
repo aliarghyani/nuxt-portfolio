@@ -506,6 +506,7 @@ export const portfolio: PortfolioData = {
   projects: [
     {
       name: "nuxt-portfolio",
+      publicationId: "nuxt-portfolio",
       featured: true,
       description:
         "This site lets a recruiter read a case study, switch languages, and download the corresponding résumé.",

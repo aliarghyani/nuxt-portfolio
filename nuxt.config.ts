@@ -1,6 +1,19 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { SITE_URL } from "./shared/utils/site";
 
+import { readCatalog, readDocument } from "./scripts/publishing/catalog.mjs";
+import { publicationSchema } from "./shared/publishing/model.mjs";
+import { readingMinutes } from "./shared/utils/blog";
+const publications = readCatalog().filter(file => file.data.draft !== true);
+const translations: Record<string, string> = {};
+const studies: Record<string, string> = {};
+for (const item of publications) {
+  if(item.data.translationId) {
+    const other = publications.find(f => f.locale !== item.locale && f.kind === item.kind && f.data.translationId === item.data.translationId);
+    if(other) translations[item.route] = other.route;
+  }
+  if(item.kind === "case-studies" && item.data.project) studies[item.locale+"/"+item.data.project] = item.route;
+}
 const isGenerate = process.env.npm_lifecycle_event === "generate";
 
 const prerenderIgnore = ["/_vercel/image"];
@@ -10,6 +23,18 @@ if (!isGenerate)
 
 export default defineNuxtConfig({
   srcDir: "app",
+  appConfig: { publicationTranslations: translations, projectStudies: studies },
+  hooks: {
+    "content:file:beforeParse"({ file, collection }) {
+      if (collection.name !== "blog") return;
+      const {data} = readDocument(file.body);
+      publicationSchema.parse(data);
+      if (data.draft) throw Error("Draft excluded. Restart the local server after changing publication state.");
+    },
+    "content:file:afterParse"({ content, collection }) {
+      if (collection.name === "blog") content.readingMinutes = readingMinutes(content.body);
+    },
+  },
   // Allow validation builds to run without touching an active dev server’s artifacts.
   buildDir: process.env.NUXT_BUILD_DIR || ".nuxt",
 
@@ -211,7 +236,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/", "/blog", "/fa/blog", "/blog/rss.xml", "/fa/blog/rss.xml"],
+      routes: [...publications.map(file => file.route), "/", "/blog", "/fa/blog", "/blog/rss.xml", "/fa/blog/rss.xml"],
       failOnError: false,
       // Avoid crawling internal endpoints during SSR builds (speeds up builds significantly)
       ignore: prerenderIgnore,
@@ -233,6 +258,8 @@ export default defineNuxtConfig({
     // causing client-side navigation to intermittently 404 until a refresh loads the new HTML.
     "/blog": { headers: { "cache-control": "no-store" } },
     "/fa/blog": { headers: { "cache-control": "no-store" } },
+    "/case-studies/**": { headers: { "cache-control": "no-store" } },
+    "/fa/case-studies/**": { headers: { "cache-control": "no-store" } },
     "/blog/**": { headers: { "cache-control": "no-store" } },
     "/fa/blog/**": { headers: { "cache-control": "no-store" } },
 

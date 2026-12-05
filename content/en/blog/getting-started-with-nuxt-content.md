@@ -1,4 +1,5 @@
 ---
+translationId: getting-started-with-nuxt-content
 title: "Getting Started with Nuxt Content"
 description: "Learn how to build a powerful blog with Nuxt Content v3, featuring markdown support, syntax highlighting, and Vue component integration."
 date: "2024-11-09"

@@ -21,7 +21,7 @@ const handleImageError = () => {
       <!-- Cover Image -->
       <div v-if="post.image"
         class="relative w-full aspect-video rounded-lg overflow-hidden mb-6 bg-gradient-to-br from-primary-500 to-primary-700 dark:from-primary-600 dark:to-primary-900">
-        <img v-if="imageLoaded" :src="post.image" :alt="post.title" class="w-full h-full object-cover"
+        <img v-if="imageLoaded" :src="post.image" :alt="post.imageAlt || post.title" class="w-full h-full object-cover"
           @error="handleImageError" />
         <div v-else class="flex h-full w-full items-center justify-center">
           <div class="text-center text-white/90 p-8">

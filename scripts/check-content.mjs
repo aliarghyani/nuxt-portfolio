@@ -1,0 +1,10 @@
+import { readCatalog } from "./publishing/catalog.mjs";
+import { validateCatalog } from "./publishing/validate.mjs";
+import { readFileSync } from "node:fs";
+const inventory = JSON.parse(readFileSync(new URL("../docs/content/st06-content-inventory.json",import.meta.url)));
+const files = readCatalog();
+const legacyImages = inventory.articles.filter(a => a.coverImage).map(a => a.source.replace(/^content\//,""));
+const issues=validateCatalog(files,{legacyImages});
+for(const issue of issues.filter(x=>x.level!=="info")) console.log(issue.level,issue.path,issue.code,issue.detail);
+console.log(files.length,"documents;",...["error","warning","info"].map(level=>issues.filter(x=>x.level===level).length+" "+level));
+if(issues.some(i=>i.level==="error")) process.exitCode=1;

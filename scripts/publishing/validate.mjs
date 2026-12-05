@@ -1,0 +1,88 @@
+import { existsSync, statSync } from "node:fs";
+import { resolve } from "node:path";
+import { unified } from "unified";
+import markdown from "remark-parse";
+import mdc from "remark-mdc";
+import Slugger from "github-slugger";
+import { publicationSchema } from "../../shared/publishing/model.mjs";
+
+const parser = unified().use(markdown).use(mdc);
+const allowed = {callout:["type","title"], "blog-callout":["type","title"], alert:["type","title"],"pull-quote":["highlight","author"]};
+const assetPath = /^\/img\/(?:[\w-]+\/)*[\w-]+\.(?:png|jpe?g|webp|avif)$/i;
+const sections = ["hero","mentorship","skills","work","projects","contact"];
+const getText = node => node.value ?? (node.children ?? []).map(getText).join("");
+function visit(node, fn) { fn(node); node.children?.forEach(child => visit(child,fn)); }
+
+export function validateCatalog(files, {publicDir=resolve("public"), rehearsal=false, legacyImages=[]}={}) {
+  const issues = [], groups = new Map(), pages = new Map(), links = [];
+  const issue = (file, code, detail, level="error") => issues.push({level, path:file.path, code, detail});
+  const checkAsset = (file,url) => {
+    if (!assetPath.test(url) || !existsSync(resolve(publicDir,"."+url)) || !statSync(resolve(publicDir,"."+url)).isFile()) issue(file,"asset",url);
+  };
+  for (const file of files) {
+    const {path, data, body, route} = file;
+    if (!/^(en|fa)\/(blog|case-studies)\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(path) || path.endsWith("/index.md") || path.endsWith("/rss.md")) issue(file,"route",path);
+    if (!rehearsal && /(?:^|[-/])(?:fixture|synthetic|rehearsal)(?:[-.]|$)/i.test(path)) issue(file,"fixture",path);
+    if (pages.has(route)) issue(file,"duplicate-route",route);
+    const schema = publicationSchema.safeParse(data);
+    if (!schema.success) for (const problem of schema.error.issues) issue(file,"schema",problem.path.join(".")+" "+problem.message);
+    if (data.updatedAt && data.updatedAt < data.date) issue(file,"date-order",data.updatedAt);
+    if (/^(?:todo|tbd|placeholder|your (?:post )?title)$/i.test(data.title) || /^(?:todo|tbd|placeholder)$/i.test(data.description)) issue(file,"placeholder","metadata");
+    if (!body.trim()) issue(file,"empty-body",route);
+    if (data.draft) issue(file,"draft","Excluded before content database generation","info");
+    if (!data.topic && !data.draft) issue(file,"topic","Optional editorial classification","info");
+    if (typeof data.image === "string") {
+      checkAsset(file,data.image);
+      if (!data.imageAlt) issue(file,"cover-alt",data.image,legacyImages.includes(path)?"warning":"error");
+    }
+    if (typeof data.socialImage === "string") checkAsset(file,data.socialImage);
+    if (data.translationId) {
+      const members = groups.get(data.translationId) ?? [];
+      members.push(file); groups.set(data.translationId,members);
+    }
+    if (file.kind==="case-studies" && data.project && !data.draft && files.some(other=>other!==file && other.kind===file.kind && other.locale===file.locale && other.data.project===data.project && !other.data.draft)) issue(file,"project-study",data.project);
+    const headings = new Set(), slugger = new Slugger();
+    pages.set(route,{file,headings});
+    const ast = parser.parse(body);
+    const definitions = new Map();
+    visit(ast,n=>{if(n.type==="definition") definitions.set(n.identifier,n.url)});
+    visit(ast,node=>{
+      if (node.type==="heading") headings.add(slugger.slug(getText(node)));
+      if (node.type==="html" || node.name==="binding" || node.rawData) issue(file,"markup",node.type);
+      if (node.type?.endsWith("Component") && !Object.hasOwn(allowed,node.name)) issue(file,"component",node.name);
+      for (const attr of Object.keys(node.attributes ?? {})) {
+        const valid = Object.hasOwn(allowed,node.name) ? allowed[node.name] : node.type==="link"?["rel"]:[];
+        if (!valid.includes(attr)) issue(file,"attribute",attr);
+      }
+      const url = node.url ?? definitions.get(node.identifier);
+      if (node.type==="image" || node.type==="imageReference") {
+        checkAsset(file,url ?? ""); if (!node.alt?.trim()) issue(file,"image-alt",url);
+      } else if (["link","linkReference","definition"].includes(node.type)) {
+        links.push({file,url});
+      }
+    });
+    for (const target of Array.isArray(data.related)?data.related:[]) links.push({file,url:target,related:true});
+  }
+  for(const [id,members] of groups) {
+    if (members.length!==2 || new Set(members.map(f=>f.locale)).size!==2 || new Set(members.map(f=>f.kind)).size!==1) issue(members[0],"translation",id);
+    if (members.some(f=>f.data.draft) && members.some(f=>!f.data.draft)) issue(members[0],"draft-translation",id);
+  }
+  for(const {file,url,related} of links) {
+    if (typeof url!=="string" || /[\\\u0000-\u0020]/.test(url) || url.startsWith("//")) {issue(file,"url",url); continue}
+    let target;
+    try {target=new URL(url,"https://aliarghyani.ir"+file.route)} catch {issue(file,"url",url);continue}
+    if (target.hostname==="aliarghyani.vercel.app") issue(file,"legacy-domain",url);
+    if (!["http:","https:","mailto:"].includes(target.protocol)) {issue(file,"url",url);continue}
+    if(target.origin!=="https://aliarghyani.ir") continue;
+    const dest=pages.get(target.pathname);
+    if(related && (!dest || dest.file.locale!==file.locale || dest.file.route===file.route)) issue(file,"related",url);
+    if(dest) {
+      if(dest.file.data.draft && !file.data.draft) issue(file,"draft-reference",url);
+      if(target.hash) {
+        try {if(!dest.headings.has(decodeURIComponent(target.hash.slice(1)))) issue(file,"anchor",url)} catch {issue(file,"anchor",url)}
+      }
+    } else if(!["/","/fa","/blog","/fa/blog","/resume","/fa/resume"].includes(target.pathname)) issue(file,"internal-link",url);
+    else if(target.hash && ["/","/fa"].includes(target.pathname) && !sections.includes(target.hash.slice(1))) issue(file,"anchor",url);
+  }
+  return issues;
+}

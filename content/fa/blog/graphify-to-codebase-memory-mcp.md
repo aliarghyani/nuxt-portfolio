@@ -1,4 +1,5 @@
 ---
+translationId: graphify-vs-codebase-memory-mcp
 title: "Graphify رو با Codebase Memory MCP عوض کردم؛ ولی نه برای همه‌چیز"
 description: "روایت مهاجرت یک پروژه Nuxt از Graphify به Codebase Memory MCP؛ از دردسرهای MCP تا اولین تسک واقعی و مرز درست استفاده از هر ابزار."
 date: "2026-09-13"
