@@ -1,0 +1,155 @@
+{
+  "story": "ST-10B",
+  "followUpReview": "../quality/st10b-r1-independent-review.md",
+  "date": "2026-12-05",
+  "scope": "Publishing infrastructure, independently reviewed code and local candidate. Editorial approval, protected hosted browser QA and Production promotion are distinct decisions.",
+  "implementationRevision": "148414098db47131d077a6e86d0612fce6ebbd62",
+  "criteria": [
+    {
+      "id": 1,
+      "criterion": "Authoritative source",
+      "status": "PASS",
+      "result": "Local repository and assets at one revision. Separate import compared by Git blob.",
+      "evidence": "docs/architecture/content-source-of-truth.md"
+    },
+    {
+      "id": 2,
+      "criterion": "Compatibility",
+      "status": "PASS",
+      "result": "All 17 prior published URLs, six true pairs, five standalone articles, two feeds, 21 sitemap URLs and both résumés exercised.",
+      "evidence": "scripts/publishing/publishing.test.mjs"
+    },
+    {
+      "id": 3,
+      "criterion": "Editorial handoff",
+      "status": "PASS",
+      "result": "Versioned 18-part private handoff and approved public Markdown templates. Exercised with a separate synthetic handoff.",
+      "evidence": "docs/publishing/article-handoff-template.md"
+    },
+    {
+      "id": 4,
+      "criterion": "Meaningful validation",
+      "status": "PASS",
+      "result": "30 positive, negative and compatibility cases. Validation at Nuxt config load and build preflight.",
+      "evidence": "scripts/publishing/publishing.test.mjs"
+    },
+    {
+      "id": 5,
+      "criterion": "Asymmetric translations",
+      "status": "PASS",
+      "result": "Synthetic EN/FA slugs resolved reciprocally with content-only metadata. Existing six pairs checked.",
+      "evidence": "scripts/check-publishing.mjs"
+    },
+    {
+      "id": 6,
+      "criterion": "Draft handling",
+      "status": "PASS",
+      "result": "Public Git confidentiality boundary documented. Both database and route verified on built output and local live withdrawal.",
+      "evidence": "scripts/publishing/check-draft-preview.mjs"
+    },
+    {
+      "id": 7,
+      "criterion": "Case-study rehearsal",
+      "status": "PASS",
+      "result": "EN and FA case studies with reciprocal project links; discoverable in sitemap and excluded from both blog feeds.",
+      "evidence": "scripts/publishing/rehearsal-handoff.json"
+    },
+    {
+      "id": 8,
+      "criterion": "Reusable case-study rendering",
+      "status": "PASS",
+      "result": "Shared detail page uses the case-study namespace and schema. Rehearsal required no per-study application edits.",
+      "evidence": "app/components/publishing/PublicationPage.vue"
+    },
+    {
+      "id": 9,
+      "criterion": "Visual content",
+      "status": "PASS",
+      "result": "Local raster/Markdown and optional typed six-step native disclosure verified with keyboard, reduced motion and responsive layouts.",
+      "evidence": "app/components/publishing/PublicationFlow.vue"
+    },
+    {
+      "id": 10,
+      "criterion": "SEO continuity",
+      "status": "PASS",
+      "result": "Dynamic inventory, canonical without UTM, actual alternates, 21 indexable pages, robots and PDF/HTML noindex checked.",
+      "evidence": "scripts/check-release.mjs"
+    },
+    {
+      "id": 11,
+      "criterion": "Social metadata",
+      "status": "PASS",
+      "result": "Fetched actual HTML and local social assets on public and rehearsed detail pages. Third-party Post Inspector not run.",
+      "evidence": "scripts/check-publishing.mjs"
+    },
+    {
+      "id": 12,
+      "criterion": "Contact and résumé journeys",
+      "status": "PASS",
+      "result": "29 contact assertions, locale switch and sections, real bilingual PDFs with two pages each.",
+      "evidence": "scripts/check-contact-usability.mjs"
+    },
+    {
+      "id": 13,
+      "criterion": "Accessibility",
+      "status": "PASS",
+      "result": "17 outlines, 34 syntax themes, 4 mobile cases, no failing assertions. Two additional scoped axe runs on synthetic pages.",
+      "evidence": "scripts/check-blog-accessibility.mjs"
+    },
+    {
+      "id": 14,
+      "criterion": "Source hygiene",
+      "status": "PASS",
+      "result": "Candidate has the identical 18 baseline editorial file paths. Twelve received only translationId. Fixture data lives in testing scripts and an OS-temp export.",
+      "evidence": "scripts/publishing/publication-input.mjs"
+    },
+    {
+      "id": 15,
+      "criterion": "Behavioral analytics",
+      "status": "PASS",
+      "result": "No matching analytics requests during targeted Chrome checks; activation and proxy configuration untouched.",
+      "evidence": "scripts/check-publishing.mjs"
+    },
+    {
+      "id": 16,
+      "criterion": "External services and costs",
+      "status": "PASS",
+      "result": "Local build-time parser dependencies only. No account, external content integration, tracker or hosting-plan change.",
+      "evidence": "docs/seo/professional-growth-measurement-proposal.md"
+    },
+    {
+      "id": 17,
+      "criterion": "Performance",
+      "status": "PASS",
+      "result": "18 observations in nine pairs across three pages, documented decoded HTML/JS and readiness medians. Separately verified the optional flow chunk was never requested by its control page and stayed below the 30 KiB compressed design target.",
+      "evidence": "scripts/publishing/measure.mjs"
+    },
+    {
+      "id": 18,
+      "criterion": "Roadmap",
+      "status": "PASS",
+      "result": "Version 3 maps previous identifiers and prioritizes independently approved portfolio study next.",
+      "evidence": "docs/execution-pack/portfolio_phase2_execution_pack_v3.md"
+    },
+    {
+      "id": 19,
+      "criterion": "Focused review",
+      "status": "PASS",
+      "result": "Independent review of parsing, dev/build entry points, publication visibility, final watcher and test. Material findings corrected and exercised.",
+      "evidence": "docs/quality/st10b-release-verification.json"
+    },
+    {
+      "id": 20,
+      "criterion": "Traceability",
+      "status": "PASS",
+      "result": "Bounded results, failures, recovery, measurements and changed-path manifest recorded. GitHub commit status identifies the hosted result for the final evidence commit.",
+      "evidence": "docs/quality/st10b-release-verification.json"
+    }
+  ],
+  "ownerDecisions": [
+    "Approve exact ST-10A editorial copy before ST-11A publication.",
+    "Supply private Search Console exports if reporting is requested.",
+    "Decide measurement and privacy policy before behavioral analytics; verify actual hosting plan before commercial activity.",
+    "Supply cleared corporate evidence before ST-11C/ST-11D."
+  ]
+}

@@ -1,4 +1,5 @@
 ---
+translationId: using-graphify-as-a-project-map
 title: "تجربه من از Graphify: وقتی پروژه به نقشه تبدیل می‌شود"
 description: "روایتی از راه‌اندازی Graphify در یک پروژه Nuxt، پاک‌سازی روش‌های قدیمی و کوتاه‌تر شدن مسیر کار با هوش مصنوعی."
 date: "2026-09-12"

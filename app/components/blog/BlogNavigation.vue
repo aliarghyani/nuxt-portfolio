@@ -2,15 +2,15 @@
 import type { BlogPost } from "~/types/blog";
 
 const props = defineProps<{
-  prev: BlogPost | null;
-  next: BlogPost | null;
+  prev: Pick<BlogPost, "title" | "path"> | null;
+  next: Pick<BlogPost, "title" | "path"> | null;
 }>();
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const router = useRouter();
 
-const postPath = (post: BlogPost) =>
+const postPath = (post: Pick<BlogPost, "path">) =>
   localePath(post.path.replace(/^\/(?:en|fa)(?=\/)/, ""));
 
 function handleKeydown(event: KeyboardEvent) {

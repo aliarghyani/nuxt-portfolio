@@ -3,19 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm run clean && node --max-old-space-size=6144 node_modules/nuxt/bin/nuxt.mjs build",
+    "build": "pnpm check:content && pnpm run clean && node --max-old-space-size=6144 node_modules/nuxt/bin/nuxt.mjs build",
     "clean": "node scripts/clean.mjs",
     "dev": "nuxt dev --host 127.0.0.1 --port 3000",
     "dev:local": "nuxt dev --host 127.0.0.1 --port 3000",
     "dev:replit": "nuxt dev --host 0.0.0.0 --port 5000",
-    "generate": "pnpm run clean && nuxt generate",
+    "generate": "pnpm check:content && pnpm run clean && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "check:release": "node scripts/check-release.mjs",
     "check:production": "node scripts/check-production.mjs",
     "format": "prettier --check .",
-    "format:write": "prettier --write ."
+    "format:write": "prettier --write .",
+    "check:content": "node scripts/check-content.mjs",
+    "test:publishing": "node --test scripts/publishing/publishing.test.mjs"
   },
   "dependencies": {
     "@nuxt/content": "3.8.2",
@@ -49,13 +51,19 @@
     "@tailwindcss/vite": "^4.1.14",
     "@types/node": "22.18.11",
     "autoprefixer": "^10.4.21",
+    "github-slugger": "2.0.0",
     "postcss": "^8.5.6",
     "postcss-preset-env": "^10.4.0",
     "prettier": "3.6.2",
     "prettier-plugin-tailwindcss": "0.7.1",
+    "remark-gfm": "4.0.1",
+    "remark-mdc": "3.11.1",
+    "remark-parse": "11.0.0",
     "tailwindcss": "^4.1.14",
     "typescript": "^5.9.3",
-    "vue-tsc": "3.3.11"
+    "unified": "11.0.5",
+    "vue-tsc": "3.3.11",
+    "yaml": "2.9.0"
   },
   "overrides": {
     "@intlify/unplugin-vue-i18n": "11.0.1"

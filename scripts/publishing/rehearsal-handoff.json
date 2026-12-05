@@ -1,0 +1,127 @@
+{
+  "intent": "Demonstrate the evidence-to-publication contract with synthetic observations on loopback.",
+  "approval": "local-rehearsal-only",
+  "audience": "Editors",
+  "updateDate": "2026-12-05",
+  "evidence": "Invented instructional scenario; no real organizational claims.",
+  "distribution": "None",
+  "acceptance": "SSR, RSS, sitemap, translation symmetry, draft database exclusion, diagrams, update identity and both directions.",
+  "documents": [
+    {
+      "path": "en/blog/rehearsal-flow.md",
+      "metadata": {
+        "title": "A reproducible review",
+        "description": "A reproducible review — an editorial rehearsal.",
+        "date": "2026-12-01",
+        "tags": ["verification"],
+        "author": "Editorial rehearsal",
+        "topic": "knowledge-systems",
+        "flow": {
+          "title": "From requirement to review",
+          "steps": [
+            {
+              "title": "Requirement",
+              "description": "State the expected outcome."
+            },
+            {
+              "title": "Context",
+              "description": "Collect the relevant constraints."
+            },
+            {
+              "title": "Implementation",
+              "description": "Make the scoped change."
+            },
+            {
+              "title": "Verification",
+              "description": "Run the agreed check."
+            },
+            {
+              "title": "Review",
+              "description": "Compare the evidence."
+            },
+            {
+              "title": "Decision",
+              "description": "Accept the change or return it for revision."
+            }
+          ]
+        },
+        "image": "/img/blog/graphify-project-map.webp",
+        "imageAlt": "Graph of project relationships",
+        "socialImage": "/img/portfolio-og.png",
+        "socialTitle": "Review workflow",
+        "socialDescription": "Six manually controlled steps.",
+        "related": ["/case-studies/nuxt-portfolio"]
+      },
+      "body": "## Method\n\nFollow the numbered steps. [Study](/case-studies/nuxt-portfolio)"
+    },
+    {
+      "path": "en/blog/rehearsal-method.md",
+      "metadata": {
+        "title": "An isolated comparison",
+        "description": "An isolated comparison — an editorial rehearsal.",
+        "date": "2026-12-01",
+        "tags": ["verification"],
+        "author": "Editorial rehearsal",
+        "topic": "knowledge-systems",
+        "translationId": "rehearsal-comparison"
+      },
+      "body": "## Method\n\nInspect the fixture."
+    },
+    {
+      "path": "fa/blog/rehearsal-ravesh.md",
+      "metadata": {
+        "title": "مقایسهٔ آموزشی",
+        "description": "مقایسهٔ آموزشی — an editorial rehearsal.",
+        "date": "2026-12-01",
+        "tags": ["verification"],
+        "author": "Editorial rehearsal",
+        "topic": "knowledge-systems",
+        "translationId": "rehearsal-comparison"
+      },
+      "body": "## روش\n\nنمونه را بررسی کنید."
+    },
+    {
+      "path": "en/case-studies/nuxt-portfolio.md",
+      "metadata": {
+        "title": "An illustrative portfolio study",
+        "description": "An illustrative portfolio study — an editorial rehearsal.",
+        "date": "2026-12-01",
+        "tags": ["verification"],
+        "author": "Editorial rehearsal",
+        "topic": "knowledge-systems",
+        "project": "nuxt-portfolio",
+        "translationId": "rehearsal-study",
+        "disclosure": "Synthetic example for local review."
+      },
+      "body": "## Evidence\n\nAn isolated demonstration."
+    },
+    {
+      "path": "fa/case-studies/nuxt-portfolio.md",
+      "metadata": {
+        "title": "مطالعهٔ آموزشی پورتفولیو",
+        "description": "مطالعهٔ آموزشی پورتفولیو — an editorial rehearsal.",
+        "date": "2026-12-01",
+        "tags": ["verification"],
+        "author": "Editorial rehearsal",
+        "topic": "knowledge-systems",
+        "project": "nuxt-portfolio",
+        "translationId": "rehearsal-study",
+        "disclosure": "نمونهٔ ساختگی برای بررسی محلی."
+      },
+      "body": "## شواهد\n\nنمایش آزمایشی."
+    },
+    {
+      "path": "en/blog/rehearsal-unreleased.md",
+      "metadata": {
+        "title": "Unreleased rehearsal",
+        "description": "Unreleased rehearsal — an editorial rehearsal.",
+        "date": "2026-12-01",
+        "tags": ["verification"],
+        "author": "Editorial rehearsal",
+        "topic": "knowledge-systems",
+        "draft": true
+      },
+      "body": "ST10B-PRIVATE-SYNTHETIC-CANARY"
+    }
+  ]
+}

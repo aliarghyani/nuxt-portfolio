@@ -55,6 +55,9 @@
               <div class="grid gap-4 lg:grid-cols-2">
                 <UCard
                   v-for="(p, i) in item.items"
+                  :id="
+                    p.publicationId ? projectAnchor(p.publicationId) : undefined
+                  "
                   :key="`${item.cat}-${i}-${p.name}`"
                   class="flex h-full flex-col border border-gray-200/60 shadow-none transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-700/40"
                 >
@@ -115,6 +118,15 @@
                       </div>
                     </div>
 
+                    <NuxtLink
+                      v-if="
+                        p.publicationId &&
+                        studies[locale + '/' + p.publicationId]
+                      "
+                      :to="studies[locale + '/' + p.publicationId]"
+                      class="underline"
+                      >{{ t("publishing.caseStudy") }}</NuxtLink
+                    >
                     <NuxtImg
                       v-if="p.preview"
                       :src="p.preview.src"
@@ -276,12 +288,14 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { projectAnchor } from "~~/shared/publishing/projects.mjs";
 import { usePortfolio } from "@/composables/usePortfolio";
 import type { Project } from "@/types/portfolio.types";
 
 const portfolio = usePortfolio();
 const track = usePortfolioAnalytics();
-const { t, te } = useI18n();
+const studies = useAppConfig().projectStudies as Record<string, string>;
+const { t, te, locale } = useI18n();
 const showAll = ref(false);
 
 function translate(key: string, fallback: string): string {

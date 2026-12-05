@@ -1,4 +1,11 @@
 {
+  "publishing": {
+    "caseStudy": "Case study",
+    "disclosure": "Disclosure",
+    "related": "Related reading",
+    "contact": "Contact Ali",
+    "resume": "Author résumé"
+  },
   "sections": {
     "work": "Work Experience",
     "workAccordion": "From telecom operations and reporting automation to production frontend engineering.",

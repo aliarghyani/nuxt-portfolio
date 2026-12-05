@@ -1,0 +1,664 @@
+{
+  "story": "ST-10B",
+  "date": "2026-12-05",
+  "base": "4219e0d062f4c36988f818f1135abcb8676680b3",
+  "reviewedApplicationRevision": "148414098db47131d077a6e86d0612fce6ebbd62",
+  "branch": "phase02/st-10b-knowledge-publishing-platform",
+  "scope": "Local observations on Windows and public Production smoke. GitHub attaches the Preview status to the final branch commit, including the evidence files. Hosted browser inspection requires authorized access when protected.",
+  "stage0": {
+    "initialWorktree": "Clean ST-10A; four local worktrees inspected. New branch based on fetched origin/main.",
+    "productionGitHubDeployment": 8134672367,
+    "productionVercelDeployment": "dpl_GuKVVTfMrYB2yPSPqzJ65f93fvxu",
+    "latestSuccessfulGitHubDeploymentAtIntake": 8135296864,
+    "st09bMergedPr": 24,
+    "st10a": "5ed269e268a075bb022e3e932324ca8f538a5896",
+    "st10aRead": [
+      "docs/case-studies/st10a-architecture.md",
+      "docs/case-studies/st10a-draft.en.md",
+      "docs/case-studies/st10a-draft.fa.md",
+      "docs/case-studies/st10a-evidence-matrix.json",
+      "docs/case-studies/st10a-publication-proposal.md",
+      "docs/phase02-st10a-portfolio-case-study.md"
+    ],
+    "separateRepository": "f048226e15848da7e6dee7acbde0d859b9726a39",
+    "externalRepositoryMatch": "10 same-path blobs, 9 identical. The differing English article uses the newer query API locally. Local source has 11 additional Markdown files."
+  },
+  "environment": {
+    "os": "Windows x64",
+    "node": "22.14.0",
+    "pnpm": "9.12.1",
+    "nuxt": "4.2.1",
+    "content": "3.8.2",
+    "nitro": "2.12.9",
+    "browser": "Installed desktop Google Chrome, headless Puppeteer; local Chrome also selected for PDF generation.",
+    "nodeEngine": "^20.19.0 || >=22.12.0 <23"
+  },
+  "revisionBoundaries": {
+    "baseline": "Clean installed archive at base; verified build and warmed server on 3144.",
+    "regression": "All four historical browser scripts passed on 03f9cc9 and were repeated on final application revision 1484140. Final typecheck, genuine Nitro build, release and targeted publishing checks also passed. The two later runtime changes affect development rebuilds and conditional loading of the flow component.",
+    "synthetic": "OS-temp archive derived from ee00d18 with review fixes copied in before build. Subsequent dev watcher checked separately with final files. Fixture export was never used as deployable source. The final build with the isolated flow chunk and the latest shared PublicationPage passed the 22-publication suite at port 3148."
+  },
+  "checks": [
+    {
+      "command": "pnpm check:content",
+      "exit": 0,
+      "observed": "18 source documents, 0 errors, 9 pre-existing cover alternative-text warnings, 18 informational notes."
+    },
+    {
+      "command": "pnpm test:publishing",
+      "exit": 0,
+      "observed": "30 assertions grouped as named Node tests, 30 passed, 0 failed or skipped."
+    },
+    {
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "observed": "Nuxt TypeScript check succeeded."
+    },
+    {
+      "command": "pnpm build",
+      "exit": 0,
+      "observed": "Real Nitro build, 17 public editorial files. Compared with clean archive build of baseline."
+    },
+    {
+      "command": "pnpm check:release http://127.0.0.1:3145",
+      "exit": 0,
+      "observed": "21 indexable SSR pages, both feeds, English and Persian resume HTML and actual PDF response headers, signatures and EOF."
+    },
+    {
+      "command": "node scripts/check-publishing.mjs http://127.0.0.1:3145",
+      "exit": 0,
+      "observed": "17 published SSR pages, one unpublished. Parsed compressed browser database, checked metadata query, assets, head metadata, date, headings, directions, relations and exact feed/sitemap membership."
+    },
+    {
+      "command": "node scripts/check-portfolio.mjs http://127.0.0.1:3145",
+      "exit": 0,
+      "observed": "35 page checks plus draft, robots, sitemap, SSR recommendations, dialogs and accordions."
+    },
+    {
+      "command": "node scripts/check-locale-ux.mjs http://127.0.0.1:3145",
+      "exit": 0,
+      "observed": "Localized resume, section preservation at 360/1440 both directions, blog fallback, language control; both PDFs have two pages (EN 58663 bytes; FA 148182)."
+    },
+    {
+      "command": "node scripts/check-contact-usability.mjs http://127.0.0.1:3145",
+      "exit": 0,
+      "observed": "29 PASS lines; contact and section journeys at representative widths in EN/FA."
+    },
+    {
+      "command": "node scripts/check-blog-accessibility.mjs http://127.0.0.1:3145",
+      "exit": 0,
+      "observed": "17 outlines, 34 syntax palette variants, zero below AA, 4 mobile cases. First standard run omitted optional axe; repeated using ST07_AXE_PATH=.cache/st09b/package/axe.min.js. Three main-content scans with no reported violations. Automated color-contrast checks marked incomplete on 38, 37 and 36 nodes; separate syntax-palette assertions passed."
+    },
+    {
+      "command": "pnpm check:production",
+      "exit": 0,
+      "observed": "Six public HTTP checks: base and Persian nested path 200, Vercel and www redirects 308 with path and repeated query preserved."
+    },
+    {
+      "command": "node scripts/publishing/stage-rehearsal.mjs",
+      "exit": 0,
+      "observed": "Six new synthetic Markdown files and one substantive update in disposable export; original slug/date preserved. Stage validates prepared catalog."
+    },
+    {
+      "command": "node --max-old-space-size=6144 node_modules/nuxt/bin/nuxt.mjs build",
+      "exit": 0,
+      "observed": "Disposable synthetic Nitro build after catalog validation, 31 prerendered routes."
+    },
+    {
+      "command": "node scripts/check-publishing.mjs http://127.0.0.1:3146 <rehearsal-export>",
+      "exit": 0,
+      "observed": "22 public pages, 2 drafts excluded, 26 sitemap URLs, 10 articles per language in RSS. All four public synthetic detail types, asymmetric translation, project links and substantive article update."
+    },
+    {
+      "command": "node scripts/publishing/check-draft-preview.mjs http://127.0.0.1:3147",
+      "exit": 0,
+      "observed": "OS-temp export. Initial page 200/row present, withdrawal 404/row absent, restored 200/row present. Both HTML and compressed SQL checked for draft-body canary."
+    },
+    {
+      "command": "node scripts/publishing/measure.mjs http://127.0.0.1:3144 http://127.0.0.1:3145",
+      "exit": 0,
+      "observed": "18 fresh-context observations, baseline and reviewed runtime; actual samples below."
+    },
+    {
+      "command": "node scripts/publishing/check-links.mjs",
+      "exit": 0,
+      "observed": "4 unique external article links. 1 returned 200, 2 DOI first responses were 302, 1 YouTube timed out. Editorial review still open for the latter three."
+    },
+    {
+      "command": "git diff --check origin/main",
+      "exit": 0,
+      "observed": "Whitespace and conflict-marker check on candidate."
+    },
+    {
+      "command": "node scripts/check-publishing.mjs http://127.0.0.1:3148 <rehearsal-export>",
+      "exit": 0,
+      "observed": "PASS 22 published SSR pages; 2 excluded drafts; exact sitemap and feeds; images, directions, dates, canonical and reciprocal alternates; visual flow pages 1"
+    },
+    {
+      "command": "node scripts/publishing/measure-flow.mjs http://127.0.0.1:3148 .nuxt-st10b-lazy .output",
+      "exit": 0,
+      "observed": "Verified the candidate component chunk body, measured its cost and exercised an unrelated control page."
+    }
+  ],
+  "namedPublishingTests": [
+    "standaloneEnglish",
+    "standalonePersian",
+    "asymmetric",
+    "caseStudy",
+    "draft",
+    "update",
+    "localAnchor",
+    "duplicate route",
+    "invalid calendar date",
+    "modified before published",
+    "missing image",
+    "missing alternative text",
+    "numeric heading matches renderer",
+    "hidden repeated title",
+    "GFM legacy URL",
+    "broken reference",
+    "broken anchor",
+    "missing translation",
+    "duplicate locale",
+    "draft translation",
+    "draft destination",
+    "unapproved component",
+    "unexpected attribute",
+    "component YAML props",
+    "non-public metadata",
+    "project reference",
+    "fixture in release",
+    "duplicate project study",
+    "YAML parser preserves multiline text and rejects duplicate keys",
+    "historical public URLs and confirmed translation identities"
+  ],
+  "review": {
+    "evidence": "Separate read-only comparison of local and external content trees.",
+    "independentReview": [
+      "Bypassed dev/generate validation: catalog validation now runs when Nuxt configuration loads.",
+      "Live draft transition: disable independent content watcher and rebuild publication collection and relationships together. Actual live run revealed content/** ignored by framework watcher; use a dev-only recursive watcher.",
+      "Numerical heading IDs, duplicate H1 handling and GFM links: align validator with renderer and add focused tests.",
+      "Final watcher covers directory renames. Draft HTML canary checked immediately even when database temporarily unavailable during restart.",
+      "Flow was initially bundled with ordinary publications. Conditional lazy import now isolates its chunk. Measurement checks successful response, identical bytes, browser encodedBodySize and lack of control-page request."
+    ],
+    "graph": "All 68 changed paths checked: 30 with changed metadata and 38 untracked in generation 2026-09-13. Scoped content/en and content/fa coverage unpaginated. Used direct source, Git and executed tests."
+  },
+  "performance": {
+    "profile": "Desktop 1280x800, fresh context, no cache, loopback only, three alternating repetitions; ready = enabled language switcher; CLS sampled for one second after fonts",
+    "samples": [
+      {
+        "build": "base",
+        "path": "/blog",
+        "trial": 0,
+        "readyMs": 875,
+        "htmlBytes": 216200,
+        "jsBytes": 736327,
+        "jsRequests": 19,
+        "fontRequests": 6,
+        "imageRequests": 7,
+        "roobert": false,
+        "cls": 0.1251926513671875
+      },
+      {
+        "build": "candidate",
+        "path": "/blog",
+        "trial": 0,
+        "readyMs": 447,
+        "htmlBytes": 64638,
+        "jsBytes": 739875,
+        "jsRequests": 18,
+        "fontRequests": 6,
+        "imageRequests": 7,
+        "roobert": false,
+        "cls": 0.11895162391662599
+      },
+      {
+        "build": "candidate",
+        "path": "/blog",
+        "trial": 1,
+        "readyMs": 442,
+        "htmlBytes": 64638,
+        "jsBytes": 739875,
+        "jsRequests": 18,
+        "fontRequests": 6,
+        "imageRequests": 7,
+        "roobert": false,
+        "cls": 0.12197163162231446
+      },
+      {
+        "build": "base",
+        "path": "/blog",
+        "trial": 1,
+        "readyMs": 417,
+        "htmlBytes": 216200,
+        "jsBytes": 736327,
+        "jsRequests": 19,
+        "fontRequests": 6,
+        "imageRequests": 7,
+        "roobert": false,
+        "cls": 0.12197163162231446
+      },
+      {
+        "build": "base",
+        "path": "/blog",
+        "trial": 2,
+        "readyMs": 455,
+        "htmlBytes": 216200,
+        "jsBytes": 736327,
+        "jsRequests": 19,
+        "fontRequests": 6,
+        "imageRequests": 7,
+        "roobert": false,
+        "cls": 0.11908421974182129
+      },
+      {
+        "build": "candidate",
+        "path": "/blog",
+        "trial": 2,
+        "readyMs": 451,
+        "htmlBytes": 64638,
+        "jsBytes": 739875,
+        "jsRequests": 18,
+        "fontRequests": 6,
+        "imageRequests": 7,
+        "roobert": false,
+        "cls": 0.11912344093322755
+      },
+      {
+        "build": "base",
+        "path": "/blog/getting-started-with-nuxt-content",
+        "trial": 0,
+        "readyMs": 990,
+        "htmlBytes": 280654,
+        "jsBytes": 748810,
+        "jsRequests": 28,
+        "fontRequests": 9,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.014091719055175781
+      },
+      {
+        "build": "candidate",
+        "path": "/blog/getting-started-with-nuxt-content",
+        "trial": 0,
+        "readyMs": 688,
+        "htmlBytes": 103284,
+        "jsBytes": 752358,
+        "jsRequests": 27,
+        "fontRequests": 9,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.01607667236328125
+      },
+      {
+        "build": "candidate",
+        "path": "/blog/getting-started-with-nuxt-content",
+        "trial": 1,
+        "readyMs": 741,
+        "htmlBytes": 103284,
+        "jsBytes": 752358,
+        "jsRequests": 27,
+        "fontRequests": 9,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.01594407653808594
+      },
+      {
+        "build": "base",
+        "path": "/blog/getting-started-with-nuxt-content",
+        "trial": 1,
+        "readyMs": 875,
+        "htmlBytes": 280654,
+        "jsBytes": 748810,
+        "jsRequests": 28,
+        "fontRequests": 9,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.014091719055175781
+      },
+      {
+        "build": "base",
+        "path": "/blog/getting-started-with-nuxt-content",
+        "trial": 2,
+        "readyMs": 681,
+        "htmlBytes": 280654,
+        "jsBytes": 748810,
+        "jsRequests": 28,
+        "fontRequests": 9,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.014091719055175781
+      },
+      {
+        "build": "candidate",
+        "path": "/blog/getting-started-with-nuxt-content",
+        "trial": 2,
+        "readyMs": 632,
+        "htmlBytes": 103284,
+        "jsBytes": 752358,
+        "jsRequests": 27,
+        "fontRequests": 9,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.01607667236328125
+      },
+      {
+        "build": "base",
+        "path": "/fa/blog/nuxt-content-introduction",
+        "trial": 0,
+        "readyMs": 800,
+        "htmlBytes": 323156,
+        "jsBytes": 750507,
+        "jsRequests": 29,
+        "fontRequests": 5,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.0014949675932526588
+      },
+      {
+        "build": "candidate",
+        "path": "/fa/blog/nuxt-content-introduction",
+        "trial": 0,
+        "readyMs": 545,
+        "htmlBytes": 101629,
+        "jsBytes": 754055,
+        "jsRequests": 28,
+        "fontRequests": 5,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.0030207745797932147
+      },
+      {
+        "build": "candidate",
+        "path": "/fa/blog/nuxt-content-introduction",
+        "trial": 1,
+        "readyMs": 591,
+        "htmlBytes": 101629,
+        "jsBytes": 754055,
+        "jsRequests": 28,
+        "fontRequests": 5,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.0030207745797932147
+      },
+      {
+        "build": "base",
+        "path": "/fa/blog/nuxt-content-introduction",
+        "trial": 1,
+        "readyMs": 570,
+        "htmlBytes": 323156,
+        "jsBytes": 750507,
+        "jsRequests": 29,
+        "fontRequests": 5,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.0014949675932526588
+      },
+      {
+        "build": "base",
+        "path": "/fa/blog/nuxt-content-introduction",
+        "trial": 2,
+        "readyMs": 595,
+        "htmlBytes": 323156,
+        "jsBytes": 750507,
+        "jsRequests": 29,
+        "fontRequests": 5,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.0014949675932526588
+      },
+      {
+        "build": "candidate",
+        "path": "/fa/blog/nuxt-content-introduction",
+        "trial": 2,
+        "readyMs": 620,
+        "htmlBytes": 101629,
+        "jsBytes": 754055,
+        "jsRequests": 28,
+        "fontRequests": 5,
+        "imageRequests": 1,
+        "roobert": false,
+        "cls": 0.0030207745797932147
+      }
+    ],
+    "interpretation": "Desktop loopback measurements. Each pair is baseline then candidate. Decoded HTML and JS byte counts are directly comparable at these paths; readiness and CLS are short lab observations. No Roobert request. Both deployable Nitro outputs rounded to 179 MB (103 MB gzip).",
+    "visualIncrement": {
+      "observations": [
+        {
+          "path": "/blog/rehearsal-method",
+          "chunk": "CMgVOQlh.js",
+          "status": null,
+          "decodedBytes": 0,
+          "encodedBodyBytes": 0,
+          "gzipFileBytes": 0
+        },
+        {
+          "path": "/blog/rehearsal-flow",
+          "chunk": "CMgVOQlh.js",
+          "status": 200,
+          "decodedBytes": 701,
+          "encodedBodyBytes": 701,
+          "gzipFileBytes": 438
+        }
+      ],
+      "method": "Two fresh Chrome contexts. Ordinary article requests no flow chunk. Flow page returns HTTP 200 for the separately compiled asset, with byte-for-byte response verification, encoded resource timing and local gzip estimate. No new diagram runtime dependency."
+    },
+    "medianBaseThenCandidate": [
+      {
+        "path": "/blog",
+        "htmlBytes": [216200, 64638],
+        "jsBytes": [736327, 739875],
+        "jsRequests": [19, 18],
+        "fontRequests": [6, 6],
+        "imageRequests": [7, 7],
+        "readyMs": [455, 447],
+        "cls": [0.12197163162231446, 0.11912344093322755]
+      },
+      {
+        "path": "/blog/getting-started-with-nuxt-content",
+        "htmlBytes": [280654, 103284],
+        "jsBytes": [748810, 752358],
+        "jsRequests": [28, 27],
+        "fontRequests": [9, 9],
+        "imageRequests": [1, 1],
+        "readyMs": [875, 688],
+        "cls": [0.014091719055175781, 0.01607667236328125]
+      },
+      {
+        "path": "/fa/blog/nuxt-content-introduction",
+        "htmlBytes": [323156, 101629],
+        "jsBytes": [750507, 754055],
+        "jsRequests": [29, 28],
+        "fontRequests": [5, 5],
+        "imageRequests": [1, 1],
+        "readyMs": [595, 591],
+        "cls": [0.0014949675932526588, 0.0030207745797932147]
+      }
+    ]
+  },
+  "accessibility": {
+    "additionalAxeVersion": "4.11.0",
+    "testedAtWidth": 390,
+    "additionalMainContentRuns": [
+      {
+        "path": "/blog/rehearsal-flow",
+        "passedRules": 14,
+        "violations": 0
+      },
+      {
+        "path": "/fa/case-studies/nuxt-portfolio",
+        "passedRules": 12,
+        "violations": 0
+      }
+    ],
+    "manual": "Inspected screenshot of ordered English flow and Persian RTL study. Keyboard Enter and Space, visible focus, reduced motion and absence of horizontal overflow verified at 390px/1280px. Windows scratch screenshot showed header thumbnail issue; direct check of same optimized header logo in baseline and final candidate returned naturalWidth 28 in both.",
+    "scope": "Targeted regressions and two scoped automated audits, no site-wide WCAG certification.",
+    "nativeWithoutJavaScript": [
+      {
+        "dir": "ltr",
+        "stepCount": 6,
+        "text": true,
+        "overflow": false
+      },
+      {
+        "dir": "rtl",
+        "stepCount": 6,
+        "text": true,
+        "overflow": false
+      }
+    ],
+    "nativeTestScope": "Six SSR step descriptions, native Enter/Space and Tab order with page JS disabled on the synthetic English flow, 390px. Applied both writing directions to the figure; independently verified an actual Persian RTL page.",
+    "publicArticleAxeScans": [
+      {
+        "path": "/blog/typescript-best-practices",
+        "theme": "dark",
+        "scope": "main",
+        "version": "4.11.0",
+        "passes": 16,
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 38,
+            "codeNodes": 1
+          }
+        ]
+      },
+      {
+        "path": "/fa/blog/nuxt-content-introduction",
+        "theme": "light",
+        "scope": "main",
+        "version": "4.11.0",
+        "passes": 16,
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 37,
+            "codeNodes": 0
+          }
+        ]
+      },
+      {
+        "path": "/fa/blog/nuxt-content-introduction",
+        "theme": "dark",
+        "scope": "main",
+        "version": "4.11.0",
+        "passes": 16,
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 36,
+            "codeNodes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "safety": {
+    "publicSurface": "Historical nonconfidential draft title was present in the baseline public content dump despite its detail route returning 404. Fixed in candidate build. The current Production was not changed.",
+    "source": "Exactly twelve existing public Markdown files gained a single translationId. Comparison with base after dropping that line found identical content for all twelve. No new editorial file paths or committed fixture publications.",
+    "validation": "Validated parsed YAML, supported MDC node types and attributes, local raster paths, URL schemes, missing assets and display metadata. No arbitrary HTML/embedded SVG / script execution from editorial material permitted by supported contract.",
+    "secrets": "Pattern scan of changed file contents for private-key headers, common GitHub token prefixes and AWS access-key patterns; zero matches. This bounded scan does not establish historical repository-wide secret absence.",
+    "network": "Existing provider URLs and existing analytics controls reviewed. During publishing checks zero requests matching Plausible/analytics proxy/Vercel Insights patterns. No external publication, profile or plan change."
+  },
+  "recovered": [
+    "Initial competing local build/install and cross-drive junction were replaced with separately installed baseline build.",
+    "Synthetic install without lifecycle scripts lacked local SQLite binary; reused same locked native Windows binding and rebuilt successfully.",
+    "Ordinary Nuxt builder watch ignored content/**; the withdrawal test initially timed out observing prior published text. Dedicated watcher rebuilt both collection and public routes. Withdrawal and restoration then passed twice.",
+    "Final rebuild initially returned EBUSY because previous candidate Nitro server held the output on Windows. Stopped the identified local server, then rebuilt.",
+    "Synthetic rebuild also encountered Windows SQLite EBUSY while the older scratch server was open; stopped the identified scratch server before retrying.",
+    "Final synthetic browser checker was absent in the initial temp archive. Invoked the actual reviewed workspace script with the explicit temp content root; all 22 public pages and two draft exclusions passed."
+  ],
+  "formatting": {
+    "command": "pnpm exec prettier --check <changed files except generated pnpm-lock.yaml>",
+    "exit": 1,
+    "baselineExceptions": [
+      "content/en/blog/beyond-the-second-brain.md",
+      "content/en/blog/career-change-huawei-to-frontend.md",
+      "content/fa/blog/beyond-the-second-brain.md",
+      "content/fa/blog/career-change-huawei-to-frontend.md",
+      "content/fa/blog/nuxt-content-introduction.md",
+      "i18n/locales/en.json",
+      "i18n/locales/fa.json"
+    ],
+    "disposition": "Identical paths fail in base. Retained existing editorial and locale formatting; restricted check of every other changed file passed. Lockfile is pnpm-managed.",
+    "checkedNonExceptions": 60
+  },
+  "deferred": [
+    "Nine historical cover texts need editorial input. New cover images require alt text.",
+    "Historical hydration and high TBT observations, GitHub limits, contact contrast history, stale browser data, chunk/deprecation, Windows sharp and Nitro resolution warnings are recorded as existing debt; no comprehensive new field or full-site WCAG assessment.",
+    "No authenticated LinkedIn Post Inspector, private Search Console export, provider billing review or hosted app acceptance. Actual Production upgrade, owner editorial approval and human merge decision are separate."
+  ],
+  "changedPaths": [
+    "app/components/LanguageSwitcher.vue",
+    "app/components/blog/BlogCard.vue",
+    "app/components/blog/BlogNavigation.vue",
+    "app/components/blog/BlogPost.vue",
+    "app/components/portfolio/ProjectsList.vue",
+    "app/components/publishing/PublicationFlow.vue",
+    "app/components/publishing/PublicationPage.vue",
+    "app/composables/useBlog.ts",
+    "app/data/portfolio.fa.ts",
+    "app/data/portfolio.ts",
+    "app/pages/blog/[...slug].vue",
+    "app/pages/blog/index.vue",
+    "app/pages/case-studies/[...slug].vue",
+    "app/types/blog.ts",
+    "app/types/portfolio.types.ts",
+    "content.config.ts",
+    "content/AGENTS.md",
+    "content/README.md",
+    "content/en/blog/beyond-the-second-brain.md",
+    "content/en/blog/career-change-huawei-to-frontend.md",
+    "content/en/blog/getting-started-with-nuxt-content.md",
+    "content/en/blog/graphify-vs-codebase-memory-mcp.md",
+    "content/en/blog/using-graphify-as-a-project-map.md",
+    "content/en/blog/why-i-started-personalized-mentorship.md",
+    "content/fa/blog/beyond-the-second-brain.md",
+    "content/fa/blog/career-change-huawei-to-frontend.md",
+    "content/fa/blog/graphify-to-codebase-memory-mcp.md",
+    "content/fa/blog/nuxt-content-introduction.md",
+    "content/fa/blog/using-graphify-as-a-project-map.md",
+    "content/fa/blog/why-i-started-personalized-mentorship.md",
+    "docs/architecture/content-source-of-truth.md",
+    "docs/architecture/knowledge-publishing.md",
+    "docs/execution-pack/portfolio_phase2_execution_pack_v3.md",
+    "docs/phase02-st10b-publishing-platform.md",
+    "docs/publishing/article-handoff-template.md",
+    "docs/publishing/article-template.md",
+    "docs/publishing/case-study-template.md",
+    "docs/publishing/content-publishing-contract.md",
+    "docs/publishing/content-update-template.md",
+    "docs/publishing/editorial-rules.md",
+    "docs/publishing/gap-analysis.json",
+    "docs/publishing/publishing-readiness.json",
+    "docs/publishing/release-checklist.md",
+    "docs/publishing/visual-content-guide.md",
+    "docs/quality/st10b-release-verification.json",
+    "docs/seo/professional-growth-measurement-proposal.md",
+    "i18n/locales/en.json",
+    "i18n/locales/fa.json",
+    "nuxt.config.ts",
+    "package.json",
+    "pnpm-lock.yaml",
+    "scripts/check-content.mjs",
+    "scripts/check-publishing.mjs",
+    "scripts/publishing/catalog.mjs",
+    "scripts/publishing/check-draft-preview.mjs",
+    "scripts/publishing/check-links.mjs",
+    "scripts/publishing/measure-flow.mjs",
+    "scripts/publishing/measure.mjs",
+    "scripts/publishing/publication-input.mjs",
+    "scripts/publishing/publishing.test.mjs",
+    "scripts/publishing/rehearsal-handoff.json",
+    "scripts/publishing/stage-rehearsal.mjs",
+    "scripts/publishing/validate.mjs",
+    "server/routes/blog/rss.xml.ts",
+    "server/routes/fa/blog/rss.xml.ts",
+    "shared/publishing/model.mjs",
+    "shared/utils/blog.ts",
+    "vercel.json"
+  ]
+}

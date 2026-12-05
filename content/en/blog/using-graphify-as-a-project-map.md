@@ -1,4 +1,5 @@
 ---
+translationId: using-graphify-as-a-project-map
 title: "Using Graphify as a Project Map: My First Real Experience"
 description: "How I used Graphify to turn a Nuxt portfolio into a navigable knowledge graph, clean old workflow noise, and reduce AI context."
 date: "2026-09-12"

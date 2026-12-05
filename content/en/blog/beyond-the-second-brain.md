@@ -1,4 +1,5 @@
 ---
+translationId: beyond-the-second-brain
 title: "Beyond the Second Brain: Context Management and Independent Thinking in the AI Era"
 description: "A personal exploration of AI-assisted knowledge management, preserving decision context, challenging assumptions, and retaining independent judgment."
 date: "2026-11-24"

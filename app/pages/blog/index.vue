@@ -55,6 +55,12 @@ useSeoMeta({
 });
 useHead(() => ({
   link: [
+    {
+      rel: "alternate",
+      type: "application/rss+xml",
+      title: t("blog.title"),
+      href: absoluteUrl(localePath("/blog") + "/rss.xml"),
+    },
     { rel: "canonical", href: absoluteUrl(localePath("/blog")) },
     ...languageLinks({ en: "/blog", fa: "/fa/blog" }),
   ],
@@ -67,23 +73,22 @@ const { data: posts } = await useAsyncData<any[]>(
   async () => {
     try {
       // Use queryCollection for Nuxt Content v3
-      const result = await queryCollection("blog").all();
-
-      if (!result || result.length === 0) {
-        return [];
-      }
-
-      // Filter by locale and draft status, then sort by date
-      return result
-        .filter(
-          (post: any) =>
-            post.path?.startsWith(`/${locale.value}/blog/`) &&
-            post.draft !== true,
+      const result = await queryCollection("blog")
+        .where("path", "LIKE", "/" + locale.value + "/blog/%")
+        .select(
+          "path",
+          "title",
+          "description",
+          "date",
+          "tags",
+          "image",
+          "imageAlt",
+          "draft",
+          "readingMinutes",
         )
-        .sort(
-          (a: any, b: any) =>
-            new Date(b.date).getTime() - new Date(a.date).getTime(),
-        );
+        .order("date", "DESC")
+        .all();
+      return result.filter((post) => post.draft !== true);
     } catch (error) {
       console.error("Error fetching blog posts:", error);
       return [];

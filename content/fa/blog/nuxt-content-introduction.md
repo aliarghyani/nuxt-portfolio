@@ -1,4 +1,5 @@
 ---
+translationId: getting-started-with-nuxt-content
 title: "آشنایی با Nuxt Content"
 description: "یاد بگیرید چگونه با Nuxt Content یک وبلاگ قدرتمند بسازید که از مارک‌داون، هایلایت کد و کامپوننت‌های Vue پشتیبانی می‌کند."
 date: "2024-11-09"

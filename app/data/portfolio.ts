@@ -1,5 +1,6 @@
 import type { PortfolioData } from "@/types/portfolio.types";
 import { SITE_URL } from "~~/shared/utils/site";
+import { publicationProjects } from "~~/shared/publishing/projects.mjs";
 
 export const portfolio: PortfolioData = {
   profile: {
@@ -506,6 +507,7 @@ export const portfolio: PortfolioData = {
   projects: [
     {
       name: "nuxt-portfolio",
+      publicationId: publicationProjects.portfolio,
       featured: true,
       description:
         "This site lets a recruiter read a case study, switch languages, and download the corresponding résumé.",
@@ -738,6 +740,7 @@ export const portfolio: PortfolioData = {
     },
     {
       name: "Elara Panel",
+      publicationId: publicationProjects.elara,
       featured: true,
       description:
         "Medical tourism frontend platform with patient-facing flows, admin workflows, scheduling, and API-driven product features.",
@@ -789,6 +792,7 @@ export const portfolio: PortfolioData = {
     },
     {
       name: "Artemis Clinics",
+      publicationId: publicationProjects.artemis,
       featured: true,
       description:
         "Healthcare website and application interfaces for patients exploring services in Turkey.",

@@ -1,4 +1,5 @@
 ---
+translationId: why-i-started-personalized-mentorship
 title: "Why I Started Personalized Mentorship for Soft Skills and Professional Growth"
 description: "Why early-career professionals need more than another course—and why I created personalized mentorship for soft skills, AI, and sustainable career growth."
 date: "2026-07-14"

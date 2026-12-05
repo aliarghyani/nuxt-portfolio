@@ -1,4 +1,5 @@
 ---
+translationId: graphify-vs-codebase-memory-mcp
 title: "Graphify vs Codebase Memory MCP: What I Use and Why"
 description: "My real experience moving a Nuxt codebase from Graphify to Codebase Memory MCP, where each tool works best, and when using both actually makes sense."
 date: "2026-09-14"

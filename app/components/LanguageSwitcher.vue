@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { localizedBlogSlug } from "~~/shared/utils/blog";
+const { publicationTranslations } = useAppConfig();
 
 type LocaleCode = "en" | "fa";
 type LocaleItem = {
@@ -122,21 +122,24 @@ async function changeLanguage(value: unknown) {
   try {
     let target = switchLocalePath(nextLocale);
     let preserve = true;
-    if (normalizedPath.startsWith("/blog/")) {
-      const slug = normalizedPath.slice("/blog/".length);
-      const translatedSlug = localizedBlogSlug(slug, nextLocale);
-      const translatedPath = "/blog/" + translatedSlug;
-      const translatedPost = await queryCollection("blog")
-        .where("path", "=", `/${nextLocale}${translatedPath}`)
-        .first();
-      if (!translatedPost || translatedPost.draft === true) {
-        target = localePath("/blog", nextLocale);
-        preserve = false;
-      } else if (translatedSlug !== slug) {
+    if (/^\/(blog|case-studies)\//.test(normalizedPath)) {
+      const currentPath =
+        (previousLocale === "fa" ? "/fa" : "") + normalizedPath;
+      const translated = (publicationTranslations as Record<string, string>)[
+        currentPath
+      ];
+      if (translated) {
+        target = router.resolve({
+          path: translated,
+          query: current.query,
+          hash: current.hash,
+        }).fullPath;
+      } else {
         target = localePath(
-          { path: translatedPath, query: current.query, hash: current.hash },
+          normalizedPath.startsWith("/blog/") ? "/blog" : "/",
           nextLocale,
         );
+        preserve = false;
       }
     }
     if (!target) throw new Error("Missing locale route");

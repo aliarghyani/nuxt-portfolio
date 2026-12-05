@@ -1,6 +1,7 @@
 import { portfolio as englishPortfolio } from "./portfolio";
 import type { PortfolioData } from "@/types/portfolio.types";
 import { SITE_URL } from "~~/shared/utils/site";
+import { publicationProjects } from "~~/shared/publishing/projects.mjs";
 
 const stackCopy = [
   ["فرانت‌اند اصلی", "Vue و Nuxt با TypeScript."],
@@ -340,6 +341,7 @@ const portfolioFa: PortfolioData = {
   projects: [
     {
       name: "nuxt-portfolio",
+      publicationId: publicationProjects.portfolio,
       featured: true,
       description:
         "استخدام‌کننده می‌تواند در همین سایت نمونه‌کارها را بخواند، زبان را عوض کند و رزومهٔ همان زبان را بگیرد.",
@@ -555,6 +557,7 @@ const portfolioFa: PortfolioData = {
     },
     {
       name: "Elara Panel",
+      publicationId: publicationProjects.elara,
       featured: true,
       description: "پنل گردشگری سلامت با گردش‌کار بیمار، مدیریت و زمان‌بندی.",
       context:
@@ -605,6 +608,7 @@ const portfolioFa: PortfolioData = {
     },
     {
       name: "Artemis Clinics",
+      publicationId: publicationProjects.artemis,
       featured: true,
       description:
         "رابط وب‌سایت و اپلیکیشن سلامت برای بررسی خدمات درمانی در ترکیه.",
