@@ -1,5 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { SITE_URL } from "./shared/utils/site";
+import { watch } from "node:fs";
+import { resolve } from "node:path";
 
 import { inspectPublications } from "./scripts/publishing/publication-input.mjs";
 import { readDocument } from "./scripts/publishing/catalog.mjs";
@@ -37,10 +39,6 @@ if (!isGenerate)
 
 export default defineNuxtConfig({
   srcDir: "app",
-  watch: [
-    "../content",
-    /(?:^|\/)content\/(?:en|fa)\/(?:blog|case-studies)\/.*\.md$/,
-  ],
   appConfig: { publicationTranslations: translations, projectStudies: studies },
   hooks: {
     "content:file:beforeParse"({ file, collection }) {
@@ -89,6 +87,26 @@ export default defineNuxtConfig({
   },
 
   modules: [
+    function watchEditorialSources(_options, nuxt) {
+      if (!nuxt.options.dev) return;
+      // Nuxt Content adds content/** to the builder's ignore list. Rebuild the
+      // collection exclusions and the translation index in the same restart.
+      let timer: ReturnType<typeof setTimeout>;
+      const watcher = watch(
+        resolve(nuxt.options.rootDir, "content"),
+        { recursive: true },
+        () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            void nuxt.callHook("restart", { hard: true });
+          }, 150);
+        },
+      );
+      nuxt.hook("close", () => {
+        clearTimeout(timer);
+        watcher.close();
+      });
+    },
     "@nuxt/content",
     "@nuxt/fonts",
     "@nuxt/ui",
