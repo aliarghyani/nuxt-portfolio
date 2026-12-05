@@ -1,5 +1,6 @@
 {
   "story": "ST-10B",
+  "followUpReview": "../quality/st10b-r1-independent-review.md",
   "date": "2026-12-05",
   "scope": "Publishing infrastructure, independently reviewed code and local candidate. Editorial approval, protected hosted browser QA and Production promotion are distinct decisions.",
   "implementationRevision": "148414098db47131d077a6e86d0612fce6ebbd62",
