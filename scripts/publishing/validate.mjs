@@ -5,6 +5,7 @@ import markdown from "remark-parse";
 import mdc from "remark-mdc";
 import gfm from "remark-gfm";
 import Slugger from "github-slugger";
+import { publicationFlowMarker } from "../../shared/publishing/flow.mjs";
 import { publicationSchema } from "../../shared/publishing/model.mjs";
 import {
   projectAnchor,
@@ -17,6 +18,7 @@ const allowed = {
   "blog-callout": ["type", "title"],
   alert: ["type", "title"],
   "pull-quote": ["highlight", "author"],
+  [publicationFlowMarker]: [],
 };
 const assetPath = /^\/img\/(?:[\w-]+\/)*[\w-]+\.(?:png|jpe?g|webp|avif)$/i;
 const homeAnchors = new Set([
@@ -51,9 +53,9 @@ const staticDestinations = new Map([
 ]);
 const getText = (node) =>
   node.value ?? (node.children ?? []).map(getText).join("");
-function visit(node, fn) {
-  fn(node);
-  node.children?.forEach((child) => visit(child, fn));
+function visit(node, fn, parent) {
+  fn(node, parent);
+  node.children?.forEach((child) => visit(child, fn, node));
 }
 
 export function analyzeBody(file) {
@@ -66,11 +68,12 @@ export function analyzeBody(file) {
     slugger = new Slugger();
 
   const ast = parser.parse(file.body);
+  let flowMarkers = 0;
   const definitions = new Map();
   visit(ast, (n) => {
     if (n.type === "definition") definitions.set(n.identifier, n.url);
   });
-  visit(ast, (node) => {
+  visit(ast, (node, parent) => {
     if (node.type === "heading") {
       const text = getText(node);
       const id = slugger
@@ -85,6 +88,25 @@ export function analyzeBody(file) {
       issue(file, "markup", node.type);
     if (node.type?.endsWith("Component") && !Object.hasOwn(allowed, node.name))
       issue(file, "component", node.name);
+    if (
+      node.name === publicationFlowMarker &&
+      node.type?.endsWith("Component")
+    ) {
+      flowMarkers++;
+      if (
+        flowMarkers > 1 ||
+        !file.data.flow ||
+        parent !== ast ||
+        node.type !== "containerComponent" ||
+        node.children?.length
+      ) {
+        issue(
+          file,
+          "flow-placement",
+          "Use one empty top-level publication-flow block with flow frontmatter.",
+        );
+      }
+    }
     for (const attr of Object.keys(node.attributes ?? {})) {
       const valid = Object.hasOwn(allowed, node.name)
         ? allowed[node.name]
@@ -101,7 +123,7 @@ export function analyzeBody(file) {
       links.push({ file, url });
     }
   });
-  return { issues, links, images, headings };
+  return { issues, links, images, headings, flowMarkers };
 }
 
 export function validateCatalog(

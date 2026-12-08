@@ -34,6 +34,60 @@ const errors = (files) =>
   validateCatalog(files)
     .filter((i) => i.level === "error")
     .map((i) => i.code);
+
+const flow = {
+  title: "Publishing flow",
+  steps: [
+    { title: "Sources", description: "Two localized files." },
+    { title: "Output", description: "A public destination." },
+  ],
+};
+const marker = "::publication-flow\n::";
+for (const locale of ["en", "fa"]) {
+  test(`contextual flow in ${locale}`, () => {
+    const body = `## Context\n\n${marker}\n\n## Conclusion`;
+    assert.deepEqual(errors([article(locale, "flow", { flow }, body)]), []);
+  });
+}
+test("legacy flow and optional absence remain valid", () => {
+  assert.deepEqual(
+    errors([article("en", "flow", { flow }), article("en", "plain")]),
+    [],
+  );
+  assert.deepEqual(
+    errors([article("en", "example", {}, `\`\`\`md\n${marker}\n\`\`\``)]),
+    [],
+  );
+});
+
+for (const [label, body, data, code] of [
+  ["missing flow", marker, {}, "flow-placement"],
+  ["duplicate flow", `${marker}\n\n${marker}`, { flow }, "flow-placement"],
+  ["nested flow", "> ::publication-flow\n> ::", { flow }, "flow-placement"],
+  ["inline flow", ":publication-flow", { flow }, "flow-placement"],
+  [
+    "flow attribute",
+    '::publication-flow{title="Unapproved"}\n::',
+    { flow },
+    "attribute",
+  ],
+  [
+    "flow child",
+    "::publication-flow\nReplacement text\n::",
+    { flow },
+    "flow-placement",
+  ],
+  [
+    "flow YAML",
+    "::publication-flow\n---\ntitle: Replacement\n---\n::",
+    { flow },
+    "markup",
+  ],
+]) {
+  test(label, () =>
+    assert.ok(errors([article("en", "flow", data, body)]).includes(code)),
+  );
+}
 const en = article(),
   fa = article("fa", "two", {
     title: "یک آزمایش",

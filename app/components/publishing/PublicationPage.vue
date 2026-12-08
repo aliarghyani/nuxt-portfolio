@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { publicationFlowMarker } from "~~/shared/publishing/flow.mjs";
 import { projectAnchor } from "~~/shared/publishing/projects.mjs";
 const props = defineProps<{ section: "blog" | "case-studies" }>();
 const { publicationTranslations } = useAppConfig();
@@ -217,6 +218,24 @@ const articleBody = computed(() => {
     }),
   };
 });
+const hasContextualFlow = computed(() =>
+  articleBody.value?.value.some(
+    (node: unknown) => Array.isArray(node) && node[0] === publicationFlowMarker,
+  ),
+);
+const FlowDiagramView = defineAsyncComponent(
+  () => import("./PublicationFlow.vue"),
+);
+const bodyComponents = {
+  [publicationFlowMarker]: defineComponent({
+    setup() {
+      return () =>
+        post.value?.flow
+          ? h(FlowDiagramView, { flow: post.value.flow, contextual: true })
+          : null;
+    },
+  }),
+};
 </script>
 
 <template>
@@ -262,7 +281,10 @@ const articleBody = computed(() => {
             <strong>{{ t("publishing.disclosure") }}</strong>
             {{ post.disclosure }}
           </p>
-          <LazyPublicationFlow v-if="post.flow" :flow="post.flow" />
+          <FlowDiagramView
+            v-if="post.flow && !hasContextualFlow"
+            :flow="post.flow"
+          />
 
           <!-- Content Renderer -->
           <article
@@ -273,7 +295,11 @@ const articleBody = computed(() => {
             ]"
             suppressHydrationWarning
           >
-            <ContentRenderer v-if="articleBody" :value="articleBody" />
+            <ContentRenderer
+              v-if="articleBody"
+              :value="articleBody"
+              :components="bodyComponents"
+            />
           </article>
 
           <!-- Share Buttons -->
