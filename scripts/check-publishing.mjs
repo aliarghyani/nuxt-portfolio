@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import puppeteer from "puppeteer";
 import { readCatalog } from "./publishing/catalog.mjs";
+import { analyzeBody } from "./publishing/validate.mjs";
 import {
   projectAnchor,
   publicationProjects,
@@ -131,6 +132,8 @@ try {
       ]
         .map((e) => JSON.parse(e.textContent))
         .find((x) => ["BlogPosting", "Article"].includes(x["@type"]));
+      const article = doc.querySelector("article.blog-content");
+      const diagrams = [...doc.querySelectorAll("[data-publication-flow]")];
       return {
         canonical: link("canonical"),
         h1: [...doc.querySelectorAll("h1")].map((n) => n.textContent.trim()),
@@ -150,9 +153,13 @@ try {
         steps: [...doc.querySelectorAll("figure summary")].map((el) =>
           el.textContent.trim(),
         ),
-        body:
-          doc.querySelector("article.blog-content")?.textContent.trim()
-            .length ?? 0,
+        flow: diagrams.map((figure) => ({
+          mode: figure.getAttribute("data-publication-flow"),
+          inside: article?.contains(figure) ?? false,
+          title: figure.querySelector("figcaption")?.textContent.trim(),
+          text: figure.textContent,
+        })),
+        body: article?.textContent.trim().length ?? 0,
       };
     }, html);
     assert.equal(observed.canonical, origin + file.route);
@@ -160,6 +167,7 @@ try {
     assert.ok(observed.body > 0, file.route + " SSR body");
     assert.equal(observed.lang, file.locale === "fa" ? "fa-IR" : "en-US");
     assert.equal(observed.dir, file.locale === "fa" ? "rtl" : "ltr");
+    assert.equal(observed.flow.length, file.data.flow ? 1 : 0, file.route);
     assert.equal(
       observed.rss,
       origin + (file.locale === "fa" ? "/fa" : "") + "/blog/rss.xml",
@@ -244,6 +252,25 @@ try {
       }
     }
     if (file.data.flow) {
+      const contextual = analyzeBody(file).flowMarkers === 1;
+      const [flow] = observed.flow;
+      assert.equal(flow.mode, contextual ? "contextual" : "legacy");
+      assert.equal(flow.inside, contextual);
+      assert.equal(flow.title, file.data.flow.title);
+      for (const step of file.data.flow.steps) {
+        assert.ok(
+          flow.text.includes(step.description),
+          file.route + " SSR explanation",
+        );
+        if (contextual) {
+          for (const input of step.inputs ?? [])
+            assert.ok(flow.text.includes(input));
+          for (const branch of step.branches ?? []) {
+            assert.ok(flow.text.includes(branch.title));
+            assert.ok(flow.text.includes(branch.destination));
+          }
+        }
+      }
       assert.deepEqual(
         observed.steps,
         file.data.flow.steps.map((s) => s.title),
@@ -256,7 +283,10 @@ try {
         await page.goto(new URL(file.route, base).href, {
           waitUntil: "domcontentloaded",
         });
-        const summary = await page.waitForSelector("figure summary");
+        await page.waitForSelector(".language-select:not([disabled])");
+        const summary = await page.waitForSelector(
+          "[data-publication-flow] summary",
+        );
         await summary.focus();
         await page.keyboard.press("Enter");
         assert.ok(

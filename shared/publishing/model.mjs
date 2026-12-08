@@ -18,6 +18,18 @@ const asset = z
 const route = z
   .string()
   .regex(/^\/(?:fa\/)?(?:blog|case-studies)\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const flowStep = z
+  .object({
+    title: text,
+    description: text,
+    inputs: z.array(text).min(2).max(4).optional(),
+    branches: z
+      .array(z.object({ title: text, destination: text }).strict())
+      .min(2)
+      .max(4)
+      .optional(),
+  })
+  .strict();
 export const publicationFields = {
   title: text,
   description: text,
@@ -39,10 +51,7 @@ export const publicationFields = {
   flow: z
     .object({
       title: text,
-      steps: z
-        .array(z.object({ title: text, description: text }).strict())
-        .min(2)
-        .max(12),
+      steps: z.array(flowStep).min(2).max(12),
     })
     .strict()
     .optional(),
