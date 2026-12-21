@@ -3,6 +3,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import puppeteer from "puppeteer";
 import { readCatalog } from "./publishing/catalog.mjs";
+import {
+  assertCopyLayout,
+  inspectCopyLayout,
+} from "./publishing/code-copy-layout.mjs";
 
 const base = new URL(process.argv[2] ?? "http://127.0.0.1:3100");
 assert.ok(base.protocol === "http:" && base.hostname === "127.0.0.1");
@@ -105,8 +109,8 @@ async function snapshot(page) {
   }));
 }
 
-async function verifyCopy(page, testFailure) {
-  const pre = await page.waitForSelector(`${article} pre`);
+async function verifyCopy(page, testFailure, row) {
+  const pre = await page.waitForSelector(`${article} pre:has(> code)`);
   const button = await pre.evaluateHandle((el) =>
     el.parentElement.querySelector("button"),
   );
@@ -116,6 +120,8 @@ async function verifyCopy(page, testFailure) {
     /copy|کپی/i,
   );
   const expected = await pre.$eval("code", (el) => el.textContent.trimEnd());
+  const idleShadow =
+    row && (await button.evaluate((el) => getComputedStyle(el).boxShadow));
   for (let tab = 0; tab < 120; tab++) {
     if (await button.evaluate((el) => document.activeElement === el)) break;
     await page.keyboard.press("Tab");
@@ -129,6 +135,19 @@ async function verifyCopy(page, testFailure) {
     {},
     button,
   );
+  if (row) {
+    await button.evaluate((el) =>
+      Promise.allSettled(
+        el.getAnimations().map((animation) => animation.finished),
+      ).then(() => undefined),
+    );
+    row.copyLayout = await inspectCopyLayout(pre);
+    assert.notEqual(
+      row.copyLayout.shadow,
+      idleShadow,
+      "Keyboard focus ring must be visible",
+    );
+  }
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => window.copiedCode.length === 1);
   await page.waitForFunction(
@@ -141,6 +160,10 @@ async function verifyCopy(page, testFailure) {
     await page.evaluate(() => window.copiedCode[0].trimEnd()),
     expected,
   );
+  if (row) {
+    const source = await pre.$eval("code", (el) => el.textContent);
+    assert.equal(await page.evaluate(() => window.copiedCode[0]), source);
+  }
 
   if (testFailure) {
     await page.evaluate(() => Object.assign(window, { rejectClipboard: true }));
@@ -246,6 +269,39 @@ async function run(
   }, theme);
 
   try {
+    if (mode === "layout") {
+      await open(page, path);
+      assert.equal(
+        await page.$eval(
+          "html",
+          (el, theme) => el.classList.contains(theme),
+          theme,
+        ),
+        true,
+      );
+      const state = await snapshot(page);
+      assert.equal(state.dir, locale === "fa" ? "rtl" : "ltr");
+      assert.equal(state.documentOverflows, false);
+      await verifyCopy(page, false, row);
+      assert.equal(
+        Boolean(row.copyLayout.filename),
+        path === fixture,
+        "Expected representative filename state",
+      );
+      if (output && (width === 320 || width === 1440)) {
+        await page.$eval(`${article} pre:has(> code)`, (el) =>
+          el.scrollIntoView({ block: "center" }),
+        );
+        await page.screenshot({
+          path: join(
+            output,
+            `${path.slice(1).replaceAll("/", "-")}-layout-${theme}-${width}.png`,
+          ),
+        });
+      }
+      assertCopyLayout(row.copyLayout);
+      return;
+    }
     const response = await open(page, path, false);
     const raw = await response.text();
     try {
@@ -406,25 +462,26 @@ async function run(
     failures.push(error.message);
   } finally {
     await page.close();
+    for (const entry of row.console) {
+      if (
+        ["error", "pageerror"].includes(entry.type) ||
+        /hydrat|mismatch/i.test(entry.text)
+      )
+        failures.push(`${entry.type}: ${entry.text}`);
+    }
+    row.failures = failures;
+    console.log(
+      `${failures.length ? "FAIL" : "PASS"} ${path} ${mode} ${width}px ${theme}${failures.length ? `\n  ${failures.join("\n  ")}` : ""}`,
+    );
   }
-  for (const entry of row.console) {
-    if (
-      ["error", "pageerror"].includes(entry.type) ||
-      /hydrat|mismatch/i.test(entry.text)
-    )
-      failures.push(`${entry.type}: ${entry.text}`);
-  }
-  row.failures = failures;
-  console.log(
-    `${failures.length ? "FAIL" : "PASS"} ${path} ${mode} ${width}px ${theme}${failures.length ? `\n  ${failures.join("\n  ")}` : ""}`,
-  );
 }
 
 try {
-  if (inventory.has(fixture)) {
+  const layoutOnly = process.argv.includes("--layout-only");
+  if (!layoutOnly && inventory.has(fixture)) {
     await run(fixture, "fa");
     await run(fixture, "fa", { width: 320, theme: "dark", mode: "reload" });
-  } else {
+  } else if (!layoutOnly) {
     const fixtureResponse = await fetch(new URL(fixture, base));
     assert.equal(
       fixtureResponse.status,
@@ -435,6 +492,14 @@ try {
     await run(enCase, "en", { width: 375, theme: "dark", mode: "reload" });
     await run(enCode, "en", { theme: "dark", mode: "spa" });
     await run(faCode, "fa", { width: 320, theme: "dark", mode: "reload" });
+  }
+  const layoutRoutes = inventory.has(fixture) ? [fixture] : [enCode, faCode];
+  for (const path of layoutRoutes) {
+    for (const width of [320, 375, 768, 1440]) {
+      for (const theme of ["light", "dark"]) {
+        await run(path, inventory.get(path), { width, theme, mode: "layout" });
+      }
+    }
   }
 } finally {
   await browser.close();

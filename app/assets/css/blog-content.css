@@ -227,6 +227,16 @@
   max-width: 100%;
 }
 
+/* Reserve space for ProsePre copy controls above text. The built UI utilities
+   have raised specificity because the CSS layers are flattened for Safari. */
+.blog-content button:first-child + pre:has(> code) {
+  padding-block-start: 3.125rem !important;
+}
+
+.blog-content div:has(+ button + pre > code) {
+  padding-inline-end: 3rem !important;
+}
+
 @media (max-width: 1024px) {
   .blog-content pre {
     font-size: 0.875rem;
