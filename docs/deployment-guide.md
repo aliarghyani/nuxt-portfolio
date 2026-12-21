@@ -15,14 +15,28 @@ The Nuxt build includes the server and prerendered assets in `.output` for the l
 
 The build process will:
 
-- Pre-render all blog posts (English & Persian)
+- Pre-render published EN and FA blog posts and case studies
 - Generate `sitemap.xml` automatically
 - Create RSS feeds for both languages
 - Output static files to `.output/public`
 
-## Release Regression Checks
+## Local and Cloud Verification
 
-Use the project's pinned Node and pnpm versions. In a local checkout run:
+### Toolchain and fast checks
+
+Select Node `22.14.0` and pnpm `9.12.1` using the local version manager or the Cloud environment's toolchain setup. These versions come from [package.json](../package.json). Run from the repository root in either environment:
+
+```bash
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm check:content
+pnpm test:publishing
+```
+
+### Release candidate
+
+Follow the [publishing release checklist](publishing/release-checklist.md) for editorial and release decisions. Run the following in a checkout dedicated to verification. The build script cleans `.nuxt` and `.output`, so stop any server using those artifacts first.
 
 ```bash
 pnpm typecheck
@@ -32,36 +46,43 @@ pnpm build
 Start the built Nitro server on port 3100 in a separate terminal. Use this build for the entire test run.
 
 ```bash
-HOST=127.0.0.1 PORT=3100 node .output/server/index.mjs
+NITRO_HOST=127.0.0.1 NITRO_PORT=3100 node .output/server/index.mjs
 ```
 
 On Windows PowerShell:
 
 ```powershell
-$env:HOST = '127.0.0.1'
-$env:PORT = '3100'
+$env:NITRO_HOST = '127.0.0.1'
+$env:NITRO_PORT = '3100'
 node .output/server/index.mjs
 ```
 
 With the server running, execute:
 
 ```bash
-pnpm check:release
-node scripts/check-portfolio.mjs http://127.0.0.1:3100
-node scripts/check-locale-ux.mjs http://127.0.0.1:3100
+pnpm check:release http://127.0.0.1:3100
 ```
 
-`pnpm check:release` accepts a loopback preview origin as an optional argument. It checks raw responses for the English and Persian homepages, blog indexes and representative posts. It follows the sitemap's current URL set to check canonical and reciprocal hreflang links, then checks robots, RSS, draft exclusion, résumé noindex and both PDFs. It also verifies the PDF content headers and `X-Robots-Tag` on successful responses. The browser scripts cover the rendered layouts, RTL/LTR, language switching and additional PDF assertions.
+`pnpm check:release` checks raw responses for the English and Persian homepages, blog indexes and representative posts. It follows the sitemap's current URL set to check canonical and reciprocal hreflang links, then checks robots, RSS, draft exclusion, résumé noindex and both PDFs. It also verifies PDF response headers.
 
-The browser scripts use Puppeteer's Chrome by default. To use an installed Chrome, set `CHROME_PATH` in the test terminal. For PDF generation with installed Chrome on Windows or macOS, set `PUPPETEER_EXECUTABLE_PATH` to its executable in the server terminal before starting Nitro. The production Linux server uses the existing bundled Chromium path. Use `pnpm build` for this workflow so the PDF endpoint has a running Nitro server.
+For changes that affect shared routing, rendering or schema, use the same build and origin for the browser checks:
 
-### Production Domain Smoke Check
+```bash
+node scripts/check-portfolio.mjs http://127.0.0.1:3100
+node scripts/check-locale-ux.mjs http://127.0.0.1:3100
+node scripts/check-contact-usability.mjs http://127.0.0.1:3100
+node scripts/check-blog-accessibility.mjs http://127.0.0.1:3100
+```
+
+The browser scripts use Puppeteer's Chrome by default. To use an installed Chrome, set `CHROME_PATH` in the test terminal. For PDF generation with installed Chrome on Windows or macOS, set `PUPPETEER_EXECUTABLE_PATH` in the server terminal before starting Nitro. A production Linux Nitro process uses the bundled Chromium path. Provision the corresponding browser and system libraries in the Cloud runner before executing these checks. Use the same checkout and loopback origin for Nitro and its checks. No Vercel credentials are needed for loopback verification. Cloud execution is scheduled for Phase 03.
+
+## Production Domain Smoke Check
 
 ```bash
 pnpm check:production
 ```
 
-This command makes read-only requests to the three live HTTPS hosts. It expects `200` at the apex and a direct `308` from both the legacy host and `www`. It checks root and nested URLs, including exact preservation of escaped and repeated query parameters. Run it independently of the local preview, and rerun it after approved DNS, Vercel domain, or deployment changes.
+Run this after the approved Production release or domain change, following the [release checklist](publishing/release-checklist.md). It makes read-only requests to the three live HTTPS hosts. It expects `200` at the apex and a direct `308` from both the legacy host and `www`. It checks root and nested URLs, including exact preservation of escaped and repeated query parameters.
 
 ## Deployment Platforms
 
@@ -72,14 +93,7 @@ The project includes `vercel.json` with:
 - Plausible analytics proxy rewrites
 - Cache headers for `/_nuxt/` assets (1 year, immutable)
 
-**Deploy via CLI:**
-
-```bash
-npm i -g vercel
-vercel
-```
-
-**Or connect GitHub repository** for automatic deployments.
+The existing GitHub integration builds Vercel Preview and Production. Follow the [release checklist](publishing/release-checklist.md) for Preview protection, SHA verification, owner approval and Production smoke checks.
 
 ### Netlify
 
@@ -152,22 +166,11 @@ Set these in your hosting platform:
 
 ## Nitro Configuration
 
-Pre-render settings in `nuxt.config.ts`:
-
-```typescript
-nitro: {
-  prerender: {
-    crawlLinks: true,
-    routes: ['/', '/blog', '/fa/blog', '/blog/rss.xml', '/fa/blog/rss.xml'],
-    failOnError: false,
-    ignore: ['/_vercel/image']
-  }
-}
-```
+The [Nuxt configuration](../nuxt.config.ts) seeds prerendering with published blog and case study routes, the homepage, blog indexes and RSS feeds. It also crawls links. The ignore list depends on whether the project runs the server build or static generation.
 
 ## Route Rules
 
-Blog HTML uses `Cache-Control: no-store` to keep the page and its JavaScript chunks on the same deployment. Vercel also sends no-store directives for its CDN. The RSS routes use a separate 3600-second SWR rule in Nitro.
+Blog and case study HTML use `Cache-Control: no-store` to keep the page and its JavaScript chunks on the same deployment. Vercel also sends no-store directives for its CDN. The RSS routes use a separate 3600-second SWR rule in Nitro.
 
 The HTML résumé routes are excluded from the sitemap and emit a robots `noindex` meta tag. The PDF route sends `X-Robots-Tag: noindex`.
 

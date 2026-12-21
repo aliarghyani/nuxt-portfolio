@@ -1,5 +1,7 @@
 # Implementation Plan
 
+> Historical task record. Use [Local and Cloud verification](../../../docs/deployment-guide.md#local-and-cloud-verification) and the [release checklist](../../../docs/publishing/release-checklist.md) for current commands.
+
 - [x] 1. Install and configure sitemap module
 
 

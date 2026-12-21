@@ -1,5 +1,7 @@
 # Blog System Design Document
 
+> Historical design record. Use the [publishing contract](../../../docs/publishing/content-publishing-contract.md), [release checklist](../../../docs/publishing/release-checklist.md), and [deployment guide](../../../docs/deployment-guide.md) for the current schema, draft handling and canonical origin.
+
 ## Overview
 
 This document outlines the technical design for implementing a fully-featured blog system in the Nuxt 4 portfolio application using Nuxt Content v3. The design integrates seamlessly with the existing architecture, leveraging Nuxt UI components, i18n for bilingual support, and modern performance optimization techniques.

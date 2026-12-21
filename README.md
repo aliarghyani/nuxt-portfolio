@@ -8,7 +8,7 @@ A modern, bilingual portfolio built with Nuxt 4, Nuxt UI, Tailwind CSS 4, and Ty
 
 ## ✨ Features
 
-- **Nuxt 4** - Latest framework with `app/` directory structure
+- **Nuxt 4** - SSR and prerendered content with the `app/` directory structure
 - **Nuxt UI 4** - Modern component library with custom theming
 - **Tailwind CSS 4** - Utility-first styling with custom variants
 - **TypeScript** - Full type safety
@@ -17,17 +17,17 @@ A modern, bilingual portfolio built with Nuxt 4, Nuxt UI, Tailwind CSS 4, and Ty
 - **Responsive Images** - Optimized with `@nuxt/image`
 - **Performance** - Lazy loading, font preloading, reduced motion support
 
-## � Quick Start
+## Quick Start
 
 ```bash
 # Install dependencies
-pnpm install
+pnpm install --frozen-lockfile
 
 # Start development server
 pnpm dev
 ```
 
-Visit: http://localhost:3000
+Open http://127.0.0.1:3000.
 
 ### Requirements
 
@@ -42,6 +42,9 @@ pnpm build            # Build for production
 pnpm preview          # Preview production build
 pnpm generate         # Generate static site
 pnpm typecheck        # Run TypeScript checks
+pnpm check:content    # Validate the publishing catalog
+pnpm test:publishing  # Run Node publishing contract tests
+pnpm check:release    # Check the built Nitro server on loopback
 pnpm format           # Check code formatting
 pnpm format:write     # Fix code formatting
 ```
@@ -92,7 +95,7 @@ i18n/                   # Internationalization
 - `app/data/portfolio.ts` owns English profile, capabilities, projects, and work history; `portfolio.en.ts` re-exports it. `portfolio.fa.ts` owns their Persian copy and reuses technology data.
 - `app/data/resume.en.ts` owns the concise résumé; `resume.fa.ts` translates it while sharing dates, contact facts, and technology keywords. Both preview and PDF render through `useResumeData` and `ResumePreview`.
 - `app/data/aiStack.ts` distinguishes used practices from topics being explored; `mentorship.ts` owns the bilingual mentoring content.
-- `content/en/blog` and `content/fa/blog` own writing. Homepage engineering notes select existing articles and read their titles/descriptions through Nuxt Content.
+- `content/en/` and `content/fa/` hold blog posts and case studies. Homepage engineering notes select existing articles and read their titles/descriptions through Nuxt Content. See the [authoring guide](content/README.md) and [release checklist](docs/publishing/release-checklist.md).
 - `i18n/locales` owns interface labels. Homepage descriptions and Person structured data derive from the localized portfolio profile.
 - Keep factual changes consistent between portfolio and résumé; their summaries intentionally differ in length. The sync script is an advisory legacy utility, not the PDF data pipeline.
 
@@ -117,24 +120,14 @@ pnpm generate
 
 The build process will:
 
-- Pre-render all blog posts (English & Persian)
+- Pre-render published EN and FA blog posts and case studies
 - Generate sitemap.xml automatically
 - Create RSS feeds for both languages
 - Output static files to `.output/public`
 
 ### Vercel (Recommended)
 
-The complete site requires the Nuxt server runtime for `/api/resume/pdf` and GitHub activity. Use `pnpm build` with Vercel's Nuxt integration to retain those endpoints. A static-only deployment of `.output/public` cannot generate résumé PDFs on demand. The local production equivalent is `pnpm build` followed by `pnpm preview`.
-
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
-```
-
-Or connect your GitHub repository to Vercel for automatic deployments.
+The complete site uses `pnpm build` with Vercel's Nuxt integration to retain `/api/resume/pdf` and GitHub activity. Follow the [deployment guide](docs/deployment-guide.md) for the existing GitHub-managed workflow and the [release checklist](docs/publishing/release-checklist.md) for Preview and Production approvals.
 
 ### Other Static Hosting Platforms
 
@@ -153,27 +146,9 @@ Content-only static output can be hosted on:
 - `NUXT_PUBLIC_LOAD_PLAUSIBLE` - Enable/disable Plausible analytics (optional)
 - The production URL is defined in [the shared site configuration](shared/utils/site.ts). See the [deployment guide](docs/deployment-guide.md#production-domain-cutover) for Vercel domain settings.
 
-## 🧪 Testing the Structure
+## Verification
 
-```bash
-# Homepage
-http://localhost:3000
-
-# Persian version
-http://localhost:3000/fa
-
-# 404 error page
-http://localhost:3000/non-existent-page
-```
-
-Existing browser checks run against a local production preview:
-
-```bash
-node scripts/check-portfolio.mjs http://127.0.0.1:3100
-node scripts/check-locale-ux.mjs http://127.0.0.1:3100
-```
-
-They cover English/Persian, light/dark themes, responsive layouts, contact and navigation, metadata, and résumé/PDF behavior. Set `CHROME_PATH` for the checks and `PUPPETEER_EXECUTABLE_PATH` for the PDF server if using an existing local Chrome installation. There is no dedicated lint or unit-test script; `format` checks Prettier formatting.
+Run `pnpm check:content` and `pnpm test:publishing` for the publishing contract. See [Local and Cloud verification](docs/deployment-guide.md#local-and-cloud-verification) for typecheck, a single production build, Nitro and browser checks, and browser prerequisites. For manual dev checks, visit `/`, `/fa`, and an unknown route.
 
 ## 🛠️ Tech Stack
 
@@ -198,7 +173,7 @@ No explicit imports needed!
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. Please run `pnpm typecheck` and `pnpm format` before submitting changes.
+Follow [AGENTS.md](AGENTS.md) for repository conventions. Run `pnpm typecheck` for application changes and check formatting on affected files.
 
 ## 📄 License
 

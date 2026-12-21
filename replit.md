@@ -2,7 +2,9 @@
 
 ## Overview
 
-This is a modern, bilingual portfolio website built with Nuxt 4, featuring English and Persian (RTL) support with dark mode as default. The project has been configured to run in the Replit environment.
+This page records the legacy Replit setup. Active use and current runtime compatibility are unverified. Use [Local and Cloud verification](docs/deployment-guide.md#local-and-cloud-verification) for the current toolchain and release checks.
+
+The checked-in [Replit configuration](.replit) declares Node 18/20 modules and installs with npm, outside the pnpm lockfile workflow. The repository pins Node `22.14.0` and pnpm `9.12.1`. Its static deployment invokes `npm run generate`, whose script also requires pnpm. That output serves content pages. On-demand résumé PDFs and GitHub activity require the Nitro server. Confirm active Replit use before updating the configuration.
 
 ## Project Information
 
@@ -11,7 +13,7 @@ This is a modern, bilingual portfolio website built with Nuxt 4, featuring Engli
 - **Styling**: Tailwind CSS 4
 - **Language**: TypeScript
 - **i18n**: English & Persian with automatic RTL switching
-- **Package Manager**: pnpm (but npm works in Replit)
+- **Package Manager**: pnpm in the current repository workflow
 
 ## Recent Changes (November 24, 2025)
 
@@ -54,6 +56,7 @@ public/                 # Static assets
 For local desktop development, use the standard dev command:
 
 ```bash
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -73,10 +76,7 @@ http://127.0.0.1:3000/
 
 ### Environment Variables
 
-No required environment variables for development. Optional:
-
-- `NUXT_PUBLIC_LOAD_PLAUSIBLE` - Enable/disable Plausible analytics
-- `NUXT_PUBLIC_SITE_URL` - Site URL for sitemap and RSS
+See the [deployment guide](docs/deployment-guide.md#environment-variables) for current environment variables and canonical site configuration.
 
 ## Features
 

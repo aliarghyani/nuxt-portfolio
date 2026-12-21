@@ -1,5 +1,7 @@
 # Design Document: Blog SSG Optimization
 
+> Historical design record. Use the [deployment guide](../../../docs/deployment-guide.md) for the current Nitro build, static output and canonical origin. Follow the [release checklist](../../../docs/publishing/release-checklist.md) for publication.
+
 ## Overview
 
 این طراحی یک سیستم کامل Static Site Generation برای بلاگ را پیاده‌سازی می‌کند که تمام صفحات بلاگ را در زمان build به صورت استاتیک تولید می‌کند. این رویکرد performance، SEO و قابلیت استقرار را بهبود می‌دهد.

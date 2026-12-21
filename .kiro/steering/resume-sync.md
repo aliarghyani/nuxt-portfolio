@@ -62,7 +62,7 @@ When user says any of these, trigger resume sync workflow:
    ↓
 3. Read app/data/resume.en.ts and app/data/portfolio.en.ts
    ↓
-4. Run scripts/sync-portfolio-to-resume.ts (or manual analysis)
+4. Compare the localized portfolio and résumé sources directly
    ↓
 5. Apply Decision Matrix for each difference
    ↓
@@ -100,14 +100,7 @@ When user says any of these, trigger resume sync workflow:
 
 ## Sync Script Usage
 
-The project includes `scripts/sync-portfolio-to-resume.ts` for automated analysis.
-
-**To run manually:**
-```bash
-npm run sync-resume
-# or
-node scripts/sync-portfolio-to-resume.ts
-```
+The project retains `scripts/sync-portfolio-to-resume.ts` as a legacy advisory utility. For current data ownership and validation, follow [the README](../../README.md#content-sources) and [repository instructions](../../AGENTS.md). Résumé preview and PDF read the localized sources through `useResumeData` and `ResumePreview`.
 
 **What it does:**
 - Compares portfolio.en.ts with resume.en.ts

@@ -5,7 +5,7 @@
     >
       <nav
         :aria-label="t('nav.mobileNavigation')"
-        class="grid grid-cols-5 gap-1 rounded-2xl border border-white/30 bg-white/90 p-1.5 shadow-lg backdrop-blur-md dark:border-slate-700/50 dark:bg-slate-900/90"
+        class="grid grid-cols-6 gap-0.5 rounded-2xl border border-white/30 bg-white/90 p-1 shadow-lg backdrop-blur-md dark:border-slate-700/50 dark:bg-slate-900/90"
       >
         <UButton
           v-for="item in navItems"
@@ -14,19 +14,34 @@
           color="neutral"
           variant="ghost"
           size="sm"
-          :aria-label="item.label"
+          :aria-label="
+            item.value === 'mentorship'
+              ? consultingLabels.join(' ')
+              : item.label
+          "
           :aria-current="item.active ? item.ariaCurrent : undefined"
           :aria-controls="item.controls"
-          class="min-h-14 min-w-0 cursor-pointer flex-col gap-0.5 rounded-xl px-1 py-2 text-center text-[11px] font-semibold leading-none transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+          class="min-h-14 min-w-0 cursor-pointer flex-col gap-0.5 rounded-xl px-0.5 py-2 text-center text-[11px] font-semibold leading-none transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white max-[360px]:text-[10px] dark:focus-visible:ring-offset-slate-900"
           :class="item.active ? activeItemClass : inactiveItemClass"
           @click="item.onClick"
         >
           <template #leading>
             <UIcon :name="item.icon" class="text-xl" aria-hidden="true" />
           </template>
-          <span class="block max-w-full truncate leading-tight">
-            {{ item.label }}
+          <span
+            v-if="item.value === 'mentorship'"
+            class="block max-w-full leading-tight"
+          >
+            <span
+              v-for="label in consultingLabels"
+              :key="label"
+              class="block"
+              >{{ label }}</span
+            >
           </span>
+          <span v-else class="block max-w-full truncate leading-tight">{{
+            item.label
+          }}</span>
         </UButton>
       </nav>
     </div>
@@ -35,6 +50,10 @@
 
 <script setup lang="ts">
 const { t } = useI18n();
+const consultingLabels = computed(() => [
+  t("consulting.shortMentor"),
+  t("consulting.shortConsult"),
+]);
 const route = useRoute();
 const router = useRouter();
 const localePath = useLocalePath();
@@ -137,6 +156,15 @@ const navItems = computed(() => [
     ariaCurrent: "location" as AriaCurrent,
     controls: "projects",
     onClick: () => goSection("projects"),
+  },
+  {
+    value: "mentorship",
+    label: t("nav.mentorship"),
+    icon: "i-mdi-account-supervisor-outline",
+    active: isSectionActive("mentorship"),
+    ariaCurrent: "location" as AriaCurrent,
+    controls: "mentorship",
+    onClick: () => goSection("mentorship"),
   },
   {
     value: "blog",
