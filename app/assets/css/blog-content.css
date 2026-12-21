@@ -23,11 +23,12 @@
   font-size: 1.0625rem;
 }
 
-/* Force LTR for code blocks in RTL */
+/* Keep code LTR and isolate identifiers from the surrounding RTL prose. */
 .blog-content-rtl pre,
 .blog-content-rtl code {
   direction: ltr;
   text-align: left;
+  unicode-bidi: isolate;
 }
 
 /* Headings */
@@ -243,7 +244,11 @@
 }
 
 .dark .blog-content code:not(pre code) {
-  background-color: color-mix(in srgb, var(--ui-color-primary-950) 40%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--ui-color-primary-950) 40%,
+    var(--ui-bg)
+  );
   color: var(--ui-color-primary-300);
 }
 
