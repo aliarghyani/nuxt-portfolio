@@ -133,6 +133,30 @@
           </li>
         </ol>
         <div
+          class="relative flex flex-wrap items-center justify-between gap-2 border-t border-gray-200/80 bg-white/80 px-5 py-4 sm:px-8 dark:border-gray-700/60 dark:bg-gray-900/80"
+        >
+          <p
+            class="max-w-xl text-sm leading-relaxed text-gray-700 dark:text-gray-300"
+          >
+            {{ t("consulting.summary") }}
+          </p>
+          <NuxtLink
+            :to="{
+              path: localePath('/'),
+              query: mounted ? route.query : undefined,
+              hash: '#ai-consulting',
+            }"
+            class="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-primary-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-primary-300"
+          >
+            {{ t("consulting.tab") }}
+            <UIcon
+              name="i-mdi-arrow-down"
+              aria-hidden="true"
+              class="size-5 shrink-0"
+            />
+          </NuxtLink>
+        </div>
+        <div
           class="relative flex flex-col gap-3 border-t border-gray-200/80 bg-white/70 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 dark:border-gray-700/60 dark:bg-gray-900/60"
         >
           <p
@@ -164,6 +188,13 @@ import { computed } from "vue";
 import { usePortfolio } from "@/composables/usePortfolio";
 const portfolio = usePortfolio();
 const { t } = useI18n();
+const localePath = useLocalePath();
+const route = useRoute();
+// Prerendered URLs have no query. Update the actual href after hydration too.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
 const services = computed(() => portfolio.value.services ?? []);
 </script>
 

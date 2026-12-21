@@ -1,11 +1,51 @@
 <template>
   <section
     id="mentorship"
-    class="section-spacing scroll-mt-20"
+    class="section-spacing"
     aria-labelledby="mentorship-title"
   >
     <UContainer>
+      <div id="ai-consulting" class="section-header justify-between">
+        <h2 id="mentorship-title" class="section-title">
+          {{ t("nav.mentorship") }}
+        </h2>
+        <div
+          role="tablist"
+          aria-labelledby="mentorship-title"
+          class="grid w-full grid-cols-2 gap-1 rounded-xl bg-gray-100 p-1 sm:w-auto dark:bg-gray-800"
+          @keydown="moveFocus"
+          @focusout="resetFocus"
+        >
+          <button
+            v-for="id in offerings"
+            :key="id"
+            :id="id + '-tab'"
+            type="button"
+            role="tab"
+            :aria-selected="selected === id"
+            :aria-controls="id + '-panel'"
+            :tabindex="focused === id ? 0 : -1"
+            class="min-h-11 cursor-pointer rounded-lg px-2 py-2 text-sm font-semibold text-balance focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4"
+            :class="
+              selected === id
+                ? 'bg-white text-primary-700 shadow-sm dark:bg-gray-950 dark:text-primary-300'
+                : 'text-gray-700 hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-700'
+            "
+            @focus="focused = id"
+            @click="select(id)"
+          >
+            {{
+              t(id === "mentorship" ? "consulting.career" : "consulting.tab")
+            }}
+          </button>
+        </div>
+      </div>
       <div
+        id="mentorship-panel"
+        role="tabpanel"
+        aria-labelledby="mentorship-tab"
+        :hidden="selected !== 'mentorship'"
+        tabindex="0"
         class="rounded-lg border border-gray-200/70 bg-white/75 p-4 shadow-sm dark:border-gray-700/50 dark:bg-gray-900/45"
       >
         <div
@@ -28,9 +68,9 @@
                   class="mt-0.5 shrink-0 text-xl text-primary-500 dark:text-primary-300"
                   aria-hidden="true"
                 />
-                <h2 id="mentorship-title" class="section-title">
+                <h3 class="section-title">
                   {{ content.title }}
-                </h2>
+                </h3>
               </div>
 
               <div
@@ -93,11 +133,11 @@
                     <UIcon :name="area.icon" class="text-base" />
                   </div>
                   <div class="min-w-0">
-                    <h3
+                    <h4
                       class="text-sm font-semibold leading-snug text-gray-950 dark:text-gray-50"
                     >
                       {{ area.title }}
-                    </h3>
+                    </h4>
                     <p
                       class="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-300"
                     >
@@ -119,9 +159,9 @@
               class="text-lg text-primary-600 dark:text-primary-300"
               aria-hidden="true"
             />
-            <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100">
               {{ content.processTitle }}
-            </h3>
+            </h4>
           </div>
 
           <ol class="grid gap-1.5 sm:grid-cols-3">
@@ -159,6 +199,15 @@
           {{ content.expectationsNote }}
         </aside>
       </div>
+      <div
+        id="ai-consulting-panel"
+        role="tabpanel"
+        aria-labelledby="ai-consulting-tab"
+        :hidden="selected !== 'ai-consulting'"
+        tabindex="0"
+      >
+        <ConsultingPanel :active="selected === 'ai-consulting'" />
+      </div>
     </UContainer>
   </section>
 </template>
@@ -166,8 +215,64 @@
 <script setup lang="ts">
 import { contact } from "@/data/contact";
 import { mentorshipContent } from "@/data/mentorship";
+import ConsultingPanel from "./ConsultingPanel.vue";
 
-const { locale } = useI18n();
+const { locale, t } = useI18n();
+const router = useRouter();
+const offerings = ["mentorship", "ai-consulting"] as const;
+type Offering = (typeof offerings)[number];
+// Fragments are client-only. Keep the first render identical to the HTML.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+const selected = computed<Offering>(() =>
+  mounted.value && router.currentRoute.value.hash === "#ai-consulting"
+    ? "ai-consulting"
+    : "mentorship",
+);
+const focused = ref<Offering>("mentorship");
+watch(selected, (id) => {
+  focused.value = id;
+  const active = document.activeElement;
+  if (
+    active?.closest("#mentorship [role=tablist]") ||
+    active?.closest("#mentorship [role=tabpanel]")
+  ) {
+    document.getElementById(id + "-tab")?.focus({ preventScroll: true });
+  }
+});
+
+function resetFocus(event: FocusEvent) {
+  if (
+    !(event.currentTarget as HTMLElement).contains(
+      event.relatedTarget as Node | null,
+    )
+  )
+    focused.value = selected.value;
+}
+
+function moveFocus(event: KeyboardEvent) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const forward = (event.key === "ArrowRight") !== (locale.value === "fa");
+  const index =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? offerings.length - 1
+        : (offerings.indexOf(focused.value) +
+            (forward ? 1 : -1) +
+            offerings.length) %
+          offerings.length;
+  document.getElementById(offerings[index] + "-tab")?.focus();
+}
+
+function select(id: Offering) {
+  const { path, query, hash } = router.currentRoute.value;
+  if (hash !== "#" + id) router.push({ path, query, hash: "#" + id });
+}
 const track = usePortfolioAnalytics();
 
 const content = computed(() =>
