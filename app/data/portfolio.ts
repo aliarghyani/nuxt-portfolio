@@ -8,12 +8,12 @@ export const portfolio: PortfolioData = {
     title: "Frontend Engineer",
     headline: "Practical solutions for complex workflows",
     professionalHeadline:
-      "Frontend Engineer | AI-Assisted Solutions & Workflow Automation | Process Improvement & Operational Performance",
+      "Forward Deployed Engineer | Frontend Engineering | AI-Assisted Solutions & Workflow Automation | Operational Performance",
     location: "Based in Tehran, Iran · Working remotely with a team in Türkiye",
     summary:
       "I’m a frontend engineer working with Vue, Nuxt, and TypeScript. Since 2023, I’ve built interfaces for business teams and, more recently, for patients and clinic staff. At NexaPortal I help turn conversations about daily work into forms, permissions, and scheduling tools. Seven years in telecom taught me to investigate failures and automate recurring reports. I bring that experience to process improvement and use AI-assisted development with code review and testing.",
     seoDescription:
-      "Ali Arghyani, Frontend Engineer working with Vue, Nuxt, and TypeScript. Explore healthcare interfaces, AI-assisted workflows, and reporting automation.",
+      "Ali Arghyani | Forward Deployed Engineer and Frontend Engineer. Vue, Nuxt, TypeScript, AI-assisted solutions, healthcare interfaces and workflow automation.",
     availability:
       "Open to part-time frontend opportunities and selected contract work.",
     focusAreas: [
