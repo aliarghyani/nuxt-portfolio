@@ -11,6 +11,7 @@ const isLocaleSwitching = shallowRef(false);
 let position: ReadingPosition | null = null;
 
 export function useLocaleSwitching() {
+  const router = useRouter();
   const readingLine = 96;
   function begin() {
     const sections = Array.from(
@@ -44,13 +45,14 @@ export function useLocaleSwitching() {
   }
   async function restore(preserve = true) {
     const saved = position;
+    const route = router.currentRoute.value;
     await nextTick();
     // Wait for locale fonts, but a failed external font must not lock navigation.
     await Promise.race([
       document.fonts.ready,
       new Promise((resolve) => setTimeout(resolve, 1000)),
     ]);
-    if (!saved) return;
+    if (!saved || router.currentRoute.value !== route) return;
     let interrupted = false;
     const stop = () => {
       interrupted = true;
@@ -80,6 +82,7 @@ export function useLocaleSwitching() {
         await new Promise<void>((resolve) =>
           requestAnimationFrame(() => resolve()),
         );
+        if (interrupted || router.currentRoute.value !== route) break;
         const section = saved.sectionId
           ? document.getElementById(saved.sectionId)
           : null;

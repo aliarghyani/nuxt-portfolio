@@ -122,7 +122,16 @@ async function changeLanguage(value: unknown) {
   try {
     let target = switchLocalePath(nextLocale);
     let preserve = true;
-    if (/^\/(blog|case-studies)\//.test(normalizedPath)) {
+    if (
+      normalizedPath === "/" &&
+      ["#mentorship", "#ai-consulting"].includes(current.hash)
+    ) {
+      target = router.resolve({
+        path: localePath("/", nextLocale),
+        query: current.query,
+        hash: current.hash,
+      }).fullPath;
+    } else if (/^\/(blog|case-studies)\//.test(normalizedPath)) {
       const currentPath =
         (previousLocale === "fa" ? "/fa" : "") + normalizedPath;
       const translated = (publicationTranslations as Record<string, string>)[
